@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Implementing ValidatorGenerator :: TED Developer Docs</title>
+    <meta name="generator" content="Antora 3.1.7">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+    <link rel="stylesheet" href="../../../_/css/custom.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/docsearch-2.6.3.css">
+        <link rel="apple-touch-icon" sizes="180x180" href="../../../_/img/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../../_/img/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../../_/img/icons/favicon-16x16.png">
+    <link rel="mask-icon" href="../../../_/img/icons/safari-pinned-tab.svg" color="#5bbad5">
+    <link rel="shortcut icon" href="../../../_/img/icons/favicon.ico">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="msapplication-config" content="../../../_/img/icons/browserconfig.xml">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="stylesheet" href="../../../_/css/custom.css">
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <meta content="IE=edge" http-equiv="X-UA-Compatible" />
+<meta name="google-site-verification" content="google8bce9cd167a02a39.html" />
+<script>var uiRootPath = '../../../_'</script>
+<script defer src="https://webtools.europa.eu/load.js" type="text/javascript"></script>  </head>
+  <body class="article">
+ <!-- Piwik PRO Tracking Code -->
+ <!-- followed the istructions bellow -->
+<!-- citnet.tech.ec.europa.eu/CITnet/jira/secure/attachment/3485014/OP_PiwikPRO_TED-docs-installation-CCK-web-analytics_v1.txt -->
+  <script type="text/javascript">
+    (function (window, document, dataLayerName, id) {
+      window[dataLayerName] = window[dataLayerName] || [], window[dataLayerName].push({start: (new Date).getTime(), event: "stg.start"});
+      var scripts = document.getElementsByTagName('script')[0], tags = document.createElement('script');
+      function stgCreateCookie(a, b, c) {var d = ""; if (c) {var e = new Date; e.setTime(e.getTime() + 24 * c * 60 * 60 * 1e3), d = "; expires=" + e.toUTCString(); f = "; SameSite=Strict"} document.cookie = a + "=" + b + d + f + "; path=/"}
+      var isStgDebug = (window.location.href.match("stg_debug") || document.cookie.match("stg_debug")) && !window.location.href.match("stg_disable_debug"); stgCreateCookie("stg_debug", isStgDebug ? 1 : "", isStgDebug ? 14 : -1);
+      var qP = []; dataLayerName !== "dataLayer" && qP.push("data_layer_name=" + dataLayerName), isStgDebug && qP.push("stg_debug"); var qPString = qP.length > 0 ? ("?" + qP.join("&")) : "";
+      tags.async = !0, tags.src = "https://analytics.webanalytics.op.europa.eu/containers/" + id + ".js" + qPString, scripts.parentNode.insertBefore(tags, scripts);
+      !function (a, n, i) {a[n] = a[n] || {}; for (var c = 0; c < i.length; c++)!function (i) {a[n][i] = a[n][i] || {}, a[n][i].api = a[n][i].api || function () {var a = [].slice.call(arguments, 0); "string" == typeof a[0] && window[dataLayerName].push({event: n + "." + i + ":" + a[0], parameters: [].slice.call(arguments, 1)})}}(i[c])}(window, "ppms", ["tm", "cm"]);
+    })(window, document, 'dataLayer', '363c8269-fce7-42d6-88eb-0abc9e22ea96');
+  </script><script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js" crossorigin="anonymous"></script>
+<script defer src="https://europa.eu/webtools/load.js?globan=1110" type="text/javascript"></script>
+<div class="eu-flag">
+    <nav class="navbar-scrollable">
+        <div class="navbar-brand">
+
+            <div class="eu-emblem" style="display: inline-block;">
+                <!-- flag and logo-->
+                <a href="https://european-union.europa.eu/index_en" target="_blank">
+                    <div class="eu-emblem-std-en"><span></span>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+        <div class="sep-frame">
+            <div class="rect-grey"></div>
+        </div>
+    </nav>
+
+</div>
+
+<div class="eu-tenders">
+    <nav class="navbar">
+        <div class="text-eu-tenders">
+            <a href="https://ted.europa.eu/en/" target="_blank">EU tenders</a>
+        </div>
+        <div id="topbar-nav" class="navbar-menu">
+
+            <div class="text-eu-subtext-text">
+                <a href="https://docs.ted.europa.eu">TED Developer Docs</a>
+            </div>
+            <div class="text-eu-subtext-label">
+                <a href="https://docs.ted.europa.eu">Documentation for TED developers and eSenders</a>
+            </div>
+            <div class="navbar-end">
+                <div class="navbar-item search">
+                    <input id="search-input" type="text" placeholder="Search docs">
+                </div>
+            </div>
+        </div>
+    </nav>
+</div>
+<div class="body">
+<div class="nav-container" data-component="eforms" data-version="2.0">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">eForms SDK</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../eforms-common/FAQ/index.html">Frequently Asked Questions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../eforms-common/preview/index.html">Preview Environment</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../eforms-common/roadmap/index.html">SDK Roadmap</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../eforms-common/active-versions/index.html">Active SDK Versions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../eforms-common/versioning/index.html">SDK Versioning</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>General Reference</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../schema/index.html">eForms Specification</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/introduction.html">Introduction</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/documents-forms-and-notices.html">Documents, forms &amp; notices</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/notice-content.html">Notice content</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Elements</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../schema/schemas.html">Schemas</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../schema/notices-xml-structure.html">Notices XML structure</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../schema/notice-information.html">Notice information</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../schema/procedure-lot-part-information.html">Procedure, Group of Lots, Lot &amp; Part related information</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../schema/competition-results.html">Competition Results</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../schema/parties.html">Parties</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/change-notice.html">Change notice</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/contract-modification-notice.html">Contract Modification Notice</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/withheld-publication.html">Withheld publication of information</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/codelists-and-fields.html">Codelists and Fields</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/identifiers.html">Identifiers</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/acronyms-and-abbreviations.html">Acronyms &amp; abbreviations</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/terms-and-definitions.html">Terms &amp; definitions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/other-resources.html">Other Resources</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../reference/index.html">Metadata Reference</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../reference/business-terms/index.html">Business Terms</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../reference/business-rules/index.html">Business Rules</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../reference/code-lists/index.html">Codelists</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>SDK Contents</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../fields/index.html">Field metadata</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../fields/xml-structure.html">XML Structure</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../codelists/index.html">Codelists</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../notice-types/index.html">Notice Types</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../viewer-templates/index.html">View Templates</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../translations/index.html">Translations</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../schemas/index.html">XML Schemas</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../schematrons/index.html">Schematron</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../efx/efx-grammar.html">EFX grammar</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>EFX</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../efx/index.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../efx/language-reference/index.html">Language Reference</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Foundations</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/foundations/lexical-structure.html">Lexical structure</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/foundations/notice-data.html">Notice data</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/foundations/context.html">Context</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/foundations/data-types.html">Data types</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/foundations/typing.html">Typing</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Expressions</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/expressions/expression-forms.html">Expression forms</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/expressions/literals.html">Literals</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/expressions/references.html">References</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/expressions/variables.html">Variables</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/expressions/operators.html">Operators</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/expressions/conditional.html">Conditional expression</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/expressions/sequences.html">Sequences and iteration</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/expressions/function-calls.html">Function calls</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/expressions/regular-expressions.html">Regular expressions</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../efx/language-reference/functions/index.html">Built-in functions</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/functions/conversion.html">Conversion functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/functions/text.html">Text functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/functions/numeric.html">Numeric functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/functions/indicator.html">Indicator functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/functions/date-time-duration.html">Date, time and duration functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/functions/sequence.html">Sequence functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/functions/template-only.html">Template-only functions</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Templates</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/templates/template-file.html">Template files</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/templates/declarations.html">Declarations</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/templates/sections.html">Sections</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/templates/template-lines.html">Template lines</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/templates/content.html">Template content</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Rules</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/rules/rules-file.html">Rules files</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/rules/declarations.html">Declarations</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/rules/validation-stages.html">Validation stages</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/rules/rule-sets.html">Rule-sets</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/rules/rule-clauses.html">Rules and rule clauses</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Appendices</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/appendices/operator-precedence.html">Operator precedence</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/appendices/type-conversions.html">Type conversions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/appendices/syntax-summary.html">Syntax summary</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/appendices/keywords.html">Keywords</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/appendices/changes-from-efx-1.html">Changes from EFX-1</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/appendices/glossary.html">Glossary</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/appendices/index-of-terms.html">Index</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Developer Guide</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../guide/index.html">Start Here</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../guide/understanding-the-sdk.html">Understanding the SDK</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../guide/sdk-glossary.html">SDK glossary</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Working with the SDK</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guide/notice-forms.html">Create the forms</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guide/xml-generation.html">Generate XML</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guide/visualisation.html">Visualise notices</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guide/validation.html">Validate notices</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../guide/implementing-eforms-without-the-sdk.html">Working without the SDK</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Java Libraries</strong></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="index.html">EFX Toolkit</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="getting-started.html">Getting started</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="which-translator.html">Choosing a translator</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Implementation guide</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="expression-model.html">The expression and markup model</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="implementing-script-generator.html">Implementing ScriptGenerator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="implementing-markup-generator.html">Implementing MarkupGenerator</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="3">
+    <a class="nav-link" href="implementing-validator-generator.html">Implementing ValidatorGenerator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="using-symbol-resolver.html">Using the symbol resolver</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="wiring-and-running.html">Assembling and running a translator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="testing.html">Testing a translator</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="working-with-types.html">Working with EFX types</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Architecture</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="type-resolution.html">Type system internals</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="call-stack-architecture.html">Call stack architecture</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="symbol-resolver.html">Symbol resolver architecture</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../eforms-common/eforms-core/index.html">eForms Core Library</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Sample Applications</strong></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../eforms-common/notice-viewer/index.html">Notice Viewer (Java)</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../eforms-common/notice-editor/index.html">Notice Editor (Java)</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+      <div class="context">
+          <span class="title">eForms SDK</span>
+          <span class="version">2.0.0-alpha</span>
+      </div>
+  <ul class="components">
+      <li class="component is-current">
+        <a class="title" href="../../latest/index.html">eForms SDK</a>
+        <ul class="versions">
+            <li class="version is-current">
+              <a href="../index.html">2.0.0-alpha</a>
+            </li>
+            <li class="version is-latest">
+              <a href="../../latest/index.html">1.16</a>
+            </li>
+            <li class="version">
+              <a href="../../1.15/index.html">1.15</a>
+            </li>
+            <li class="version">
+              <a href="../../1.14/index.html">1.14</a>
+            </li>
+            <li class="version">
+              <a href="../../1.13/index.html">1.13</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../EPO/latest/index.html">eProcurement Ontology</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../EPO/latest/index.html">5.2.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/5.1/index.html">5.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/5/index.html">5.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/4.2/index.html">4.2.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/4.1/index.html">4.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/4/index.html">4.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/3.1/index.html">3.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/3.0.1/index.html">3.0.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/2.0.1/index.html">2.0.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/2.0.0/index.html">2.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/1.0.0/index.html">1.0.0</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../ESPD-EDM/latest/index.html">ESPD EDM</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../ESPD-EDM/latest/index.html">4.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../ESPD-EDM/4.0.0/index.html">4.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../ESPD-EDM/3.3.0/index.html">3.3.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../ESPD-EDM/3.2.0/index.html">3.2.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../ESPD-EDM/3.1.0/index.html">3.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../ESPD-EDM/3.0.1/index.html">3.0.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../ESPD-EDM/2.1.1/index.html">2.1.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../ESPD-EDM/2.0.2/index.html">2.0.2</a>
+            </li>
+            <li class="version">
+              <a href="../../../ESPD-EDM/1.0.2/index.html">1.0.2</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../M2O/latest/index.html">Model2Owl Documentation</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../M2O/latest/index.html">3.1.0</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../api/latest/index.html">TED API</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../api/latest/index.html">3.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../api/2.0/index.html">2.0</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../ODS/latest/index.html">TED Open Data</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../ODS/latest/index.html">1.0</a>
+            </li>
+        </ul>
+      </li>
+  </ul>
+</div>    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../../../home/index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">eForms SDK</a></li>
+    <li><a href="index.html">EFX Toolkit</a></li>
+    <li>Implementation guide</li>
+    <li><a href="implementing-validator-generator.html">Implementing ValidatorGenerator</a></li>
+  </ul>
+</nav>
+<div class="page-versions">
+  <button class="version-menu-toggle" title="Show other versions of page">2.0.0-alpha</button>
+  <div class="version-menu">
+    <a class="version is-current" href="implementing-validator-generator.html">2.0.0-alpha</a>
+    <a class="version is-missing" href="../../latest/index.html">1.16</a>
+    <a class="version is-missing" href="../../1.15/index.html">1.15</a>
+    <a class="version is-missing" href="../../1.14/index.html">1.14</a>
+    <a class="version is-missing" href="../../1.13/index.html">1.13</a>
+  </div>
+</div>
+</div>
+  <div class="content">
+    <aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+    <article class="doc">
+<h1 class="page">Implementing ValidatorGenerator</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>The interface <code>ValidatorGenerator</code> writes the validation files of a rules file, for example in Schematron. Only the
+<code>EfxRulesTranslator</code> needs it. The toolkit provides <code>SchematronGenerator</code>, so you write your own only when you
+validate notices with another technology, such as JavaScript in a browser, or when you need the rules in another
+form.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_overview"><a class="anchor" href="#_overview"></a>Overview</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The rules translator reads a rules file (see <a href="../efx/language-reference/rules/rules-file.html" class="xref page">Rules file</a>), checks
+it, and translates every expression with your script generator. It does not write any validation file itself.
+Instead, it builds a model of the rules, a <code>ValidationPlan</code>, and passes it to your validator generator, which turns it
+into files.</p>
+</div>
+<div class="paragraph">
+<p>The interface has a single method:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">Map&lt;String, String&gt; generateOutput(ValidationPlan validationPlan);</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>It returns the files to write, as a map from their names, which can include folders, to their content. The rules
+translator returns this map to its caller as it is.</p>
+</div>
+<div class="paragraph">
+<p>Your class receives the <code>TranslatorOptions</code> in its constructor, as the other generators do, and your
+<code>TranslatorDependencyFactory</code> returns it from <code>createValidatorGenerator</code> (see
+<a href="wiring-and-running.html" class="xref page">Assembling and running a translator</a>).</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_validation_model"><a class="anchor" href="#_the_validation_model"></a>The validation model</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The classes of the model are in the package <code>eu.europa.ted.efx.model.rules</code>. They follow the structure of a rules
+file: a plan holds stages, a stage holds rule-sets, and a rule-set holds rules.</p>
+</div>
+<div class="sect2">
+<h3 id="_validationplan"><a class="anchor" href="#_validationplan"></a>ValidationPlan</h3>
+<div class="paragraph">
+<p>The whole rules file, after its <code>#include</code> directives are processed.</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>getStages()</code></dt>
+<dd>
+<p>The validation stages, in the order of the file (see
+<a href="../efx/language-reference/rules/validation-stages.html" class="xref page">Validation stages</a>).</p>
+</dd>
+<dt class="hdlist1"><code>getNoticeSubtypes()</code></dt>
+<dd>
+<p>All the notice subtypes that the rules apply to, in order.</p>
+</dd>
+<dt class="hdlist1"><code>getVariables()</code>, <code>getDynamicVariables()</code></dt>
+<dd>
+<p>The global variables, and the global variables that call a dynamic
+function.</p>
+</dd>
+<dt class="hdlist1"><code>getEndpoints()</code></dt>
+<dd>
+<p>The API endpoints that dynamic functions call, from their name to their URL. The URL can be empty
+when the validator sets it while it runs (see
+<a href="../efx/language-reference/rules/declarations.html#rul-api-endpoint-declaration" class="xref page">API endpoint declaration</a>).</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_validationstage"><a class="anchor" href="#_validationstage"></a>ValidationStage</h3>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>getName()</code></dt>
+<dd>
+<p>The name of the stage, such as <code>1a</code>.</p>
+</dd>
+<dt class="hdlist1"><code>getRuleSets()</code></dt>
+<dd>
+<p>The rule-sets of the stage, in order.</p>
+</dd>
+<dt class="hdlist1"><code>getVariables()</code>, <code>getAllVariables()</code></dt>
+<dd>
+<p>The variables declared in the stage, and those variables together with the
+global ones.</p>
+</dd>
+<dt class="hdlist1"><code>getNoticeSubtypes()</code></dt>
+<dd>
+<p>The notice subtypes that the <code>IN</code> clauses of the rules of the stage name, fallback rules
+included. The rules with <code>IN *</code> do not add any: a stage whose rules all have <code>IN *</code> gives an empty set.</p>
+</dd>
+<dt class="hdlist1"><code>containsUniversalRules()</code></dt>
+<dd>
+<p>Whether some rules of the stage apply to every notice subtype (<code>IN *</code>).</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_ruleset"><a class="anchor" href="#_ruleset"></a>RuleSet</h3>
+<div class="paragraph">
+<p>A <code>WITH</code> clause and its rules (see <a href="../efx/language-reference/rules/rule-sets.html" class="xref page">Rule-sets</a>).</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>getRuleContextPath()</code></dt>
+<dd>
+<p>The path of the XML elements for which the validation checks the rules, already translated
+by your script generator.</p>
+</dd>
+<dt class="hdlist1"><code>getPromotedVariables()</code></dt>
+<dd>
+<p>The variables that the <code>WITH</code> clause declares before the context. The context can depend
+on them, so evaluate them before you select the elements of the context.</p>
+</dd>
+<dt class="hdlist1"><code>getLocalVariables()</code></dt>
+<dd>
+<p>The variables that the <code>WITH</code> clause declares after the context. Evaluate them for each
+element of the context.</p>
+</dd>
+<dt class="hdlist1"><code>getAllVariables()</code></dt>
+<dd>
+<p>All the variables that the rules of the rule-set can use: those of the plan and the stage, and
+the promoted and local variables of the rule-set.</p>
+</dd>
+<dt class="hdlist1">Iteration over the rule-set (<code>for (ValidationRule rule : ruleSet)</code>, or <code>stream()</code>)</dt>
+<dd>
+<p>Its rules, in order, without the
+fallback rule.</p>
+</dd>
+<dt class="hdlist1"><code>getFallbackRule()</code></dt>
+<dd>
+<p>The rule that starts with <code>OTHERWISE</code>, or <code>null</code> (see
+<a href="../efx/language-reference/rules/rule-clauses.html#rul-otherwise-clause" class="xref page"><code>OTHERWISE</code> clause</a>).</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_validationrule"><a class="anchor" href="#_validationrule"></a>ValidationRule</h3>
+<div class="paragraph">
+<p>A rule is an <code>AssertRule</code> or a <code>ReportRule</code>. Both have the same properties:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>getId()</code>, <code>getSeverity()</code></dt>
+<dd>
+<p>The rule identifier, and <code>ERROR</code>, <code>WARNING</code> or <code>INFO</code> (see
+<a href="../efx/language-reference/rules/rule-clauses.html#rul-as-clause" class="xref page"><code>AS</code> clause</a>).</p>
+</dd>
+<dt class="hdlist1"><code>getSubject()</code></dt>
+<dd>
+<p>The <code>FOR</code> target of the rule, where a finding is reported.</p>
+</dd>
+<dt class="hdlist1"><code>getNoticeSubtypeRange()</code></dt>
+<dd>
+<p>The notice subtypes of the <code>IN</code> clause. <code>asList()</code> returns them, and <code>isUniversal()</code>
+says whether the clause was <code>IN *</code>.</p>
+</dd>
+<dt class="hdlist1"><code>getScope()</code></dt>
+<dd>
+<p><code>PRE</code> or <code>POST</code> from the <code>SCOPE</code> clause, or <code>ANY</code> when the rule has none (see
+<a href="../efx/language-reference/rules/rule-clauses.html#rul-scope-clause" class="xref page"><code>SCOPE</code> clause</a>).</p>
+</dd>
+<dt class="hdlist1"><code>getFlag()</code></dt>
+<dd>
+<p>The flag of the rule, or <code>null</code>.</p>
+</dd>
+<dt class="hdlist1"><code>getNature()</code></dt>
+<dd>
+<p><code>DYNAMIC</code> for a rule that calls a dynamic function itself, in its test, and <code>STATIC</code> otherwise. A
+rule can also depend on a dynamic function through a variable, and remain <code>STATIC</code> (see <a href="#_dynamic_rules">Dynamic rules</a>).</p>
+</dd>
+<dt class="hdlist1"><code>getAutoGeneratedVariables()</code></dt>
+<dd>
+<p>The variables that the translator creates for the calls of dynamic functions in the
+test of the rule. Each one holds the result of one call.</p>
+</dd>
+<dt class="hdlist1"><code>findReferencedDynamicVariables()</code></dt>
+<dd>
+<p>The declared dynamic variables that the test of the rule uses, directly or
+through other variables.</p>
+</dd>
+<dt class="hdlist1"><code>getBehaviour()</code></dt>
+<dd>
+<p>The semantic assertion of the rule, or <code>null</code> when it asserts an expression (see
+<a href="#_semantic_assertions">Semantic assertions</a>).</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>The model gives the test of the rule in several forms, already translated by your script generator:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>getCondition()</code></dt>
+<dd>
+<p>The condition of the <code>WHEN</code> clause, or <code>null</code>. For a fallback rule, the condition that none of the
+preconditions of the rule-set is true.</p>
+</dd>
+<dt class="hdlist1"><code>getExpression()</code></dt>
+<dd>
+<p>The expression of the <code>ASSERT</code> or <code>REPORT</code> clause, or the test into which the translator turns a
+semantic assertion.</p>
+</dd>
+<dt class="hdlist1"><code>getInvertedConditionOrExpressionCombination()</code></dt>
+<dd>
+<p>For an <code>ASSERT</code>, the complete test. For a rule with a condition, it
+is <code>expression or not(condition)</code>. For a rule without a condition, it is the expression alone. The test is true when
+the notice meets the rule, so it is what a Schematron <code>assert</code> checks.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>For a <code>REPORT</code>, the validation records a finding when the condition and the expression are both true.
+<code>SchematronGenerator</code> writes <code>(condition) and (expression)</code>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_writing_a_generator"><a class="anchor" href="#_writing_a_generator"></a>Writing a generator</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A generator goes through the plan and writes the output that your validator needs. The example below writes one text
+file for each stage, with one line for each rule: its identifier, severity, kind, context, test, notice subtypes and
+semantic assertion.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">public class RuleListGenerator implements ValidatorGenerator {
+
+  public RuleListGenerator(TranslatorOptions options) {
+  }
+
+  @Override
+  public Map&lt;String, String&gt; generateOutput(ValidationPlan plan) {
+    Map&lt;String, String&gt; files = new LinkedHashMap&lt;&gt;();
+    for (ValidationStage stage : plan.getStages()) {
+      StringBuilder out = new StringBuilder();
+      for (RuleSet ruleSet : stage.getRuleSets()) {
+        String context = ruleSet.getRuleContextPath().getScript();
+        for (ValidationRule rule : ruleSet) {
+          out.append(line(context, rule));
+        }
+        if (ruleSet.getFallbackRule() != null) {
+          out.append(line(context, ruleSet.getFallbackRule()));
+        }
+      }
+      files.put("stage-" + stage.getName() + ".txt", out.toString());
+    }
+    return files;
+  }
+
+  private static String line(String context, ValidationRule rule) {
+    String kind = rule instanceof ReportRule ? "report" : "assert";
+    String test;
+    if (rule instanceof ReportRule) {
+      // A report records a finding when the condition and the expression are both true.
+      test = rule.getCondition() == null
+          ? rule.getExpression().getScript()
+          : "(" + rule.getCondition().getScript() + ") and (" + rule.getExpression().getScript() + ")";
+    } else {
+      test = rule.getInvertedConditionOrExpressionCombination().getScript();
+    }
+    String behaviour = rule.getBehaviour() == null ? "" : " " + rule.getBehaviour().getKind();
+    return String.join("\t", rule.getId(), rule.getSeverity().toString(), kind, context, test,
+        String.join(",", rule.getNoticeSubtypeRange().asList())) + behaviour + "\n";
+  }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>For a report with a condition, the example writes the test with <code>and</code> and parentheses, as XPath does. Write the
+operators of your target language instead.</p>
+</div>
+<div class="paragraph">
+<p>For a complete validator, also take into account:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Variables.</strong> The tests refer by name to the variables of the plan, the stage and the rule-set, and to the variables
+of each rule from <code>getAutoGeneratedVariables()</code>. Declare them in your output, in a place where the tests can see
+them, and evaluate the promoted variables of a rule-set before its context. For a variable of a rule, check
+<code>inCondition()</code>. A call in the <code>WHEN</code> condition always runs, because the condition needs its result. A call in the
+expression must run only when the condition is true: otherwise, the variable takes the value <code>0</code>, and the service
+is not called. <code>SchematronGenerator</code> does this.</p>
+</li>
+<li>
+<p><strong>Notice subtypes.</strong> A validator usually checks a notice only against the rules of its subtype. Group the rules by
+subtype, or test the subtype while the validator runs.</p>
+</li>
+<li>
+<p><strong>Stages and scope.</strong> Decide whether your validator runs the stages one by one, and how it uses <code>SCOPE</code>.</p>
+</li>
+<li>
+<p><strong>Dynamic rules.</strong> Some rules call external services (see <a href="#_dynamic_rules">Dynamic rules</a>).</p>
+</li>
+</ul>
+</div>
+<div class="sect2">
+<h3 id="_dynamic_rules"><a class="anchor" href="#_dynamic_rules"></a>Dynamic rules</h3>
+<div class="paragraph">
+<p>A rule depends on an external service in two cases:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>its test calls a dynamic function itself. The translator then puts the result of each call in a variable of the
+rule, which <code>getAutoGeneratedVariables()</code> gives, and <code>getNature()</code> returns <code>DYNAMIC</code>;</p>
+</li>
+<li>
+<p>its test uses a declared variable that calls a dynamic function, directly or through other variables.
+<code>findReferencedDynamicVariables()</code> gives these variables, but <code>getNature()</code> can still return <code>STATIC</code>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>So check both: a rule is dynamic when <code>getNature()</code> returns <code>DYNAMIC</code>, or when <code>findReferencedDynamicVariables()</code>
+returns any variable. <code>SchematronGenerator</code> does this. It also adds, for each of these variables, a test that
+reports when the call to the service has failed, and leaves out the test of the rule in that case. A validator
+that cannot call external services can leave the dynamic rules out, as the static files of <code>SchematronGenerator</code>
+do.</p>
+</div>
+<div class="paragraph">
+<p><code>findReferencedDynamicVariables()</code> finds the variables by their names in the translated test (see
+<a href="expression-model.html#_variables_in_the_scripts_of_rules" class="xref page">Variables in the scripts of rules</a>). With a
+script generator that writes variables in another way than XPath, find them in another way.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_semantic_assertions"><a class="anchor" href="#_semantic_assertions"></a>Semantic assertions</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A rule written with a semantic assertion, such as <code>ASSERT IS NOT EMPTY</code>, keeps it in <code>getBehaviour()</code>, next to the
+test into which the translator turns it (see
+<a href="../efx/language-reference/rules/rule-clauses.html#rul-semantic-assertion" class="xref page">Semantic assertion</a>). A generator of
+validation code, such as <code>SchematronGenerator</code>, needs only the test, and ignores the behaviour. A generator for an
+application in which users fill in notices reads the behaviour. It tells the application how to set up the form
+field of the target of the rule, so that the application prevents mistakes while the user enters the data.</p>
+</div>
+<div class="paragraph">
+<p>A <code>Behaviour</code> has a kind, <code>getKind()</code>, from the enumeration <code>BehaviourKind</code>: <code>MANDATORY</code>, <code>FORBIDDEN</code>,
+<code>NOT_REPEATED</code>, <code>NOT_MODIFIED</code>, <code>NOT_ADDED</code>, <code>NOT_REMOVED</code>, <code>LIMIT_COUNT</code>, <code>LIMIT_SIZE</code>, <code>LIMIT_RANGE</code>, <code>LIMIT_VALUES</code>
+and <code>MATCH_PATTERN</code>. Its other properties are the arguments that the author of the rule wrote:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>for the three limits, a comparison and a number, or a lower and an upper limit, which you read with
+<code>getComparison()</code> and <code>getNumber()</code>, or <code>getLowerBound()</code> and <code>getUpperBound()</code>;</p>
+</li>
+<li>
+<p>for <code>LIMIT_VALUES</code>, the codelist, which you read with <code>getCodelist()</code>;</p>
+</li>
+<li>
+<p>for <code>MATCH_PATTERN</code>, the pattern, which you read with <code>getPattern()</code>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>When the rule has a <code>WHEN</code> clause, its condition, from <code>getCondition()</code>, shows when the behaviour applies.</p>
+</div>
+<div class="paragraph">
+<p>For example, the rule-set below gives two rules, of the kinds <code>MANDATORY</code> and <code>FORBIDDEN</code>, with the condition
+<code>BT-01-notice == 'other'</code> and its opposite:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">---- STAGE 2a ----
+WITH ND-Root
+  WHEN BT-01-notice == 'other' ASSERT IS NOT EMPTY AS ERROR R-K7P-M2Q FOR BT-01(d)-Procedure IN *;
+  OTHERWISE ASSERT IS NOT PRESENT AS ERROR R-K7P-M2R FOR BT-01(d)-Procedure IN *;</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_reference_schematrongenerator"><a class="anchor" href="#_reference_schematrongenerator"></a>Reference: SchematronGenerator</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><code>SchematronGenerator</code>, in the package <code>eu.europa.ted.eforms.sdk.schematron</code>, writes the Schematron of the SDK. It
+works in two steps. It first turns the plan into a Schematron model (<code>SchematronSchema</code>, <code>SchematronPattern</code>,
+<code>SchematronRule</code>, <code>SchematronAssert</code> and the other classes of the package). It then fills FreeMarker templates with
+that model.</p>
+</div>
+<div class="paragraph">
+<p>Its output is organised as follows:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>One pattern file for each stage with the rules that apply to every notice subtype, such as
+<code>validation-stage-1a.sch</code>, and one for each stage and notice subtype with the other rules, such as
+<code>validation-stage-1a-E2.sch</code>.</p>
+</li>
+<li>
+<p>A <code>complete-validation.sch</code>. It declares the endpoints as parameters (<code>apiUrl-&lt;name&gt;</code>) and the global variables,
+includes all pattern files, and has one phase for each notice subtype, with the patterns that apply to it.</p>
+</li>
+<li>
+<p>These files in two variants: under <code>dynamic/</code> with all rules, and under <code>static/</code> without the dynamic rules, for a
+validation without external services. A pattern file whose rules are all dynamic exists only under <code>dynamic/</code>.
+Each variant has its own <code>complete-validation.sch</code>.</p>
+</li>
+<li>
+<p>A <code>schematrons.json</code> that lists the Schematron files, each with its name, type (<code>static</code> or <code>dynamic</code>) and file
+name. The entries of the pattern files also give their stage. The entries of the <code>complete-validation.sch</code> files
+have no stage.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Each rule-set becomes a Schematron <code>rule</code> with the context path. Each rule becomes an <code>assert</code> or a <code>report</code>, with
+the rule identifier, and with the severity as its role. The <code>FOR</code> target becomes a diagnostic of the finding.</p>
+</div>
+<hr>
+<div class="paragraph">
+<p><strong>See also:</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="../efx/language-reference/rules/rules-file.html" class="xref page">Rules file</a></p>
+</li>
+<li>
+<p><a href="implementing-script-generator.html" class="xref page">Implementing ScriptGenerator</a></p>
+</li>
+<li>
+<p><a href="wiring-and-running.html" class="xref page">Assembling and running a translator</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</article>
+    <div id="widgetContainer">
+      <article class="widget">
+<div class="widget-title">
+    <p>Access other sites in the TED family</p>
+  </div>
+  <div class="links">
+    <a href="https://enotices2.ted.europa.eu/" target="_blank">eNotices2</a>
+    <a href="https://developer.ted.europa.eu/" target="_blank">TED Developer Portal</a>
+    <a href="https://ted.europa.eu/" target="_blank">TED Website</a>
+  </div>
+</article>
+    </div>
+  </div>
+</main>
+
+<script>
+  // Get the current URL
+  var url = window.location.href;
+
+  // Check if the URL ends with 'home/index.html'
+  if (!url.endsWith('/home/index.html')) {
+    // If it doesn't, hide the widget
+    document.getElementById('widgetContainer').style.display = 'none';
+  }
+</script></div>
+<script src="../../../_/js/site.js"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script src="../../../_/js/vendor/docsearch-2.6.3.js"></script>
+<script src="../../../_/js/vendor/search-algolia.js" id="search-script" data-api-key="7bd6f4bbe2cb3188cd99f1625cb00f75" data-api-id="BE8MR7O2G7" data-index-name="ted-docs-idx"></script>
+<!-- Cookie Consent Kit -->
+  <script type="application/json">
+    {
+      "utility" : "cck",
+      "url": {
+        "en": "https://ted.europa.eu/en/cookie-choice",
+        "fr": "https://ted.europa.eu/fr/cookie-choice"
+      },
+      "appendix": {
+        "en": "We use cookies to improve your experience and analyze our traffic.",
+        "fr": "Nous utilisons des cookies pour améliorer votre expérience et analyser notre trafic."
+      },
+      "target": true
+    }
+    </script>
+    
+  <!-- Cookie Consent Kit -->
+  <script>
+    window.addEventListener("cck_all_accepted", function () {
+      var consentAccepted = {consents: {analytics: {status: 1}}};
+      ppms.cm.api('setComplianceSettings', consentAccepted, function (new_consent) { });
+    });
+    window.addEventListener("cck_technical_accepted", function () {
+      var consentRejected = {consents: {analytics: {status: 0}}};
+      ppms.cm.api('setComplianceSettings', consentRejected, function (new_consent) { });
+    });
+  </script>
+<div class="footer">
+    <div class="three-columns">
+
+        <div class="col-md-12 col-lg-4">
+            <div class="ls-footer-logo-DD"><a href="https://docs.ted.europa.eu/home/index.html"><img
+                        alt="TED Developer Docs" class="ls-op" src="../../../_/img/ted-logo-footer2.png"
+                        height="48" /></a></div>
+            <span class="ted-footer__title ted-footer__title--main"></span>
+            <div class="ted-footer__rich-text">
+                <p>This website is managed by:
+                    <u>
+                        <a href="https://op.europa.eu/en/home" target="_blank">Publications Office of the European
+                            Union</a>
+                    </u>
+                </p>
+
+            </div>
+        </div>
+
+        <div class="col-md-12 col-lg-4">
+
+            <h3 class="ted-footer__title">Need Help?</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/en/help-page">Help</a></li>
+                <li class="li-footer"><a href="https://ted.europa.eu/en/contact">Contact the TED Helpdesk</a></li>
+            </ul>
+
+            <h3 class="ted-footer__title">Follow us</h3>
+            <ul class="ul-footer">
+                <li class="li-footer">
+                    <a href="https://x.com/EUPublications"> <img src="../../../_/img/twitter.svg"
+                            class="icon-footer" /><span>X/Twitter</span></a>
+                    <a href="https://www.youtube.com/playlist?list=PLT5rARDev_rkQdFimoHlpv2Och1H0uBLs"><img
+                            src="../../../_/img/youtube.svg" class="icon-footer-2nd" /><span>YouTube</span></a>
+                </li>
+            </ul>
+
+            <h3 class="ted-footer__title">Legal</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/en/legal-notice" target="_blank">Legal Notice</a>
+                </li>
+                <li class="li-footer"><a href="https://ted.europa.eu/en/cookie-choice" target="_blank">Cookies</a>
+                </li>
+                <li class="li-footer"><a
+                        href="https://ted.europa.eu/en/accessibility"
+                        target="_blank">Accessibility</a>
+                </li>
+            </ul>
+
+        </div>
+
+        <div class="col-md-12 col-lg-4">
+
+            <h3 class="ted-footer__title">About us</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/">About TED</a></li>
+            </ul>
+
+            <h3 class="ted-footer__title">Other services</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/TED/main/HomePage.do">EU tenders</a></li>
+                <li class="li-footer"><a href="https://data.europa.eu/en">European data</a></li>
+                <li class="li-footer"><a href="https://op.europa.eu/en/web/eu-vocabularies">EU vocabularies</a></li>
+                <li class="li-footer"><a href="https://cordis.europa.eu/">EU research results</a></li>
+                <li class="li-footer"><a href="https://op.europa.eu/en/web/who-is-who">EU Whoiswho</a></li>
+                <li class="li-footer"><a href="https://op.europa.eu/en/web/librarians-corner">EU publications</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="three-columns">
+        <div class="col-md-12 col-lg-4">
+            <!--<h2 class="sr-only" id="section-title-op">Publications Office of the European Union</h2> -->
+
+            <div class="ls-footer-logo"><a aria-labelledby="section-title-op" href="/"><img alt="European Union"
+                        class="ls-op" /></a></div>
+            <span class="ted-footer__title ted-footer__title--main"></span>
+           
+            <div class="ted-footer__rich-text">
+                <p class="byline-footer">Discover more on <a class="ls-underline" href="https://europa.eu/en/home"><span
+                            style="word-break: keep-all; white-space: nowrap; text-decoration: underline!important">europa.eu</span></a>
+                </p>
+
+            </div>
+        </div>
+        <div class="col-md-12 col-lg-4">
+            <h3 class="ted-footer__title">Contact the EU</h3>
+
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="tel:0080067891011">Call us 00 800 6 7 8 9 10 11</a></li>
+                <li class="li-footer"><a href="https://european-union.europa.eu/contact-eu/call-us_en">Use other
+                        Telephone options</a></li>
+                <li class="li-footer"><a href="https://european-union.europa.eu/contact-eu/write-us_en">Write to us via
+                        our contact forms</a></li>
+                <li class="li-footer"><a href="https://european-union.europa.eu/contact-eu/meet-us_en">Meet us at one of
+                        the EU centres</a></li>
+
+            </ul>
+
+        </div>
+        <div class="col-md-12 col-lg-4">
+             <h3 class="ted-footer__title">Social Media</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a
+                        href="https://european-union.europa.eu/contact-eu/social-media-channels_en#/search"><i
+                            aria-hidden="true" class="gs-icon-twitter"></i>Search of EU social media channels</a></li>
+
+            </ul>
+            <h3 class="ted-footer__title">EU institutions and bodies</h3>
+
+            <ul class="ul-footer">
+                <li class="li-footer institutions"><a href="https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies/search-all-eu-institutions-and-bodies_en">Search all EU institutions and bodies</a></li>
+               
+            </ul>
+        </div>
+    </div>
+</div>  </body>
+</html>

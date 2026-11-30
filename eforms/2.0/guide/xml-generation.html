@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Saving a notice in XML :: TED Developer Docs</title>
+    <link rel="canonical" href="https://docs.ted.europa.eu/eforms/latest/guide/xml-generation.html">
+    <meta name="generator" content="Antora 3.1.7">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+    <link rel="stylesheet" href="../../../_/css/custom.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/docsearch-2.6.3.css">
+        <link rel="apple-touch-icon" sizes="180x180" href="../../../_/img/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../../_/img/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../../_/img/icons/favicon-16x16.png">
+    <link rel="mask-icon" href="../../../_/img/icons/safari-pinned-tab.svg" color="#5bbad5">
+    <link rel="shortcut icon" href="../../../_/img/icons/favicon.ico">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="msapplication-config" content="../../../_/img/icons/browserconfig.xml">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="stylesheet" href="../../../_/css/custom.css">
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <meta content="IE=edge" http-equiv="X-UA-Compatible" />
+<meta name="google-site-verification" content="google8bce9cd167a02a39.html" />
+<script>var uiRootPath = '../../../_'</script>
+<script defer src="https://webtools.europa.eu/load.js" type="text/javascript"></script>  </head>
+  <body class="article">
+ <!-- Piwik PRO Tracking Code -->
+ <!-- followed the istructions bellow -->
+<!-- citnet.tech.ec.europa.eu/CITnet/jira/secure/attachment/3485014/OP_PiwikPRO_TED-docs-installation-CCK-web-analytics_v1.txt -->
+  <script type="text/javascript">
+    (function (window, document, dataLayerName, id) {
+      window[dataLayerName] = window[dataLayerName] || [], window[dataLayerName].push({start: (new Date).getTime(), event: "stg.start"});
+      var scripts = document.getElementsByTagName('script')[0], tags = document.createElement('script');
+      function stgCreateCookie(a, b, c) {var d = ""; if (c) {var e = new Date; e.setTime(e.getTime() + 24 * c * 60 * 60 * 1e3), d = "; expires=" + e.toUTCString(); f = "; SameSite=Strict"} document.cookie = a + "=" + b + d + f + "; path=/"}
+      var isStgDebug = (window.location.href.match("stg_debug") || document.cookie.match("stg_debug")) && !window.location.href.match("stg_disable_debug"); stgCreateCookie("stg_debug", isStgDebug ? 1 : "", isStgDebug ? 14 : -1);
+      var qP = []; dataLayerName !== "dataLayer" && qP.push("data_layer_name=" + dataLayerName), isStgDebug && qP.push("stg_debug"); var qPString = qP.length > 0 ? ("?" + qP.join("&")) : "";
+      tags.async = !0, tags.src = "https://analytics.webanalytics.op.europa.eu/containers/" + id + ".js" + qPString, scripts.parentNode.insertBefore(tags, scripts);
+      !function (a, n, i) {a[n] = a[n] || {}; for (var c = 0; c < i.length; c++)!function (i) {a[n][i] = a[n][i] || {}, a[n][i].api = a[n][i].api || function () {var a = [].slice.call(arguments, 0); "string" == typeof a[0] && window[dataLayerName].push({event: n + "." + i + ":" + a[0], parameters: [].slice.call(arguments, 1)})}}(i[c])}(window, "ppms", ["tm", "cm"]);
+    })(window, document, 'dataLayer', '363c8269-fce7-42d6-88eb-0abc9e22ea96');
+  </script><script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js" crossorigin="anonymous"></script>
+<script defer src="https://europa.eu/webtools/load.js?globan=1110" type="text/javascript"></script>
+<div class="eu-flag">
+    <nav class="navbar-scrollable">
+        <div class="navbar-brand">
+
+            <div class="eu-emblem" style="display: inline-block;">
+                <!-- flag and logo-->
+                <a href="https://european-union.europa.eu/index_en" target="_blank">
+                    <div class="eu-emblem-std-en"><span></span>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+        <div class="sep-frame">
+            <div class="rect-grey"></div>
+        </div>
+    </nav>
+
+</div>
+
+<div class="eu-tenders">
+    <nav class="navbar">
+        <div class="text-eu-tenders">
+            <a href="https://ted.europa.eu/en/" target="_blank">EU tenders</a>
+        </div>
+        <div id="topbar-nav" class="navbar-menu">
+
+            <div class="text-eu-subtext-text">
+                <a href="https://docs.ted.europa.eu">TED Developer Docs</a>
+            </div>
+            <div class="text-eu-subtext-label">
+                <a href="https://docs.ted.europa.eu">Documentation for TED developers and eSenders</a>
+            </div>
+            <div class="navbar-end">
+                <div class="navbar-item search">
+                    <input id="search-input" type="text" placeholder="Search docs">
+                </div>
+            </div>
+        </div>
+    </nav>
+</div>
+<div class="body">
+<div class="nav-container" data-component="eforms" data-version="2.0">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">eForms SDK</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../eforms-common/FAQ/index.html">Frequently Asked Questions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../eforms-common/preview/index.html">Preview Environment</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../eforms-common/roadmap/index.html">SDK Roadmap</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../eforms-common/active-versions/index.html">Active SDK Versions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../eforms-common/versioning/index.html">SDK Versioning</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>General Reference</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../schema/index.html">eForms Specification</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/introduction.html">Introduction</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/documents-forms-and-notices.html">Documents, forms &amp; notices</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/notice-content.html">Notice content</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Elements</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../schema/schemas.html">Schemas</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../schema/notices-xml-structure.html">Notices XML structure</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../schema/notice-information.html">Notice information</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../schema/procedure-lot-part-information.html">Procedure, Group of Lots, Lot &amp; Part related information</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../schema/competition-results.html">Competition Results</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../schema/parties.html">Parties</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/change-notice.html">Change notice</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/contract-modification-notice.html">Contract Modification Notice</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/withheld-publication.html">Withheld publication of information</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/codelists-and-fields.html">Codelists and Fields</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/identifiers.html">Identifiers</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/acronyms-and-abbreviations.html">Acronyms &amp; abbreviations</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/terms-and-definitions.html">Terms &amp; definitions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/other-resources.html">Other Resources</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../reference/index.html">Metadata Reference</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../reference/business-terms/index.html">Business Terms</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../reference/business-rules/index.html">Business Rules</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../reference/code-lists/index.html">Codelists</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>SDK Contents</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../fields/index.html">Field metadata</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../fields/xml-structure.html">XML Structure</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../codelists/index.html">Codelists</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../notice-types/index.html">Notice Types</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../viewer-templates/index.html">View Templates</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../translations/index.html">Translations</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../schemas/index.html">XML Schemas</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../schematrons/index.html">Schematron</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../efx/efx-grammar.html">EFX grammar</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>EFX</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../efx/index.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../efx/language-reference/index.html">Language Reference</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Foundations</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/foundations/lexical-structure.html">Lexical structure</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/foundations/notice-data.html">Notice data</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/foundations/context.html">Context</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/foundations/data-types.html">Data types</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/foundations/typing.html">Typing</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Expressions</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/expressions/expression-forms.html">Expression forms</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/expressions/literals.html">Literals</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/expressions/references.html">References</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/expressions/variables.html">Variables</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/expressions/operators.html">Operators</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/expressions/conditional.html">Conditional expression</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/expressions/sequences.html">Sequences and iteration</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/expressions/function-calls.html">Function calls</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/expressions/regular-expressions.html">Regular expressions</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../efx/language-reference/functions/index.html">Built-in functions</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/functions/conversion.html">Conversion functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/functions/text.html">Text functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/functions/numeric.html">Numeric functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/functions/indicator.html">Indicator functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/functions/date-time-duration.html">Date, time and duration functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/functions/sequence.html">Sequence functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/functions/template-only.html">Template-only functions</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Templates</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/templates/template-file.html">Template files</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/templates/declarations.html">Declarations</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/templates/sections.html">Sections</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/templates/template-lines.html">Template lines</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/templates/content.html">Template content</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Rules</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/rules/rules-file.html">Rules files</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/rules/declarations.html">Declarations</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/rules/validation-stages.html">Validation stages</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/rules/rule-sets.html">Rule-sets</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/rules/rule-clauses.html">Rules and rule clauses</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Appendices</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/appendices/operator-precedence.html">Operator precedence</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/appendices/type-conversions.html">Type conversions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/appendices/syntax-summary.html">Syntax summary</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/appendices/keywords.html">Keywords</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/appendices/changes-from-efx-1.html">Changes from EFX-1</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/appendices/glossary.html">Glossary</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/appendices/index-of-terms.html">Index</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Developer Guide</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="index.html">Start Here</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="understanding-the-sdk.html">Understanding the SDK</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="sdk-glossary.html">SDK glossary</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Working with the SDK</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="notice-forms.html">Create the forms</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="xml-generation.html">Generate XML</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="visualisation.html">Visualise notices</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="validation.html">Validate notices</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="implementing-eforms-without-the-sdk.html">Working without the SDK</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Java Libraries</strong></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../efx-toolkit/index.html">EFX Toolkit</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../efx-toolkit/getting-started.html">Getting started</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../efx-toolkit/which-translator.html">Choosing a translator</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Implementation guide</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx-toolkit/expression-model.html">The expression and markup model</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx-toolkit/implementing-script-generator.html">Implementing ScriptGenerator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx-toolkit/implementing-markup-generator.html">Implementing MarkupGenerator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx-toolkit/implementing-validator-generator.html">Implementing ValidatorGenerator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx-toolkit/using-symbol-resolver.html">Using the symbol resolver</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx-toolkit/wiring-and-running.html">Assembling and running a translator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx-toolkit/testing.html">Testing a translator</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../efx-toolkit/working-with-types.html">Working with EFX types</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Architecture</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx-toolkit/type-resolution.html">Type system internals</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx-toolkit/call-stack-architecture.html">Call stack architecture</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx-toolkit/symbol-resolver.html">Symbol resolver architecture</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../eforms-common/eforms-core/index.html">eForms Core Library</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Sample Applications</strong></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../eforms-common/notice-viewer/index.html">Notice Viewer (Java)</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../eforms-common/notice-editor/index.html">Notice Editor (Java)</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+      <div class="context">
+          <span class="title">eForms SDK</span>
+          <span class="version">2.0.0-alpha</span>
+      </div>
+  <ul class="components">
+      <li class="component is-current">
+        <a class="title" href="../../latest/index.html">eForms SDK</a>
+        <ul class="versions">
+            <li class="version is-current">
+              <a href="../index.html">2.0.0-alpha</a>
+            </li>
+            <li class="version is-latest">
+              <a href="../../latest/index.html">1.16</a>
+            </li>
+            <li class="version">
+              <a href="../../1.15/index.html">1.15</a>
+            </li>
+            <li class="version">
+              <a href="../../1.14/index.html">1.14</a>
+            </li>
+            <li class="version">
+              <a href="../../1.13/index.html">1.13</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../EPO/latest/index.html">eProcurement Ontology</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../EPO/latest/index.html">5.2.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/5.1/index.html">5.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/5/index.html">5.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/4.2/index.html">4.2.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/4.1/index.html">4.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/4/index.html">4.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/3.1/index.html">3.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/3.0.1/index.html">3.0.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/2.0.1/index.html">2.0.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/2.0.0/index.html">2.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/1.0.0/index.html">1.0.0</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../ESPD-EDM/latest/index.html">ESPD EDM</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../ESPD-EDM/latest/index.html">4.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../ESPD-EDM/4.0.0/index.html">4.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../ESPD-EDM/3.3.0/index.html">3.3.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../ESPD-EDM/3.2.0/index.html">3.2.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../ESPD-EDM/3.1.0/index.html">3.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../ESPD-EDM/3.0.1/index.html">3.0.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../ESPD-EDM/2.1.1/index.html">2.1.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../ESPD-EDM/2.0.2/index.html">2.0.2</a>
+            </li>
+            <li class="version">
+              <a href="../../../ESPD-EDM/1.0.2/index.html">1.0.2</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../M2O/latest/index.html">Model2Owl Documentation</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../M2O/latest/index.html">3.1.0</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../api/latest/index.html">TED API</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../api/latest/index.html">3.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../api/2.0/index.html">2.0</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../ODS/latest/index.html">TED Open Data</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../ODS/latest/index.html">1.0</a>
+            </li>
+        </ul>
+      </li>
+  </ul>
+</div>    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../../../home/index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">eForms SDK</a></li>
+    <li>Working with the SDK</li>
+    <li><a href="xml-generation.html">Generate XML</a></li>
+  </ul>
+</nav>
+<div class="page-versions">
+  <button class="version-menu-toggle" title="Show other versions of page">2.0.0-alpha</button>
+  <div class="version-menu">
+    <a class="version is-current" href="xml-generation.html">2.0.0-alpha</a>
+    <a class="version" href="../../latest/guide/xml-generation.html">1.16</a>
+    <a class="version" href="../../1.15/guide/xml-generation.html">1.15</a>
+    <a class="version" href="../../1.14/guide/xml-generation.html">1.14</a>
+    <a class="version" href="../../1.13/guide/xml-generation.html">1.13</a>
+  </div>
+</div>
+</div>
+  <div class="content">
+    <aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+    <article class="doc">
+<h1 class="page">Saving a notice in XML</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>Your user has filled in their notice on the screen. It is now time to write the data of the notice into an XML file,
+which you will submit for publication.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+The first thing to get right is the XML. The XML file that you generate must comply with the eForms
+schema. This is not easy, but once you get it right, future changes of the schema will no longer cause you work. The
+rest of this page shows how to do it.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>The data of the notice is still in a data structure of your application. You have designed this data structure, and
+it probably matches the needs of your user interface. This page calls this data structure the <strong>visual model</strong> (see
+<a href="#_definitions">Definitions</a>).</p>
+</div>
+<div class="paragraph">
+<p>Your aim is to take the data out of the <strong>visual model</strong>, and to change its form so that you can easily write it in
+XML. In other words, you want to move your data to another data structure, closer to the physical form that your data
+will take in the XML file. This page calls this target data structure the <strong>physical model</strong> (see
+<a href="#_definitions">Definitions</a>).</p>
+</div>
+<div class="paragraph">
+<p>So saving the data of your notice becomes a transformation from a <strong>visual model</strong> to a <strong>physical model</strong>.</p>
+</div>
+<div class="paragraph">
+<p>You could try to do this transformation in one step, but it would probably be too complicated to get right, because
+the visual and physical models are too different. One matches how the user sees a notice on their screen. The other
+matches the physical structure of the notice in an XML file. Fields that appear together on the screen can be stored
+in completely different parts of the XML. So, to make things simpler, break this transformation into two steps:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Transform the data of your notice from your <strong>visual model</strong> to an intermediate model. This model leaves the
+<strong>visual structure</strong> behind, but keeps all the information needed to build the <strong>physical model</strong>.</p>
+</li>
+<li>
+<p>Transform your data from this intermediate model to the <strong>physical model</strong>.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>This page calls this intermediate model the <strong>conceptual model</strong>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_definitions"><a class="anchor" href="#_definitions"></a>Definitions</h2>
+<div class="sectionbody">
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Visual model</dt>
+<dd>
+<p>The data model of the notice data while the user edits the notice. This data model contains visual
+items, such as sections of the notice, groups of controls and input controls, with the values that the user entered.
+It is called a visual model because its structure follows the structure of the notice on the screen of the user.</p>
+</dd>
+<dt class="hdlist1">Conceptual model</dt>
+<dd>
+<p>A data model that follows the way the eForms SDK sees a notice. This data model contains <code>nodes</code>
+and <code>fields</code>, and follows the logical structure of a notice as the eForms SDK defines it (in <code>fields/fields.json</code>).</p>
+</dd>
+<dt class="hdlist1">Physical model</dt>
+<dd>
+<p>A data model that follows the physical structure that the notice data will have in the XML file.
+This model contains XML elements and XML attributes, and follows the structure of the notice that the eForms schema
+defines.</p>
+</dd>
+</dl>
+</div>
+<div class="sect2">
+<h3 id="_items_of_the_conceptual_model"><a class="anchor" href="#_items_of_the_conceptual_model"></a>Items of the conceptual model</h3>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>node</code></dt>
+<dd>
+<p>A <code>node</code> is a structural item of the conceptual model. Every <code>node</code>, except the root <code>node</code>, has a parent
+<code>node</code>. Every <code>node</code> has an XPath relative to the absolute XPath of its parent <code>node</code>. The relative XPath of a <code>node</code>
+can contain more than one <code>step</code>, each of which stands for an XML element. A forward slash <code>/</code> always separates XPath
+<code>steps</code>. A <code>node</code> can contain child <code>nodes</code> and <code>fields</code>. A <code>node</code> can be repeatable or not.</p>
+</dd>
+<dt class="hdlist1">Repeatable <code>node</code></dt>
+<dd>
+<p>A repeatable <code>node</code> can repeat inside its parent <code>node</code>. When a <code>node</code> is repeatable, the XML
+element that repeats in the XML document is the first XML element (the first <code>step</code>) of its relative XPath. A
+repeatable <code>node</code> can have several other repeatable <code>nodes</code> in its <code>node-path</code>.</p>
+</dd>
+<dt class="hdlist1"><code>node-path</code></dt>
+<dd>
+<p>The <code>node-path</code> of a <code>node</code> is the list of all the ancestors of the <code>node</code>, in the order of the
+hierarchy: from the root <code>node</code> down to the <code>node</code> itself. The <code>node-path</code> is similar to an XPath, but each <code>step</code> is
+the identifier of a <code>node</code>, not an XML element. The <code>node-path</code> of a <code>field</code> is the <code>node-path</code> of its parent <code>node</code>,
+followed by the identifier of the <code>field</code>.</p>
+</dd>
+<dt class="hdlist1"><code>field</code></dt>
+<dd>
+<p>A <code>field</code> is a data item of the conceptual model. Every <code>field</code> has a parent <code>node</code>. Every <code>field</code> has an
+XPath relative to the absolute XPath of its parent <code>node</code>. The relative XPath of a <code>field</code> can contain more than one
+<code>step</code>, each of which stands for an XML element or an XML attribute. A forward slash <code>/</code> always separates XPath
+<code>steps</code>. The relative XPath of a <code>field</code> can point to an XML element or to an XML attribute. A <code>field</code> can be
+repeatable or not.</p>
+</dd>
+<dt class="hdlist1">Repeatable <code>field</code></dt>
+<dd>
+<p>A repeatable <code>field</code> can repeat inside its parent <code>node</code>. When a <code>field</code> is repeatable, the XML
+element that repeats in the XML document is the first XML element (the first <code>step</code>) of its relative XPath. A
+repeatable <code>field</code> can have several repeatable <code>nodes</code> in its <code>node-path</code>.</p>
+</dd>
+<dt class="hdlist1">Multilingual <code>field</code></dt>
+<dd>
+<p>A multilingual <code>field</code> is never repeatable. However, the user can create several instances of
+a multilingual <code>field</code>, to store its text in different languages. All the instances of a multilingual <code>field</code> belong
+next to each other, inside the parent <code>node</code> of the <code>field</code>.</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_items_of_the_visual_model"><a class="anchor" href="#_items_of_the_visual_model"></a>Items of the visual model</h3>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>display-group</code></dt>
+<dd>
+<p>A <code>display-group</code> is a structural item of the visual model. It stands for a section of the notice,
+or for a group of <code>input-fields</code>. Every <code>display-group</code>, except the root <code>display-group</code>, has a parent
+<code>display-group</code>. A <code>display-group</code> can contain several other <code>display-groups</code>, and several <code>input-fields</code>. A
+<code>display-group</code> can be <code>repeatable</code> or not.</p>
+</dd>
+<dt class="hdlist1">Repeatable <code>display-group</code></dt>
+<dd>
+<p>A repeatable <code>display-group</code> can occur more than once inside its parent
+<code>display-group</code>. A repeatable <code>display-group</code> <strong>always</strong> matches a repeatable <code>node</code> of the conceptual model.</p>
+</dd>
+<dt class="hdlist1"><code>input-field</code></dt>
+<dd>
+<p>An <code>input-field</code> is a data item of the visual model. It stands for an input control of the form, in
+which the user enters the data of a specific <code>field</code>. An <code>input-field</code> always matches a <code>field</code> of the conceptual
+model. An <code>input-field</code> can be repeatable or not.</p>
+</dd>
+<dt class="hdlist1">Repeatable <code>input-field</code></dt>
+<dd>
+<p>A repeatable <code>input-field</code> can occur more than once inside its parent <code>display-group</code>. A
+repeatable <code>input-field</code> always matches a repeatable <code>field</code> of the conceptual model.</p>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_step_1_from_the_visual_model_to_the_conceptual_model"><a class="anchor" href="#_step_1_from_the_visual_model_to_the_conceptual_model"></a>Step 1: from the visual model to the conceptual model</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>When you built your visual model, you used the visual structure of the notice type definition files of the eForms
+SDK. To transform the notice data to the conceptual model, go through all the items of the visual model, one by one,
+and follow the steps described here.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+You can go through the tree of the visual model in several ways. Choose the way that makes most sense to you.
+The Publications Office goes through the visual model depth first, that is, it goes down each branch to its end
+before it moves to the next branch. This page assumes that you use the visitor design pattern, or a similar
+approach, in which a method "visits" each item of the tree in turn.
+</td>
+</tr>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_visiting_the_items_of_your_visual_model"><a class="anchor" href="#_visiting_the_items_of_your_visual_model"></a>Visiting the items of your visual model</h3>
+<div class="paragraph">
+<p>First, create all the repeatable <code>nodes</code> needed in the conceptual model. This is the most difficult part, and the
+most important one to get right.</p>
+</div>
+<div class="paragraph">
+<p>It works as follows. For every repeatable <code>node</code> that needs to appear in the conceptual model, your visual model
+always has a repeatable <code>display-group</code> that matches that <code>node</code>. So go through all the <code>display-groups</code> of your
+visual model, and check whether each of them matches a <code>node</code>.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+Go through the tree depth first, starting from the <code>display-groups</code> at the root level of your visual
+model. For this, your visual model must keep its hierarchy, so that you can move to the parent item and to the child
+items of any visual item that you visit.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>If a <code>display-group</code> is not repeatable, continue to its first child <code>display-group</code>. As soon as you find a
+repeatable <code>display-group</code>, create one or more <code>nodes</code> for it in the conceptual model: as many <code>nodes</code> as the number
+of times that the user has repeated the <code>display-group</code> in the notice data.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+When a <code>node</code> is marked as <code>repeatable</code>, the <code>node</code> itself repeats inside its parent <code>node</code>.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Before you create a <code>node</code> in the conceptual model, always create its parent <code>node</code> first. In this way, you always
+create the root <code>node</code> of the conceptual model first, and there is always a parent <code>node</code> to which you can attach
+your new <code>node</code>. Once the parent <code>node</code> exists, create one <code>node</code> for each instance of the repeatable
+<code>display-group</code>, and attach it to its parent <code>node</code> in the conceptual model.</p>
+</div>
+<div class="sidebarblock">
+<div class="content">
+<div class="title">When you create a <code>node</code></div>
+<div class="paragraph">
+<p>When you add a <code>node</code> to your conceptual model, give it an instance identifier that no other <code>node</code> has. Give the
+same instance identifier to the matching <code>display-group</code> of your visual model. You do this so that you can later find
+the instance of the <code>display-group</code> that matches a given instance of a <code>node</code>, and the other way round.</p>
+</div>
+<div class="paragraph">
+<p>You may also manage without instance identifiers, depending on how your recursive algorithm is built. What matters is
+that you can match an instance of a <code>display-group</code> with the matching instance of a <code>node</code>. If you can do this
+without instance identifiers, that is fine too. The Publications Office recommends instance identifiers, because with
+them you always match each instance of a <code>display-group</code> with the right instance of a <code>node</code>.</p>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Continue the search, depth first, until you find the next repeatable <code>display-group</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_nested_repeatable_display_groups"><a class="anchor" href="#_nested_repeatable_display_groups"></a>Nested repeatable <code>display-groups</code></h3>
+<div class="paragraph">
+<p>What if a repeatable <code>display-group</code> is nested inside one or more repeatable <code>display-groups</code>? In such a case, you can
+safely assume that the visual and the conceptual models always nest in the same way.</p>
+</div>
+<div class="paragraph">
+<p>For example, suppose that you visit the repeatable <code>display-group-B</code>, which has a repeatable ancestor
+<code>display-group-A</code> in the visual model. <code>node-A</code> is the repeatable <code>node</code> that matches <code>display-group-A</code>, and <code>node-B</code>
+the one that matches <code>display-group-B</code>. You can then assume that the repeatable <code>node-A</code> is also an ancestor of the
+repeatable <code>node-B</code> in the conceptual model.</p>
+</div>
+<div class="paragraph">
+<p>Here you see why you go through the tree depth first. You have already visited and processed all the repeatable
+ancestors of the <code>display-group</code>, so their matching <code>nodes</code> already exist in the conceptual model. You only need to
+find the right instance of the repeatable ancestor <code>node</code>, to which you attach the new <code>node</code>.</p>
+</div>
+<div class="paragraph">
+<p>For this, you need the instance identifiers. You are going through the visual model depth first, and you are
+visiting a repeatable <code>display-group</code>. Find its first ancestor that is also repeatable, and take its instance
+identifier. Look for the <code>node</code> of the conceptual model with the same instance identifier: this is the <code>node</code> that
+you need. From that <code>node</code>, rebuild the <code>node-path</code> down to the <code>node</code> that you want to attach.</p>
+</div>
+<div class="paragraph">
+<p>Continue the search, depth first, until the end. You now have a conceptual model that contains all the <code>nodes</code>
+needed to build your physical model.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_visiting_input_fields"><a class="anchor" href="#_visiting_input_fields"></a>Visiting <code>input-fields</code></h3>
+<div class="paragraph">
+<p>When you visit an <code>input-field</code>, add the matching <code>field</code> to your conceptual model.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Much of what applies when you visit an <code>input-field</code> is the same as when you visit a repeatable
+<code>display-group</code>. This description is short, because it assumes that you have just read the previous part of this
+page, and know the concepts involved.
+</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+As with <code>nodes</code>, before you add a <code>field</code> to the conceptual model, always add its parent <code>node</code> first.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>An <code>input-field</code> never has a repeatable ancestor in the visual model, unless that ancestor matches a repeatable
+<code>node</code> that is also an ancestor of the matching <code>field</code>. So, whenever you visit an <code>input-field</code>, you can safely
+assume that you have already visited its repeatable ancestors, and that their matching <code>nodes</code> already exist in the
+conceptual model.</p>
+</div>
+<div class="paragraph">
+<p>If the <code>input-field</code> has repeatable ancestors in the visual model, follow the same steps as for nested repeatable
+<code>display-groups</code>. Find the first repeatable ancestor in the visual model, and go to the matching <code>node</code> in the
+conceptual model. From there, rebuild all the <code>nodes</code> of the <code>node-path</code> of the <code>field</code> that are needed, until you can
+add the <code>field</code> itself.</p>
+</div>
+<div class="paragraph">
+<p>If the <code>input-field</code> is repeatable, add as many instances of the matching <code>field</code> to the conceptual model as the
+number of times that the user repeated the <code>input-field</code> in the notice form.</p>
+</div>
+<div class="paragraph">
+<p>If the <code>input-field</code> has no repeatable ancestors, create the ancestor <code>nodes</code> that the conceptual model does not
+contain yet. A <code>node</code> that has no repeatable ancestors appears only once.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_step_2_from_the_conceptual_model_to_the_physical_model"><a class="anchor" href="#_step_2_from_the_conceptual_model_to_the_physical_model"></a>Step 2: from the conceptual model to the physical model</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>You now have all the data of the notice in a new data structure, the conceptual model, which is much closer to the
+final form of the notice data in the XML file. Your aim is now to transform the notice data from the conceptual model
+to the physical model, so that you can then write it in XML.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+The conceptual model contains <code>nodes</code> and <code>fields</code>. The physical model contains XML elements and attributes.
+Each <code>node</code> and <code>field</code> has an XPath relative to its parent <code>node</code>. This relative XPath contains one or more <code>steps</code>,
+separated by a forward slash '/'. Each of these <code>steps</code> is an XML element or an XML attribute.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>To build your physical model, you need to create the XML elements that the relative XPath of each <code>node</code> and
+<code>field</code> of your conceptual model describes. For this, go through the conceptual model item by item. Go through it depth first again,
+starting from the root node.</p>
+</div>
+<div class="sect2">
+<h3 id="_visiting_a_node"><a class="anchor" href="#_visiting_a_node"></a>Visiting a <code>node</code></h3>
+<div class="paragraph">
+<p>When you visit a <code>node</code> of the conceptual model, take its relative XPath and extract its <code>steps</code>. Add an XML element
+to the physical model for each <code>step</code> that you extracted.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+If the <code>node</code> is repeatable, repeat <strong>only the first</strong> <code>step</code> that you extracted from its relative XPath.
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_visiting_a_field"><a class="anchor" href="#_visiting_a_field"></a>Visiting a <code>field</code></h3>
+<div class="paragraph">
+<p>As for a <code>node</code>, extract all the <code>steps</code> of the relative XPath of the <code>field</code> that you are visiting, and add them to
+the physical model.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+If the <code>field</code> is repeatable, repeat only the XML element that matches the first <code>step</code> that you
+extracted.
+</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Some fields point to XML attributes. Make sure that your physical model shows this, so that you can take it into
+account when you write the XML.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Once you have visited all the <code>nodes</code> and <code>fields</code> of the conceptual model, you have a complete physical model, which
+you can write directly in XML.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_getting_the_xml_elements"><a class="anchor" href="#_getting_the_xml_elements"></a>Getting the XML elements</h3>
+<div class="paragraph">
+<p>You have to extract the XML elements and XML attributes that you add to your physical model from the relative XPaths
+in <code>fields.json</code>. These XPaths are not always simple: many of them contain one or more predicates.</p>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+Splitting the XPath text at each <code>'/'</code> does not work. You can use regular expressions to extract the steps. The
+Publications Office uses an XPath parser, to be safe.
+</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+For now, you need to extract the <code>steps</code> from the XPath yourself. The Publications Office intends to give this
+information directly in <code>fields.json</code>, in a future release of the SDK.
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_getting_the_order_of_the_xml_elements_right"><a class="anchor" href="#_getting_the_order_of_the_xml_elements_right"></a>Getting the order of the XML elements right</h3>
+<div class="paragraph">
+<p>In <code>fields/fields.json</code>, a property called <code>xsdSequenceOrder</code> is available for every field that does not point to an
+XML attribute, and for every node except <code>ND-Root</code>. For more information, see the
+<a href="../fields/index.html" class="xref page">field metadata documentation</a>.</p>
+</div>
+<div class="paragraph">
+<p>A simplified example of a field in <code>fields.json</code>:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>{
+    "id" : "BT-13713-LotResult",
+    "parentNodeId" : "ND-LotResult",
+    "xpathRelative" : "efac:TenderLot/cbc:ID",
+    "xsdSequenceOrder" : [ { "efac:TenderLot" : 16 }, { "cbc:ID" : 1 } ]</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Here, the <code>xpathRelative</code> has two parts. For each part, <code>xsdSequenceOrder</code> gives the position of the element among
+the children of the same parent element:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>efac:TenderLot</code> has the position 16 among the children of the element of the parent node <code>ND-LotResult</code>. So up to
+15 elements can come before it.</p>
+</li>
+<li>
+<p><code>cbc:ID</code> has the position 1 among the children of <code>efac:TenderLot</code>. So, if it is present, it must be the first
+child.</p>
+</li>
+</ul>
+</div>
+<div class="sect3">
+<h4 id="_order_of_repeated_elements"><a class="anchor" href="#_order_of_repeated_elements"></a>Order of repeated elements</h4>
+<div class="paragraph">
+<p>If a field or node is repeatable, the repeated elements must be next to each other in the XML. Keep the original
+order of the repeated items.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_order_of_attributes"><a class="anchor" href="#_order_of_attributes"></a>Order of attributes</h4>
+<div class="paragraph">
+<p>XML does not set an order for attributes, but you can sort them in alphabetical order. In this way, the order of
+the attributes does not vary each time that you generate the XML of the same notice.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_example_sorting_algorithm"><a class="anchor" href="#_example_sorting_algorithm"></a>Example sorting algorithm</h4>
+<div class="paragraph">
+<p>The Publications Office recommends that you first build the whole XML of the notice, and sort it at the end. The
+<a href="https://github.com/OP-TED/eforms-notice-editor">editor demo</a> contains an algorithm that sorts the XML of a
+notice. Before SDK 1.8, the sorting algorithm of the editor demo relied only on information found in the schemas
+(XSD) of the SDK.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</article>
+    <div id="widgetContainer">
+      <article class="widget">
+<div class="widget-title">
+    <p>Access other sites in the TED family</p>
+  </div>
+  <div class="links">
+    <a href="https://enotices2.ted.europa.eu/" target="_blank">eNotices2</a>
+    <a href="https://developer.ted.europa.eu/" target="_blank">TED Developer Portal</a>
+    <a href="https://ted.europa.eu/" target="_blank">TED Website</a>
+  </div>
+</article>
+    </div>
+  </div>
+</main>
+
+<script>
+  // Get the current URL
+  var url = window.location.href;
+
+  // Check if the URL ends with 'home/index.html'
+  if (!url.endsWith('/home/index.html')) {
+    // If it doesn't, hide the widget
+    document.getElementById('widgetContainer').style.display = 'none';
+  }
+</script></div>
+<script src="../../../_/js/site.js"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script src="../../../_/js/vendor/docsearch-2.6.3.js"></script>
+<script src="../../../_/js/vendor/search-algolia.js" id="search-script" data-api-key="7bd6f4bbe2cb3188cd99f1625cb00f75" data-api-id="BE8MR7O2G7" data-index-name="ted-docs-idx"></script>
+<!-- Cookie Consent Kit -->
+  <script type="application/json">
+    {
+      "utility" : "cck",
+      "url": {
+        "en": "https://ted.europa.eu/en/cookie-choice",
+        "fr": "https://ted.europa.eu/fr/cookie-choice"
+      },
+      "appendix": {
+        "en": "We use cookies to improve your experience and analyze our traffic.",
+        "fr": "Nous utilisons des cookies pour améliorer votre expérience et analyser notre trafic."
+      },
+      "target": true
+    }
+    </script>
+    
+  <!-- Cookie Consent Kit -->
+  <script>
+    window.addEventListener("cck_all_accepted", function () {
+      var consentAccepted = {consents: {analytics: {status: 1}}};
+      ppms.cm.api('setComplianceSettings', consentAccepted, function (new_consent) { });
+    });
+    window.addEventListener("cck_technical_accepted", function () {
+      var consentRejected = {consents: {analytics: {status: 0}}};
+      ppms.cm.api('setComplianceSettings', consentRejected, function (new_consent) { });
+    });
+  </script>
+<div class="footer">
+    <div class="three-columns">
+
+        <div class="col-md-12 col-lg-4">
+            <div class="ls-footer-logo-DD"><a href="https://docs.ted.europa.eu/home/index.html"><img
+                        alt="TED Developer Docs" class="ls-op" src="../../../_/img/ted-logo-footer2.png"
+                        height="48" /></a></div>
+            <span class="ted-footer__title ted-footer__title--main"></span>
+            <div class="ted-footer__rich-text">
+                <p>This website is managed by:
+                    <u>
+                        <a href="https://op.europa.eu/en/home" target="_blank">Publications Office of the European
+                            Union</a>
+                    </u>
+                </p>
+
+            </div>
+        </div>
+
+        <div class="col-md-12 col-lg-4">
+
+            <h3 class="ted-footer__title">Need Help?</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/en/help-page">Help</a></li>
+                <li class="li-footer"><a href="https://ted.europa.eu/en/contact">Contact the TED Helpdesk</a></li>
+            </ul>
+
+            <h3 class="ted-footer__title">Follow us</h3>
+            <ul class="ul-footer">
+                <li class="li-footer">
+                    <a href="https://x.com/EUPublications"> <img src="../../../_/img/twitter.svg"
+                            class="icon-footer" /><span>X/Twitter</span></a>
+                    <a href="https://www.youtube.com/playlist?list=PLT5rARDev_rkQdFimoHlpv2Och1H0uBLs"><img
+                            src="../../../_/img/youtube.svg" class="icon-footer-2nd" /><span>YouTube</span></a>
+                </li>
+            </ul>
+
+            <h3 class="ted-footer__title">Legal</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/en/legal-notice" target="_blank">Legal Notice</a>
+                </li>
+                <li class="li-footer"><a href="https://ted.europa.eu/en/cookie-choice" target="_blank">Cookies</a>
+                </li>
+                <li class="li-footer"><a
+                        href="https://ted.europa.eu/en/accessibility"
+                        target="_blank">Accessibility</a>
+                </li>
+            </ul>
+
+        </div>
+
+        <div class="col-md-12 col-lg-4">
+
+            <h3 class="ted-footer__title">About us</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/">About TED</a></li>
+            </ul>
+
+            <h3 class="ted-footer__title">Other services</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/TED/main/HomePage.do">EU tenders</a></li>
+                <li class="li-footer"><a href="https://data.europa.eu/en">European data</a></li>
+                <li class="li-footer"><a href="https://op.europa.eu/en/web/eu-vocabularies">EU vocabularies</a></li>
+                <li class="li-footer"><a href="https://cordis.europa.eu/">EU research results</a></li>
+                <li class="li-footer"><a href="https://op.europa.eu/en/web/who-is-who">EU Whoiswho</a></li>
+                <li class="li-footer"><a href="https://op.europa.eu/en/web/librarians-corner">EU publications</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="three-columns">
+        <div class="col-md-12 col-lg-4">
+            <!--<h2 class="sr-only" id="section-title-op">Publications Office of the European Union</h2> -->
+
+            <div class="ls-footer-logo"><a aria-labelledby="section-title-op" href="/"><img alt="European Union"
+                        class="ls-op" /></a></div>
+            <span class="ted-footer__title ted-footer__title--main"></span>
+           
+            <div class="ted-footer__rich-text">
+                <p class="byline-footer">Discover more on <a class="ls-underline" href="https://europa.eu/en/home"><span
+                            style="word-break: keep-all; white-space: nowrap; text-decoration: underline!important">europa.eu</span></a>
+                </p>
+
+            </div>
+        </div>
+        <div class="col-md-12 col-lg-4">
+            <h3 class="ted-footer__title">Contact the EU</h3>
+
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="tel:0080067891011">Call us 00 800 6 7 8 9 10 11</a></li>
+                <li class="li-footer"><a href="https://european-union.europa.eu/contact-eu/call-us_en">Use other
+                        Telephone options</a></li>
+                <li class="li-footer"><a href="https://european-union.europa.eu/contact-eu/write-us_en">Write to us via
+                        our contact forms</a></li>
+                <li class="li-footer"><a href="https://european-union.europa.eu/contact-eu/meet-us_en">Meet us at one of
+                        the EU centres</a></li>
+
+            </ul>
+
+        </div>
+        <div class="col-md-12 col-lg-4">
+             <h3 class="ted-footer__title">Social Media</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a
+                        href="https://european-union.europa.eu/contact-eu/social-media-channels_en#/search"><i
+                            aria-hidden="true" class="gs-icon-twitter"></i>Search of EU social media channels</a></li>
+
+            </ul>
+            <h3 class="ted-footer__title">EU institutions and bodies</h3>
+
+            <ul class="ul-footer">
+                <li class="li-footer institutions"><a href="https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies/search-all-eu-institutions-and-bodies_en">Search all EU institutions and bodies</a></li>
+               
+            </ul>
+        </div>
+    </div>
+</div>  </body>
+</html>

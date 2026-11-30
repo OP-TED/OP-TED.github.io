@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Index :: TED Developer Docs</title>
+    <meta name="generator" content="Antora 3.1.7">
+    <link rel="stylesheet" href="../../../../../_/css/site.css">
+    <link rel="stylesheet" href="../../../../../_/css/custom.css">
+    <link rel="stylesheet" href="../../../../../_/css/vendor/docsearch-2.6.3.css">
+        <link rel="apple-touch-icon" sizes="180x180" href="../../../../../_/img/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../../../../_/img/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../../../../_/img/icons/favicon-16x16.png">
+    <link rel="mask-icon" href="../../../../../_/img/icons/safari-pinned-tab.svg" color="#5bbad5">
+    <link rel="shortcut icon" href="../../../../../_/img/icons/favicon.ico">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="msapplication-config" content="../../../../../_/img/icons/browserconfig.xml">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="stylesheet" href="../../../../../_/css/custom.css">
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <meta content="IE=edge" http-equiv="X-UA-Compatible" />
+<meta name="google-site-verification" content="google8bce9cd167a02a39.html" />
+<script>var uiRootPath = '../../../../../_'</script>
+<script defer src="https://webtools.europa.eu/load.js" type="text/javascript"></script>  </head>
+  <body class="article">
+ <!-- Piwik PRO Tracking Code -->
+ <!-- followed the istructions bellow -->
+<!-- citnet.tech.ec.europa.eu/CITnet/jira/secure/attachment/3485014/OP_PiwikPRO_TED-docs-installation-CCK-web-analytics_v1.txt -->
+  <script type="text/javascript">
+    (function (window, document, dataLayerName, id) {
+      window[dataLayerName] = window[dataLayerName] || [], window[dataLayerName].push({start: (new Date).getTime(), event: "stg.start"});
+      var scripts = document.getElementsByTagName('script')[0], tags = document.createElement('script');
+      function stgCreateCookie(a, b, c) {var d = ""; if (c) {var e = new Date; e.setTime(e.getTime() + 24 * c * 60 * 60 * 1e3), d = "; expires=" + e.toUTCString(); f = "; SameSite=Strict"} document.cookie = a + "=" + b + d + f + "; path=/"}
+      var isStgDebug = (window.location.href.match("stg_debug") || document.cookie.match("stg_debug")) && !window.location.href.match("stg_disable_debug"); stgCreateCookie("stg_debug", isStgDebug ? 1 : "", isStgDebug ? 14 : -1);
+      var qP = []; dataLayerName !== "dataLayer" && qP.push("data_layer_name=" + dataLayerName), isStgDebug && qP.push("stg_debug"); var qPString = qP.length > 0 ? ("?" + qP.join("&")) : "";
+      tags.async = !0, tags.src = "https://analytics.webanalytics.op.europa.eu/containers/" + id + ".js" + qPString, scripts.parentNode.insertBefore(tags, scripts);
+      !function (a, n, i) {a[n] = a[n] || {}; for (var c = 0; c < i.length; c++)!function (i) {a[n][i] = a[n][i] || {}, a[n][i].api = a[n][i].api || function () {var a = [].slice.call(arguments, 0); "string" == typeof a[0] && window[dataLayerName].push({event: n + "." + i + ":" + a[0], parameters: [].slice.call(arguments, 1)})}}(i[c])}(window, "ppms", ["tm", "cm"]);
+    })(window, document, 'dataLayer', '363c8269-fce7-42d6-88eb-0abc9e22ea96');
+  </script><script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js" crossorigin="anonymous"></script>
+<script defer src="https://europa.eu/webtools/load.js?globan=1110" type="text/javascript"></script>
+<div class="eu-flag">
+    <nav class="navbar-scrollable">
+        <div class="navbar-brand">
+
+            <div class="eu-emblem" style="display: inline-block;">
+                <!-- flag and logo-->
+                <a href="https://european-union.europa.eu/index_en" target="_blank">
+                    <div class="eu-emblem-std-en"><span></span>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+        <div class="sep-frame">
+            <div class="rect-grey"></div>
+        </div>
+    </nav>
+
+</div>
+
+<div class="eu-tenders">
+    <nav class="navbar">
+        <div class="text-eu-tenders">
+            <a href="https://ted.europa.eu/en/" target="_blank">EU tenders</a>
+        </div>
+        <div id="topbar-nav" class="navbar-menu">
+
+            <div class="text-eu-subtext-text">
+                <a href="https://docs.ted.europa.eu">TED Developer Docs</a>
+            </div>
+            <div class="text-eu-subtext-label">
+                <a href="https://docs.ted.europa.eu">Documentation for TED developers and eSenders</a>
+            </div>
+            <div class="navbar-end">
+                <div class="navbar-item search">
+                    <input id="search-input" type="text" placeholder="Search docs">
+                </div>
+            </div>
+        </div>
+    </nav>
+</div>
+<div class="body">
+<div class="nav-container" data-component="eforms" data-version="2.0">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../../../index.html">eForms SDK</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/FAQ/index.html">Frequently Asked Questions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/preview/index.html">Preview Environment</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/roadmap/index.html">SDK Roadmap</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/active-versions/index.html">Active SDK Versions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/versioning/index.html">SDK Versioning</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>General Reference</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../../schema/index.html">eForms Specification</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/introduction.html">Introduction</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/documents-forms-and-notices.html">Documents, forms &amp; notices</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/notice-content.html">Notice content</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Elements</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../schema/schemas.html">Schemas</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../schema/notices-xml-structure.html">Notices XML structure</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../schema/notice-information.html">Notice information</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../schema/procedure-lot-part-information.html">Procedure, Group of Lots, Lot &amp; Part related information</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../schema/competition-results.html">Competition Results</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../schema/parties.html">Parties</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/change-notice.html">Change notice</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/contract-modification-notice.html">Contract Modification Notice</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/withheld-publication.html">Withheld publication of information</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/codelists-and-fields.html">Codelists and Fields</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/identifiers.html">Identifiers</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/acronyms-and-abbreviations.html">Acronyms &amp; abbreviations</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/terms-and-definitions.html">Terms &amp; definitions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/other-resources.html">Other Resources</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../../reference/index.html">Metadata Reference</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../reference/business-terms/index.html">Business Terms</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../reference/business-rules/index.html">Business Rules</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../reference/code-lists/index.html">Codelists</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>SDK Contents</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../../fields/index.html">Field metadata</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../fields/xml-structure.html">XML Structure</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../codelists/index.html">Codelists</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../notice-types/index.html">Notice Types</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../viewer-templates/index.html">View Templates</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../translations/index.html">Translations</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../schemas/index.html">XML Schemas</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../schematrons/index.html">Schematron</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../efx-grammar.html">EFX grammar</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>EFX</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../index.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../index.html">Language Reference</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Foundations</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../foundations/lexical-structure.html">Lexical structure</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../foundations/notice-data.html">Notice data</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../foundations/context.html">Context</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../foundations/data-types.html">Data types</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../foundations/typing.html">Typing</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Expressions</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../expressions/expression-forms.html">Expression forms</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../expressions/literals.html">Literals</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../expressions/references.html">References</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../expressions/variables.html">Variables</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../expressions/operators.html">Operators</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../expressions/conditional.html">Conditional expression</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../expressions/sequences.html">Sequences and iteration</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../expressions/function-calls.html">Function calls</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../expressions/regular-expressions.html">Regular expressions</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../functions/index.html">Built-in functions</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/conversion.html">Conversion functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/text.html">Text functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/numeric.html">Numeric functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/indicator.html">Indicator functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/date-time-duration.html">Date, time and duration functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/sequence.html">Sequence functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/template-only.html">Template-only functions</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Templates</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../templates/template-file.html">Template files</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../templates/declarations.html">Declarations</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../templates/sections.html">Sections</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../templates/template-lines.html">Template lines</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../templates/content.html">Template content</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Rules</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../rules/rules-file.html">Rules files</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../rules/declarations.html">Declarations</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../rules/validation-stages.html">Validation stages</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../rules/rule-sets.html">Rule-sets</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../rules/rule-clauses.html">Rules and rule clauses</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Appendices</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="operator-precedence.html">Operator precedence</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="type-conversions.html">Type conversions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="syntax-summary.html">Syntax summary</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="keywords.html">Keywords</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="changes-from-efx-1.html">Changes from EFX-1</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="glossary.html">Glossary</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="3">
+    <a class="nav-link" href="index-of-terms.html">Index</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Developer Guide</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../guide/index.html">Start Here</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../guide/understanding-the-sdk.html">Understanding the SDK</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../guide/sdk-glossary.html">SDK glossary</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Working with the SDK</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../guide/notice-forms.html">Create the forms</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../guide/xml-generation.html">Generate XML</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../guide/visualisation.html">Visualise notices</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../guide/validation.html">Validate notices</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../guide/implementing-eforms-without-the-sdk.html">Working without the SDK</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Java Libraries</strong></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../../efx-toolkit/index.html">EFX Toolkit</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../efx-toolkit/getting-started.html">Getting started</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../efx-toolkit/which-translator.html">Choosing a translator</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Implementation guide</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/expression-model.html">The expression and markup model</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/implementing-script-generator.html">Implementing ScriptGenerator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/implementing-markup-generator.html">Implementing MarkupGenerator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/implementing-validator-generator.html">Implementing ValidatorGenerator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/using-symbol-resolver.html">Using the symbol resolver</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/wiring-and-running.html">Assembling and running a translator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/testing.html">Testing a translator</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../efx-toolkit/working-with-types.html">Working with EFX types</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Architecture</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/type-resolution.html">Type system internals</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/call-stack-architecture.html">Call stack architecture</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/symbol-resolver.html">Symbol resolver architecture</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/eforms-core/index.html">eForms Core Library</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Sample Applications</strong></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/notice-viewer/index.html">Notice Viewer (Java)</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/notice-editor/index.html">Notice Editor (Java)</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+      <div class="context">
+          <span class="title">eForms SDK</span>
+          <span class="version">2.0.0-alpha</span>
+      </div>
+  <ul class="components">
+      <li class="component is-current">
+        <a class="title" href="../../../../latest/index.html">eForms SDK</a>
+        <ul class="versions">
+            <li class="version is-current">
+              <a href="../../../index.html">2.0.0-alpha</a>
+            </li>
+            <li class="version is-latest">
+              <a href="../../../../latest/index.html">1.16</a>
+            </li>
+            <li class="version">
+              <a href="../../../../1.15/index.html">1.15</a>
+            </li>
+            <li class="version">
+              <a href="../../../../1.14/index.html">1.14</a>
+            </li>
+            <li class="version">
+              <a href="../../../../1.13/index.html">1.13</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../../../EPO/latest/index.html">eProcurement Ontology</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../../../EPO/latest/index.html">5.2.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/5.1/index.html">5.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/5/index.html">5.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/4.2/index.html">4.2.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/4.1/index.html">4.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/4/index.html">4.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/3.1/index.html">3.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/3.0.1/index.html">3.0.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/2.0.1/index.html">2.0.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/2.0.0/index.html">2.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/1.0.0/index.html">1.0.0</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../../../ESPD-EDM/latest/index.html">ESPD EDM</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../../../ESPD-EDM/latest/index.html">4.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/4.0.0/index.html">4.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/3.3.0/index.html">3.3.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/3.2.0/index.html">3.2.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/3.1.0/index.html">3.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/3.0.1/index.html">3.0.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/2.1.1/index.html">2.1.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/2.0.2/index.html">2.0.2</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/1.0.2/index.html">1.0.2</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../../../M2O/latest/index.html">Model2Owl Documentation</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../../../M2O/latest/index.html">3.1.0</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../../../api/latest/index.html">TED API</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../../../api/latest/index.html">3.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../api/2.0/index.html">2.0</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../../../ODS/latest/index.html">TED Open Data</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../../../ODS/latest/index.html">1.0</a>
+            </li>
+        </ul>
+      </li>
+  </ul>
+</div>    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../../../../../home/index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../../../index.html">eForms SDK</a></li>
+    <li><a href="../index.html">Language Reference</a></li>
+    <li>Appendices</li>
+    <li><a href="index-of-terms.html">Index</a></li>
+  </ul>
+</nav>
+<div class="page-versions">
+  <button class="version-menu-toggle" title="Show other versions of page">2.0.0-alpha</button>
+  <div class="version-menu">
+    <a class="version is-current" href="index-of-terms.html">2.0.0-alpha</a>
+    <a class="version is-missing" href="../../../../latest/index.html">1.16</a>
+    <a class="version is-missing" href="../../../../1.15/index.html">1.15</a>
+    <a class="version is-missing" href="../../../../1.14/index.html">1.14</a>
+    <a class="version is-missing" href="../../../../1.13/index.html">1.13</a>
+  </div>
+</div>
+</div>
+  <div class="content">
+    <aside class="toc sidebar" data-title="Contents" data-levels="1">
+  <div class="toc-menu"></div>
+</aside>
+    <article class="doc">
+<h1 class="page">Index</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>All the entries of this reference in alphabetical order. Built-in functions are listed under their names; the
+keywords are listed in <a href="keywords.html" class="xref page">Keywords</a> and the terms in the
+<a href="glossary.html" class="xref page">Glossary</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="app-index-a"><a class="anchor" href="#app-index-a"></a>A</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="../functions/numeric.html#fn-absolute" class="xref page">absolute</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../expressions/references.html#expr-absolute-reference" class="xref page">Absolute reference</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../functions/date-time-duration.html#fn-add-duration" class="xref page">add-duration</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../expressions/regular-expressions.html#rx-anchors" class="xref page">Anchors</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../rules/declarations.html#rul-api-endpoint-declaration" class="xref page">API endpoint declaration</a> (Rules)</p>
+</li>
+<li>
+<p><a href="../expressions/operators.html#expr-arithmetic-operators" class="xref page">Arithmetic operators</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../rules/rule-clauses.html#rul-as-clause" class="xref page"><code>AS</code> clause</a> (Rules)</p>
+</li>
+<li>
+<p><a href="../rules/rule-clauses.html#rul-assert-clause" class="xref page"><code>ASSERT</code> clause</a> (Rules)</p>
+</li>
+<li>
+<p><a href="../foundations/notice-data.html#data-attribute" class="xref page">Attribute</a> (Foundations)</p>
+</li>
+<li>
+<p><a href="../expressions/references.html#expr-attribute-reference" class="xref page">Attribute reference</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../functions/numeric.html#fn-average" class="xref page">average</a> (Built-in functions)</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="app-index-b"><a class="anchor" href="#app-index-b"></a>B</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="../expressions/function-calls.html#expr-built-in-function-call" class="xref page">Built-in function call</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../templates/template-lines.html#tpl-bulleted-line" class="xref page">Bulleted line</a> (Templates)</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="app-index-c"><a class="anchor" href="#app-index-c"></a>C</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="../functions/text.html#fn-capitalize-first" class="xref page">capitalize-first</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../templates/template-lines.html#tpl-caption" class="xref page">Caption</a> (Templates)</p>
+</li>
+<li>
+<p><a href="../foundations/lexical-structure.html#lex-case-sensitivity" class="xref page">Case sensitivity</a> (Foundations)</p>
+</li>
+<li>
+<p><a href="../expressions/regular-expressions.html#rx-character-classes" class="xref page">Character classes</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../foundations/lexical-structure.html#lex-characters-and-encoding" class="xref page">Characters and encoding</a> (Foundations)</p>
+</li>
+<li>
+<p><a href="../expressions/regular-expressions.html#rx-checking-of-patterns" class="xref page">Checking of patterns</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../foundations/notice-data.html#data-codelist" class="xref page">Codelist</a> (Foundations)</p>
+</li>
+<li>
+<p><a href="../expressions/references.html#expr-codelist-reference" class="xref page">Codelist reference</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../foundations/lexical-structure.html#lex-comments" class="xref page">Comments</a> (Foundations)</p>
+</li>
+<li>
+<p><a href="../templates/template-file.html#tpl-comments-and-blank-lines-in-templates" class="xref page">Comments and blank lines in templates</a> (Templates)</p>
+</li>
+<li>
+<p><a href="../expressions/operators.html#expr-comparison-operators" class="xref page">Comparison operators</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../functions/text.html#fn-concat" class="xref page">concat</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../templates/template-lines.html#tpl-conditional-display" class="xref page">Conditional display</a> (Templates)</p>
+</li>
+<li>
+<p><a href="../expressions/conditional.html#expr-conditional-expression" class="xref page">Conditional expression</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../functions/indicator.html#fn-contains" class="xref page">contains</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../foundations/data-types.html#type-context" class="xref page">Context (variable type)</a> (Foundations)</p>
+</li>
+<li>
+<p><a href="../foundations/context.html#ctx-context-changes" class="xref page">Context changes</a> (Foundations)</p>
+</li>
+<li>
+<p><a href="../templates/template-lines.html#tpl-context-declaration" class="xref page">Context declaration</a> (Templates)</p>
+</li>
+<li>
+<p><a href="../expressions/references.html#expr-context-override" class="xref page">Context override (<code>::</code>)</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../expressions/variables.html#expr-context-variable" class="xref page">Context variable</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../functions/sequence.html#fn-count" class="xref page">count</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../functions/sequence.html#fn-count-duplicates" class="xref page">count-duplicates</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../functions/date-time-duration.html#fn-current-date" class="xref page">current-date</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../functions/date-time-duration.html#fn-current-time" class="xref page">current-time</a> (Built-in functions)</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="app-index-d"><a class="anchor" href="#app-index-d"></a>D</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="../functions/conversion.html#fn-date" class="xref page">date</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../foundations/data-types.html#type-date" class="xref page">Date</a> (Foundations)</p>
+</li>
+<li>
+<p><a href="../expressions/operators.html#expr-date-and-duration-arithmetic" class="xref page">Date and duration arithmetic</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../expressions/literals.html#expr-date-literal" class="xref page">Date literal</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../functions/date-time-duration.html#fn-day" class="xref page">day</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../functions/conversion.html#fn-day-time-duration" class="xref page">day-time-duration</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../functions/date-time-duration.html#fn-days" class="xref page">days</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../templates/declarations.html#tpl-dictionary-declaration" class="xref page">Dictionary declaration</a> (Templates)</p>
+</li>
+<li>
+<p><a href="../templates/declarations.html#tpl-dictionary-lookup" class="xref page">Dictionary lookup</a> (Templates)</p>
+</li>
+<li>
+<p><a href="../templates/template-lines.html#tpl-display" class="xref page"><code>DISPLAY</code></a> (Templates)</p>
+</li>
+<li>
+<p><a href="../functions/sequence.html#fn-distinct-values" class="xref page">distinct-values</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../expressions/operators.html#expr-duplicates" class="xref page">Duplicates (<code>has duplicates</code>, <code>has no duplicates</code>)</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../foundations/data-types.html#type-duration" class="xref page">Duration</a> (Foundations)</p>
+</li>
+<li>
+<p><a href="../expressions/literals.html#expr-duration-literal" class="xref page">Duration literal</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../expressions/function-calls.html#expr-dynamic-function-call" class="xref page">Dynamic function call</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../rules/declarations.html#rul-dynamic-function-declaration" class="xref page">Dynamic function declaration</a> (Rules)</p>
+</li>
+<li>
+<p><a href="../expressions/variables.html#expr-dynamic-variable" class="xref page">Dynamic variable</a> (Expressions)</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="app-index-e"><a class="anchor" href="#app-index-e"></a>E</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="../expressions/operators.html#expr-emptiness" class="xref page">Emptiness (<code>is empty</code>)</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../functions/indicator.html#fn-empty" class="xref page">empty</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../functions/indicator.html#fn-ends-with" class="xref page">ends-with</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../expressions/regular-expressions.html#rx-escape-sequences" class="xref page">Escape sequences</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../templates/content.html#tpl-escape-sequences-and-character-references" class="xref page">Escape sequences and character references</a> (Templates)</p>
+</li>
+<li>
+<p><a href="../foundations/context.html#ctx-evaluation-context" class="xref page">Evaluation context</a> (Foundations)</p>
+</li>
+<li>
+<p><a href="../templates/content.html#tpl-expression-block" class="xref page">Expression block</a> (Templates)</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="app-index-f"><a class="anchor" href="#app-index-f"></a>F</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="../foundations/notice-data.html#data-field" class="xref page">Field</a> (Foundations)</p>
+</li>
+<li>
+<p><a href="../expressions/references.html#expr-field-property" class="xref page">Field property</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../expressions/references.html#expr-field-reference" class="xref page">Field reference</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../foundations/data-types.html#type-field-types-and-their-efx-data-types" class="xref page">Field types and their EFX data types</a> (Foundations)</p>
+</li>
+<li>
+<p><a href="../rules/rule-clauses.html#rul-for-clause" class="xref page"><code>FOR</code> clause</a> (Rules)</p>
+</li>
+<li>
+<p><a href="../functions/template-only.html#fn-format-long" class="xref page">format-long</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../functions/template-only.html#fn-format-medium" class="xref page">format-medium</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../functions/template-only.html#fn-format-number" class="xref page">format-number</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../functions/template-only.html#fn-format-short" class="xref page">format-short</a> (Built-in functions)</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="app-index-g"><a class="anchor" href="#app-index-g"></a>G</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="../functions/sequence.html#fn-get-duplicates" class="xref page">get-duplicates</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../rules/declarations.html#rul-global-variable" class="xref page">Global variable</a> (Rules)</p>
+</li>
+<li>
+<p><a href="../templates/declarations.html#tpl-global-variable" class="xref page">Global variable</a> (Templates)</p>
+</li>
+<li>
+<p><a href="../expressions/regular-expressions.html#rx-grouping-and-alternation" class="xref page">Grouping and alternation</a> (Expressions)</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="app-index-h"><a class="anchor" href="#app-index-h"></a>H</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="../templates/sections.html#tpl-header-section" class="xref page">Header section</a> (Templates)</p>
+</li>
+<li>
+<p><a href="../templates/template-lines.html#tpl-heading" class="xref page">Heading</a> (Templates)</p>
+</li>
+<li>
+<p><a href="../functions/date-time-duration.html#fn-hours" class="xref page">hours</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../templates/content.html#tpl-hyperlink" class="xref page">Hyperlink</a> (Templates)</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="app-index-i"><a class="anchor" href="#app-index-i"></a>I</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="../foundations/lexical-structure.html#lex-identifiers" class="xref page">Identifiers</a> (Foundations)</p>
+</li>
+<li>
+<p><a href="../rules/rule-clauses.html#rul-in-clause" class="xref page"><code>IN</code> clause</a> (Rules)</p>
+</li>
+<li>
+<p><a href="../rules/rules-file.html#rul-include-directive" class="xref page">Include directive</a> (Rules)</p>
+</li>
+<li>
+<p><a href="../templates/template-file.html#tpl-include-directive" class="xref page">Include directive</a> (Templates)</p>
+</li>
+<li>
+<p><a href="../templates/template-lines.html#tpl-indentation" class="xref page">Indentation</a> (Templates)</p>
+</li>
+<li>
+<p><a href="../expressions/sequences.html#expr-index" class="xref page">Index</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../functions/sequence.html#fn-index-of" class="xref page">index-of</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../functions/text.html#fn-index-of-substring" class="xref page">index-of-substring</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../functions/conversion.html#fn-indicator" class="xref page">indicator</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../foundations/data-types.html#type-indicator" class="xref page">Indicator</a> (Foundations)</p>
+</li>
+<li>
+<p><a href="../expressions/literals.html#expr-indicator-literal" class="xref page">Indicator literal</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../expressions/sequences.html#expr-iteration" class="xref page">Iteration</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../expressions/variables.html#expr-iterator-variable" class="xref page">Iterator variable</a> (Expressions)</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="app-index-k"><a class="anchor" href="#app-index-k"></a>K</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="../foundations/lexical-structure.html#lex-keywords" class="xref page">Keywords</a> (Foundations)</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="app-index-l"><a class="anchor" href="#app-index-l"></a>L</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="../templates/content.html#tpl-label-block" class="xref page">Label block</a> (Templates)</p>
+</li>
+<li>
+<p><a href="../templates/content.html#tpl-line-break" class="xref page">Line break</a> (Templates)</p>
+</li>
+<li>
+<p><a href="../templates/template-lines.html#tpl-line-terminator-and-line-joining" class="xref page">Line terminator and line joining</a> (Templates)</p>
+</li>
+<li>
+<p><a href="../expressions/references.html#expr-linked-field-property" class="xref page">Linked field property</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../expressions/regular-expressions.html#rx-literal-characters" class="xref page">Literal characters</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../expressions/operators.html#expr-logical-operators" class="xref page">Logical operators</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../functions/text.html#fn-lower-case" class="xref page">lower-case</a> (Built-in functions)</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="app-index-m"><a class="anchor" href="#app-index-m"></a>M</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="../templates/sections.html#tpl-main-section" class="xref page">Main section</a> (Templates)</p>
+</li>
+<li>
+<p><a href="../expressions/regular-expressions.html#rx-matching" class="xref page">Matching</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../functions/numeric.html#fn-max" class="xref page">max</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../expressions/operators.html#expr-membership" class="xref page">Membership (<code>in</code>, <code>not in</code>)</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../functions/numeric.html#fn-min" class="xref page">min</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../functions/date-time-duration.html#fn-minutes" class="xref page">minutes</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../functions/date-time-duration.html#fn-month" class="xref page">month</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../functions/date-time-duration.html#fn-months" class="xref page">months</a> (Built-in functions)</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="app-index-n"><a class="anchor" href="#app-index-n"></a>N</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="../templates/sections.html#tpl-navigation-section" class="xref page">Navigation section</a> (Templates)</p>
+</li>
+<li>
+<p><a href="../foundations/notice-data.html#data-node" class="xref page">Node</a> (Foundations)</p>
+</li>
+<li>
+<p><a href="../expressions/references.html#expr-node-reference" class="xref page">Node reference</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../functions/text.html#fn-normalize-space" class="xref page">normalize-space</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../functions/indicator.html#fn-not" class="xref page">not</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../foundations/notice-data.html#data-notice" class="xref page">Notice</a> (Foundations)</p>
+</li>
+<li>
+<p><a href="../functions/conversion.html#fn-number" class="xref page">number</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../foundations/data-types.html#type-number" class="xref page">Number</a> (Foundations)</p>
+</li>
+<li>
+<p><a href="../expressions/literals.html#expr-number-literal" class="xref page">Number literal</a> (Expressions)</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="app-index-o"><a class="anchor" href="#app-index-o"></a>O</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="../rules/rule-clauses.html#rul-otherwise-clause" class="xref page"><code>OTHERWISE</code> clause</a> (Rules)</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="app-index-p"><a class="anchor" href="#app-index-p"></a>P</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="../functions/text.html#fn-pad-left" class="xref page">pad-left</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../functions/text.html#fn-pad-right" class="xref page">pad-right</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../expressions/expression-forms.html#expr-parameters-of-a-single-expression" class="xref page">Parameters of a single expression</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../expressions/operators.html#expr-parentheses-and-precedence" class="xref page">Parentheses and precedence</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../expressions/operators.html#expr-pattern-matching" class="xref page">Pattern matching (<code>like</code>)</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../expressions/references.html#expr-predicate" class="xref page">Predicate</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../expressions/references.html#expr-preferred-language-property" class="xref page">Preferred language property</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../functions/template-only.html#fn-preferred-language" class="xref page">preferred-language</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../functions/template-only.html#fn-preferred-language-text" class="xref page">preferred-language-text</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../expressions/operators.html#expr-presence" class="xref page">Presence (<code>is present</code>)</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../expressions/references.html#expr-privacy-property" class="xref page">Privacy property</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../foundations/lexical-structure.html#lex-punctuation-and-operators" class="xref page">Punctuation and operators (overview)</a> (Foundations)</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="app-index-q"><a class="anchor" href="#app-index-q"></a>Q</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="../expressions/sequences.html#expr-quantified-expression" class="xref page">Quantified expression</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../expressions/regular-expressions.html#rx-quantifiers" class="xref page">Quantifiers</a> (Expressions)</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="app-index-r"><a class="anchor" href="#app-index-r"></a>R</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="../expressions/references.html#expr-raw-value" class="xref page">Raw value</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../expressions/regular-expressions.html#rx-regular-expression" class="xref page">Regular expression</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../foundations/context.html#ctx-relative-and-absolute-references" class="xref page">Relative and absolute references</a> (Foundations)</p>
+</li>
+<li>
+<p><a href="../functions/text.html#fn-repeat" class="xref page">repeat</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../foundations/notice-data.html#data-repeatability" class="xref page">Repeatability</a> (Foundations)</p>
+</li>
+<li>
+<p><a href="../functions/text.html#fn-replace" class="xref page">replace</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../functions/text.html#fn-replace-regex" class="xref page">replace-regex</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../rules/rule-clauses.html#rul-report-clause" class="xref page"><code>REPORT</code> clause</a> (Rules)</p>
+</li>
+<li>
+<p><a href="../functions/sequence.html#fn-reverse" class="xref page">reverse</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../functions/numeric.html#fn-round" class="xref page">round</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../functions/numeric.html#fn-round-down" class="xref page">round-down</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../functions/numeric.html#fn-round-up" class="xref page">round-up</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../rules/rule-clauses.html#rul-rule" class="xref page">Rule</a> (Rules)</p>
+</li>
+<li>
+<p><a href="../rules/rule-sets.html#rul-rule-set" class="xref page">Rule-set</a> (Rules)</p>
+</li>
+<li>
+<p><a href="../rules/rules-file.html#rul-rules-file" class="xref page">Rules file</a> (Rules)</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="app-index-s"><a class="anchor" href="#app-index-s"></a>S</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="../rules/rule-clauses.html#rul-scope-clause" class="xref page"><code>SCOPE</code> clause</a> (Rules)</p>
+</li>
+<li>
+<p><a href="../expressions/variables.html#expr-scope-of-variables" class="xref page">Scope of variables</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../functions/date-time-duration.html#fn-seconds" class="xref page">seconds</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../expressions/expression-forms.html#expr-selector" class="xref page">Selector</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../rules/rule-clauses.html#rul-semantic-assertion" class="xref page">Semantic assertion</a> (Rules)</p>
+</li>
+<li>
+<p><a href="../foundations/data-types.html#type-sequence" class="xref page">Sequence</a> (Foundations)</p>
+</li>
+<li>
+<p><a href="../expressions/sequences.html#expr-sequence-construction" class="xref page">Sequence construction</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../expressions/literals.html#expr-sequence-literal" class="xref page">Sequence literal</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../functions/indicator.html#fn-sequence-equal" class="xref page">sequence-equal</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../expressions/expression-forms.html#expr-single-expression" class="xref page">Single expression</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../functions/sequence.html#fn-sort" class="xref page">sort</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../functions/sequence.html#fn-split" class="xref page">split</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../rules/validation-stages.html#rul-stage-variable" class="xref page">Stage variable</a> (Rules)</p>
+</li>
+<li>
+<p><a href="../functions/indicator.html#fn-starts-with" class="xref page">starts-with</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../functions/text.html#fn-string-join" class="xref page">string-join</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../functions/text.html#fn-string-length" class="xref page">string-length</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../functions/sequence.html#fn-subsequence" class="xref page">subsequence</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../functions/text.html#fn-substring" class="xref page">substring</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../functions/text.html#fn-substring-after" class="xref page">substring-after</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../functions/text.html#fn-substring-before" class="xref page">substring-before</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../functions/date-time-duration.html#fn-subtract-duration" class="xref page">subtract-duration</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../functions/numeric.html#fn-sum" class="xref page">sum</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../templates/sections.html#tpl-summary-section" class="xref page">Summary section</a> (Templates)</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="app-index-t"><a class="anchor" href="#app-index-t"></a>T</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="../templates/template-file.html#tpl-template-file" class="xref page">Template file</a> (Templates)</p>
+</li>
+<li>
+<p><a href="../templates/template-lines.html#tpl-template-invocation" class="xref page">Template invocation</a> (Templates)</p>
+</li>
+<li>
+<p><a href="../templates/template-lines.html#tpl-template-line" class="xref page">Template line</a> (Templates)</p>
+</li>
+<li>
+<p><a href="../templates/sections.html#tpl-template-section" class="xref page">Template section</a> (Templates)</p>
+</li>
+<li>
+<p><a href="../functions/conversion.html#fn-text" class="xref page">text</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../foundations/data-types.html#type-text" class="xref page">Text</a> (Foundations)</p>
+</li>
+<li>
+<p><a href="../templates/content.html#tpl-text" class="xref page">Text</a> (Templates)</p>
+</li>
+<li>
+<p><a href="../expressions/literals.html#expr-text-literal" class="xref page">Text literal</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../functions/conversion.html#fn-time" class="xref page">time</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../foundations/data-types.html#type-time" class="xref page">Time</a> (Foundations)</p>
+</li>
+<li>
+<p><a href="../expressions/literals.html#expr-time-literal" class="xref page">Time literal</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../functions/text.html#fn-trim" class="xref page">trim</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../functions/text.html#fn-trim-left" class="xref page">trim-left</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../functions/text.html#fn-trim-right" class="xref page">trim-right</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../foundations/typing.html#type-type-checking" class="xref page">Type checking</a> (Foundations)</p>
+</li>
+<li>
+<p><a href="../foundations/typing.html#type-type-conversion" class="xref page">Type conversion</a> (Foundations)</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="app-index-u"><a class="anchor" href="#app-index-u"></a>U</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="../expressions/regular-expressions.html#rx-unicode-properties" class="xref page">Unicode properties</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../expressions/operators.html#expr-uniqueness" class="xref page">Uniqueness (<code>is unique in</code>)</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../expressions/regular-expressions.html#rx-unsupported-constructs" class="xref page">Unsupported constructs</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../functions/text.html#fn-upper-case" class="xref page">upper-case</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../functions/text.html#fn-url-encode" class="xref page">url-encode</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../expressions/function-calls.html#expr-user-defined-function-call" class="xref page">User-defined function call</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../templates/declarations.html#tpl-user-defined-function-declaration" class="xref page">User-defined function declaration</a> (Templates)</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="app-index-v"><a class="anchor" href="#app-index-v"></a>V</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="../rules/validation-stages.html#rul-validation-stage" class="xref page">Validation stage</a> (Rules)</p>
+</li>
+<li>
+<p><a href="../functions/sequence.html#fn-value-except" class="xref page">value-except</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../functions/sequence.html#fn-value-intersect" class="xref page">value-intersect</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../functions/sequence.html#fn-value-union" class="xref page">value-union</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../expressions/variables.html#expr-variable-declaration" class="xref page">Variable declaration</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../expressions/references.html#expr-variable-reference" class="xref page">Variable reference</a> (Expressions)</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="app-index-w"><a class="anchor" href="#app-index-w"></a>W</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="../rules/rule-clauses.html#rul-when-clause" class="xref page"><code>WHEN</code> clause</a> (Rules)</p>
+</li>
+<li>
+<p><a href="../foundations/lexical-structure.html#lex-whitespace-and-line-ends" class="xref page">White space and line ends</a> (Foundations)</p>
+</li>
+<li>
+<p><a href="../expressions/regular-expressions.html#rx-wildcard" class="xref page">Wildcard</a> (Expressions)</p>
+</li>
+<li>
+<p><a href="../rules/rule-sets.html#rul-with-clause" class="xref page"><code>WITH</code> clause</a> (Rules)</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="app-index-y"><a class="anchor" href="#app-index-y"></a>Y</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="../functions/date-time-duration.html#fn-year" class="xref page">year</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../functions/conversion.html#fn-year-month-duration" class="xref page">year-month-duration</a> (Built-in functions)</p>
+</li>
+<li>
+<p><a href="../functions/date-time-duration.html#fn-years" class="xref page">years</a> (Built-in functions)</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</article>
+    <div id="widgetContainer">
+      <article class="widget">
+<div class="widget-title">
+    <p>Access other sites in the TED family</p>
+  </div>
+  <div class="links">
+    <a href="https://enotices2.ted.europa.eu/" target="_blank">eNotices2</a>
+    <a href="https://developer.ted.europa.eu/" target="_blank">TED Developer Portal</a>
+    <a href="https://ted.europa.eu/" target="_blank">TED Website</a>
+  </div>
+</article>
+    </div>
+  </div>
+</main>
+
+<script>
+  // Get the current URL
+  var url = window.location.href;
+
+  // Check if the URL ends with 'home/index.html'
+  if (!url.endsWith('/home/index.html')) {
+    // If it doesn't, hide the widget
+    document.getElementById('widgetContainer').style.display = 'none';
+  }
+</script></div>
+<script src="../../../../../_/js/site.js"></script>
+<script async src="../../../../../_/js/vendor/highlight.js"></script>
+<script src="../../../../../_/js/vendor/docsearch-2.6.3.js"></script>
+<script src="../../../../../_/js/vendor/search-algolia.js" id="search-script" data-api-key="7bd6f4bbe2cb3188cd99f1625cb00f75" data-api-id="BE8MR7O2G7" data-index-name="ted-docs-idx"></script>
+<!-- Cookie Consent Kit -->
+  <script type="application/json">
+    {
+      "utility" : "cck",
+      "url": {
+        "en": "https://ted.europa.eu/en/cookie-choice",
+        "fr": "https://ted.europa.eu/fr/cookie-choice"
+      },
+      "appendix": {
+        "en": "We use cookies to improve your experience and analyze our traffic.",
+        "fr": "Nous utilisons des cookies pour améliorer votre expérience et analyser notre trafic."
+      },
+      "target": true
+    }
+    </script>
+    
+  <!-- Cookie Consent Kit -->
+  <script>
+    window.addEventListener("cck_all_accepted", function () {
+      var consentAccepted = {consents: {analytics: {status: 1}}};
+      ppms.cm.api('setComplianceSettings', consentAccepted, function (new_consent) { });
+    });
+    window.addEventListener("cck_technical_accepted", function () {
+      var consentRejected = {consents: {analytics: {status: 0}}};
+      ppms.cm.api('setComplianceSettings', consentRejected, function (new_consent) { });
+    });
+  </script>
+<div class="footer">
+    <div class="three-columns">
+
+        <div class="col-md-12 col-lg-4">
+            <div class="ls-footer-logo-DD"><a href="https://docs.ted.europa.eu/home/index.html"><img
+                        alt="TED Developer Docs" class="ls-op" src="../../../../../_/img/ted-logo-footer2.png"
+                        height="48" /></a></div>
+            <span class="ted-footer__title ted-footer__title--main"></span>
+            <div class="ted-footer__rich-text">
+                <p>This website is managed by:
+                    <u>
+                        <a href="https://op.europa.eu/en/home" target="_blank">Publications Office of the European
+                            Union</a>
+                    </u>
+                </p>
+
+            </div>
+        </div>
+
+        <div class="col-md-12 col-lg-4">
+
+            <h3 class="ted-footer__title">Need Help?</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/en/help-page">Help</a></li>
+                <li class="li-footer"><a href="https://ted.europa.eu/en/contact">Contact the TED Helpdesk</a></li>
+            </ul>
+
+            <h3 class="ted-footer__title">Follow us</h3>
+            <ul class="ul-footer">
+                <li class="li-footer">
+                    <a href="https://x.com/EUPublications"> <img src="../../../../../_/img/twitter.svg"
+                            class="icon-footer" /><span>X/Twitter</span></a>
+                    <a href="https://www.youtube.com/playlist?list=PLT5rARDev_rkQdFimoHlpv2Och1H0uBLs"><img
+                            src="../../../../../_/img/youtube.svg" class="icon-footer-2nd" /><span>YouTube</span></a>
+                </li>
+            </ul>
+
+            <h3 class="ted-footer__title">Legal</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/en/legal-notice" target="_blank">Legal Notice</a>
+                </li>
+                <li class="li-footer"><a href="https://ted.europa.eu/en/cookie-choice" target="_blank">Cookies</a>
+                </li>
+                <li class="li-footer"><a
+                        href="https://ted.europa.eu/en/accessibility"
+                        target="_blank">Accessibility</a>
+                </li>
+            </ul>
+
+        </div>
+
+        <div class="col-md-12 col-lg-4">
+
+            <h3 class="ted-footer__title">About us</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/">About TED</a></li>
+            </ul>
+
+            <h3 class="ted-footer__title">Other services</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/TED/main/HomePage.do">EU tenders</a></li>
+                <li class="li-footer"><a href="https://data.europa.eu/en">European data</a></li>
+                <li class="li-footer"><a href="https://op.europa.eu/en/web/eu-vocabularies">EU vocabularies</a></li>
+                <li class="li-footer"><a href="https://cordis.europa.eu/">EU research results</a></li>
+                <li class="li-footer"><a href="https://op.europa.eu/en/web/who-is-who">EU Whoiswho</a></li>
+                <li class="li-footer"><a href="https://op.europa.eu/en/web/librarians-corner">EU publications</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="three-columns">
+        <div class="col-md-12 col-lg-4">
+            <!--<h2 class="sr-only" id="section-title-op">Publications Office of the European Union</h2> -->
+
+            <div class="ls-footer-logo"><a aria-labelledby="section-title-op" href="/"><img alt="European Union"
+                        class="ls-op" /></a></div>
+            <span class="ted-footer__title ted-footer__title--main"></span>
+           
+            <div class="ted-footer__rich-text">
+                <p class="byline-footer">Discover more on <a class="ls-underline" href="https://europa.eu/en/home"><span
+                            style="word-break: keep-all; white-space: nowrap; text-decoration: underline!important">europa.eu</span></a>
+                </p>
+
+            </div>
+        </div>
+        <div class="col-md-12 col-lg-4">
+            <h3 class="ted-footer__title">Contact the EU</h3>
+
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="tel:0080067891011">Call us 00 800 6 7 8 9 10 11</a></li>
+                <li class="li-footer"><a href="https://european-union.europa.eu/contact-eu/call-us_en">Use other
+                        Telephone options</a></li>
+                <li class="li-footer"><a href="https://european-union.europa.eu/contact-eu/write-us_en">Write to us via
+                        our contact forms</a></li>
+                <li class="li-footer"><a href="https://european-union.europa.eu/contact-eu/meet-us_en">Meet us at one of
+                        the EU centres</a></li>
+
+            </ul>
+
+        </div>
+        <div class="col-md-12 col-lg-4">
+             <h3 class="ted-footer__title">Social Media</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a
+                        href="https://european-union.europa.eu/contact-eu/social-media-channels_en#/search"><i
+                            aria-hidden="true" class="gs-icon-twitter"></i>Search of EU social media channels</a></li>
+
+            </ul>
+            <h3 class="ted-footer__title">EU institutions and bodies</h3>
+
+            <ul class="ul-footer">
+                <li class="li-footer institutions"><a href="https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies/search-all-eu-institutions-and-bodies_en">Search all EU institutions and bodies</a></li>
+               
+            </ul>
+        </div>
+    </div>
+</div>  </body>
+</html>

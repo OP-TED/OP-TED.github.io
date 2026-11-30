@@ -1,0 +1,2273 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>References :: TED Developer Docs</title>
+    <meta name="generator" content="Antora 3.1.7">
+    <link rel="stylesheet" href="../../../../../_/css/site.css">
+    <link rel="stylesheet" href="../../../../../_/css/custom.css">
+    <link rel="stylesheet" href="../../../../../_/css/vendor/docsearch-2.6.3.css">
+        <link rel="apple-touch-icon" sizes="180x180" href="../../../../../_/img/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../../../../_/img/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../../../../_/img/icons/favicon-16x16.png">
+    <link rel="mask-icon" href="../../../../../_/img/icons/safari-pinned-tab.svg" color="#5bbad5">
+    <link rel="shortcut icon" href="../../../../../_/img/icons/favicon.ico">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="msapplication-config" content="../../../../../_/img/icons/browserconfig.xml">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="stylesheet" href="../../../../../_/css/custom.css">
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <meta content="IE=edge" http-equiv="X-UA-Compatible" />
+<meta name="google-site-verification" content="google8bce9cd167a02a39.html" />
+<script>var uiRootPath = '../../../../../_'</script>
+<script defer src="https://webtools.europa.eu/load.js" type="text/javascript"></script>  </head>
+  <body class="article">
+ <!-- Piwik PRO Tracking Code -->
+ <!-- followed the istructions bellow -->
+<!-- citnet.tech.ec.europa.eu/CITnet/jira/secure/attachment/3485014/OP_PiwikPRO_TED-docs-installation-CCK-web-analytics_v1.txt -->
+  <script type="text/javascript">
+    (function (window, document, dataLayerName, id) {
+      window[dataLayerName] = window[dataLayerName] || [], window[dataLayerName].push({start: (new Date).getTime(), event: "stg.start"});
+      var scripts = document.getElementsByTagName('script')[0], tags = document.createElement('script');
+      function stgCreateCookie(a, b, c) {var d = ""; if (c) {var e = new Date; e.setTime(e.getTime() + 24 * c * 60 * 60 * 1e3), d = "; expires=" + e.toUTCString(); f = "; SameSite=Strict"} document.cookie = a + "=" + b + d + f + "; path=/"}
+      var isStgDebug = (window.location.href.match("stg_debug") || document.cookie.match("stg_debug")) && !window.location.href.match("stg_disable_debug"); stgCreateCookie("stg_debug", isStgDebug ? 1 : "", isStgDebug ? 14 : -1);
+      var qP = []; dataLayerName !== "dataLayer" && qP.push("data_layer_name=" + dataLayerName), isStgDebug && qP.push("stg_debug"); var qPString = qP.length > 0 ? ("?" + qP.join("&")) : "";
+      tags.async = !0, tags.src = "https://analytics.webanalytics.op.europa.eu/containers/" + id + ".js" + qPString, scripts.parentNode.insertBefore(tags, scripts);
+      !function (a, n, i) {a[n] = a[n] || {}; for (var c = 0; c < i.length; c++)!function (i) {a[n][i] = a[n][i] || {}, a[n][i].api = a[n][i].api || function () {var a = [].slice.call(arguments, 0); "string" == typeof a[0] && window[dataLayerName].push({event: n + "." + i + ":" + a[0], parameters: [].slice.call(arguments, 1)})}}(i[c])}(window, "ppms", ["tm", "cm"]);
+    })(window, document, 'dataLayer', '363c8269-fce7-42d6-88eb-0abc9e22ea96');
+  </script><script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js" crossorigin="anonymous"></script>
+<script defer src="https://europa.eu/webtools/load.js?globan=1110" type="text/javascript"></script>
+<div class="eu-flag">
+    <nav class="navbar-scrollable">
+        <div class="navbar-brand">
+
+            <div class="eu-emblem" style="display: inline-block;">
+                <!-- flag and logo-->
+                <a href="https://european-union.europa.eu/index_en" target="_blank">
+                    <div class="eu-emblem-std-en"><span></span>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+        <div class="sep-frame">
+            <div class="rect-grey"></div>
+        </div>
+    </nav>
+
+</div>
+
+<div class="eu-tenders">
+    <nav class="navbar">
+        <div class="text-eu-tenders">
+            <a href="https://ted.europa.eu/en/" target="_blank">EU tenders</a>
+        </div>
+        <div id="topbar-nav" class="navbar-menu">
+
+            <div class="text-eu-subtext-text">
+                <a href="https://docs.ted.europa.eu">TED Developer Docs</a>
+            </div>
+            <div class="text-eu-subtext-label">
+                <a href="https://docs.ted.europa.eu">Documentation for TED developers and eSenders</a>
+            </div>
+            <div class="navbar-end">
+                <div class="navbar-item search">
+                    <input id="search-input" type="text" placeholder="Search docs">
+                </div>
+            </div>
+        </div>
+    </nav>
+</div>
+<div class="body">
+<div class="nav-container" data-component="eforms" data-version="2.0">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../../../index.html">eForms SDK</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/FAQ/index.html">Frequently Asked Questions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/preview/index.html">Preview Environment</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/roadmap/index.html">SDK Roadmap</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/active-versions/index.html">Active SDK Versions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/versioning/index.html">SDK Versioning</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>General Reference</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../../schema/index.html">eForms Specification</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/introduction.html">Introduction</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/documents-forms-and-notices.html">Documents, forms &amp; notices</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/notice-content.html">Notice content</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Elements</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../schema/schemas.html">Schemas</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../schema/notices-xml-structure.html">Notices XML structure</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../schema/notice-information.html">Notice information</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../schema/procedure-lot-part-information.html">Procedure, Group of Lots, Lot &amp; Part related information</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../schema/competition-results.html">Competition Results</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../schema/parties.html">Parties</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/change-notice.html">Change notice</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/contract-modification-notice.html">Contract Modification Notice</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/withheld-publication.html">Withheld publication of information</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/codelists-and-fields.html">Codelists and Fields</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/identifiers.html">Identifiers</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/acronyms-and-abbreviations.html">Acronyms &amp; abbreviations</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/terms-and-definitions.html">Terms &amp; definitions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/other-resources.html">Other Resources</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../../reference/index.html">Metadata Reference</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../reference/business-terms/index.html">Business Terms</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../reference/business-rules/index.html">Business Rules</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../reference/code-lists/index.html">Codelists</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>SDK Contents</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../../fields/index.html">Field metadata</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../fields/xml-structure.html">XML Structure</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../codelists/index.html">Codelists</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../notice-types/index.html">Notice Types</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../viewer-templates/index.html">View Templates</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../translations/index.html">Translations</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../schemas/index.html">XML Schemas</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../schematrons/index.html">Schematron</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../efx-grammar.html">EFX grammar</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>EFX</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../index.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../index.html">Language Reference</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Foundations</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../foundations/lexical-structure.html">Lexical structure</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../foundations/notice-data.html">Notice data</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../foundations/context.html">Context</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../foundations/data-types.html">Data types</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../foundations/typing.html">Typing</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Expressions</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="expression-forms.html">Expression forms</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="literals.html">Literals</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="3">
+    <a class="nav-link" href="references.html">References</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="variables.html">Variables</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="operators.html">Operators</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="conditional.html">Conditional expression</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="sequences.html">Sequences and iteration</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="function-calls.html">Function calls</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="regular-expressions.html">Regular expressions</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../functions/index.html">Built-in functions</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/conversion.html">Conversion functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/text.html">Text functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/numeric.html">Numeric functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/indicator.html">Indicator functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/date-time-duration.html">Date, time and duration functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/sequence.html">Sequence functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/template-only.html">Template-only functions</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Templates</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../templates/template-file.html">Template files</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../templates/declarations.html">Declarations</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../templates/sections.html">Sections</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../templates/template-lines.html">Template lines</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../templates/content.html">Template content</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Rules</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../rules/rules-file.html">Rules files</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../rules/declarations.html">Declarations</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../rules/validation-stages.html">Validation stages</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../rules/rule-sets.html">Rule-sets</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../rules/rule-clauses.html">Rules and rule clauses</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Appendices</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../appendices/operator-precedence.html">Operator precedence</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../appendices/type-conversions.html">Type conversions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../appendices/syntax-summary.html">Syntax summary</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../appendices/keywords.html">Keywords</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../appendices/changes-from-efx-1.html">Changes from EFX-1</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../appendices/glossary.html">Glossary</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../appendices/index-of-terms.html">Index</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Developer Guide</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../guide/index.html">Start Here</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../guide/understanding-the-sdk.html">Understanding the SDK</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../guide/sdk-glossary.html">SDK glossary</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Working with the SDK</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../guide/notice-forms.html">Create the forms</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../guide/xml-generation.html">Generate XML</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../guide/visualisation.html">Visualise notices</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../guide/validation.html">Validate notices</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../guide/implementing-eforms-without-the-sdk.html">Working without the SDK</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Java Libraries</strong></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../../efx-toolkit/index.html">EFX Toolkit</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../efx-toolkit/getting-started.html">Getting started</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../efx-toolkit/which-translator.html">Choosing a translator</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Implementation guide</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/expression-model.html">The expression and markup model</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/implementing-script-generator.html">Implementing ScriptGenerator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/implementing-markup-generator.html">Implementing MarkupGenerator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/implementing-validator-generator.html">Implementing ValidatorGenerator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/using-symbol-resolver.html">Using the symbol resolver</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/wiring-and-running.html">Assembling and running a translator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/testing.html">Testing a translator</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../efx-toolkit/working-with-types.html">Working with EFX types</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Architecture</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/type-resolution.html">Type system internals</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/call-stack-architecture.html">Call stack architecture</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/symbol-resolver.html">Symbol resolver architecture</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/eforms-core/index.html">eForms Core Library</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Sample Applications</strong></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/notice-viewer/index.html">Notice Viewer (Java)</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/notice-editor/index.html">Notice Editor (Java)</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+      <div class="context">
+          <span class="title">eForms SDK</span>
+          <span class="version">2.0.0-alpha</span>
+      </div>
+  <ul class="components">
+      <li class="component is-current">
+        <a class="title" href="../../../../latest/index.html">eForms SDK</a>
+        <ul class="versions">
+            <li class="version is-current">
+              <a href="../../../index.html">2.0.0-alpha</a>
+            </li>
+            <li class="version is-latest">
+              <a href="../../../../latest/index.html">1.16</a>
+            </li>
+            <li class="version">
+              <a href="../../../../1.15/index.html">1.15</a>
+            </li>
+            <li class="version">
+              <a href="../../../../1.14/index.html">1.14</a>
+            </li>
+            <li class="version">
+              <a href="../../../../1.13/index.html">1.13</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../../../EPO/latest/index.html">eProcurement Ontology</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../../../EPO/latest/index.html">5.2.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/5.1/index.html">5.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/5/index.html">5.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/4.2/index.html">4.2.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/4.1/index.html">4.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/4/index.html">4.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/3.1/index.html">3.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/3.0.1/index.html">3.0.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/2.0.1/index.html">2.0.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/2.0.0/index.html">2.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/1.0.0/index.html">1.0.0</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../../../ESPD-EDM/latest/index.html">ESPD EDM</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../../../ESPD-EDM/latest/index.html">4.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/4.0.0/index.html">4.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/3.3.0/index.html">3.3.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/3.2.0/index.html">3.2.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/3.1.0/index.html">3.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/3.0.1/index.html">3.0.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/2.1.1/index.html">2.1.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/2.0.2/index.html">2.0.2</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/1.0.2/index.html">1.0.2</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../../../M2O/latest/index.html">Model2Owl Documentation</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../../../M2O/latest/index.html">3.1.0</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../../../api/latest/index.html">TED API</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../../../api/latest/index.html">3.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../api/2.0/index.html">2.0</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../../../ODS/latest/index.html">TED Open Data</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../../../ODS/latest/index.html">1.0</a>
+            </li>
+        </ul>
+      </li>
+  </ul>
+</div>    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../../../../../home/index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../../../index.html">eForms SDK</a></li>
+    <li><a href="../index.html">Language Reference</a></li>
+    <li>Expressions</li>
+    <li><a href="references.html">References</a></li>
+  </ul>
+</nav>
+<div class="page-versions">
+  <button class="version-menu-toggle" title="Show other versions of page">2.0.0-alpha</button>
+  <div class="version-menu">
+    <a class="version is-current" href="references.html">2.0.0-alpha</a>
+    <a class="version is-missing" href="../../../../latest/index.html">1.16</a>
+    <a class="version is-missing" href="../../../../1.15/index.html">1.15</a>
+    <a class="version is-missing" href="../../../../1.14/index.html">1.14</a>
+    <a class="version is-missing" href="../../../../1.13/index.html">1.13</a>
+  </div>
+</div>
+</div>
+  <div class="content">
+    <aside class="toc sidebar" data-title="Contents" data-levels="1">
+  <div class="toc-menu"></div>
+</aside>
+    <article class="doc">
+<h1 class="page">References</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>An expression reads the data of the notice through references. A field reference gives the value of a field, a node
+reference points to a group of fields, and an attribute reference gives an attribute of a field. A reference is read
+from the context, unless it starts with a slash or follows a context override (<code>::</code>). A predicate after a reference
+keeps only the occurrences that meet a condition, and an index selects one occurrence (see
+<a href="sequences.html#expr-index" class="xref page">Index</a>). Properties, which you write after a colon,
+give other information about a field, such as its content exactly as written, or whether it is withheld from
+publication. This page also describes references to codelists and to variables.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="expr-field-reference"><a class="anchor" href="#expr-field-reference"></a>Field reference</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A field reference reads the value of a field from the notice.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>&lt;field-identifier&gt;
+&lt;field-identifier&gt;[&lt;condition&gt;]
+&lt;field-identifier&gt;[at &lt;position&gt;]</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;field-identifier&gt;</dt>
+<dd>
+<p>the identifier of a field defined in the SDK, for example <code>BT-00-Number</code> (see
+<a href="../foundations/lexical-structure.html#lex-identifiers" class="xref page">Identifiers</a>).</p>
+</dd>
+<dt class="hdlist1">&lt;condition&gt;</dt>
+<dd>
+<p>optional. A condition that keeps some of the occurrences of the field (see <a href="#expr-predicate">Predicate</a>).</p>
+</dd>
+<dt class="hdlist1">&lt;position&gt;</dt>
+<dd>
+<p>optional. The position of the one occurrence to select (see
+<a href="sequences.html#expr-index" class="xref page">Index</a>). Predicates and an index can follow each
+other.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>A field reference is read from the context: EFX finds the occurrences of the field from there, and reads the value of
+each. A reference can also start from the root of the notice (see <a href="#expr-absolute-reference">Absolute reference</a>) or from the occurrence
+that a context variable holds (see <a href="#expr-context-override">Context override (<code>::</code>)</a>).</p>
+</div>
+<div class="paragraph">
+<p>The value has the EFX data type that corresponds to the type of the field (see
+<a href="../foundations/data-types.html#type-field-types-and-their-efx-data-types" class="xref page">Field types and their EFX data types</a>).
+EFX converts the content of the field to that type: a number field gives a number, a date field gives a date, and so
+on. For a text, EFX removes the spaces at the start and end, and replaces each run of spaces, tabs or line breaks
+inside it with a single space. To read the content exactly as it is written in the notice, use the
+<a href="#expr-raw-value">raw value</a>.</p>
+</div>
+<div class="paragraph">
+<p>Whether a field reference gives a single value (scalar) or a sequence depends on where you write it. It gives a
+sequence when the field can occur more than once from the context: because the field itself is repeatable, because it
+is a multilingual text, or because there is a repeatable node between the context and the field (see
+<a href="../foundations/notice-data.html#data-repeatability" class="xref page">Repeatability</a>). When the context is the
+field itself, a reference to that field gives the value of the current occurrence.</p>
+</div>
+<div class="paragraph">
+<p>Where a single value is required, for example in a comparison with <code>==</code>, a reference that gives a sequence is an
+error. In that case, you have three options:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>use it with an operator or function that accepts a sequence, such as <code>in</code> or <code>count</code>;</p>
+</li>
+<li>
+<p>select one value with an index, such as <code>[at 1]</code>;</p>
+</li>
+<li>
+<p>write it in a context from which the field gives a single value.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>When the field is not in the notice, the reference gives no value: an empty sequence. In a presence condition
+(<code>is present</code>), the value of the field does not matter: the condition only tests whether the reference finds at least
+one occurrence of the field (see <a href="operators.html#expr-presence" class="xref page">Presence</a>).</p>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Number + 1</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The value of a number field, used in a calculation.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-Root COMPUTE count(BT-13-Text)</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>From <code>ND-Root</code>, <code>BT-13-Text</code> can occur more than once, because its node <code>ND-RepeatableInSubNode</code> is repeatable. The
+reference gives a sequence, and <code>count</code> counts its values.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-RepeatableInSubNode COMPUTE BT-13-Text == 'a'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>From one occurrence of <code>ND-RepeatableInSubNode</code>, the same field gives a single value, so you can compare it.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">'a' in BT-00-Text-Multilingual</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A multilingual field gives one value for each language, so you test it with <code>in</code>.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="EFX-1"></i>
+</td>
+<td class="content">
+EFX-1 also accepted references with an XPath axis, such as <code>preceding::BT-…</code>, and references to a field of another
+notice, written <code>notice(…)/BT-…</code>. EFX-2 does not. In EFX-1 templates, a multilingual field was displayed in the
+preferred language automatically. In EFX-2, the reference gives the texts in all languages, and the template selects
+one, for example with <a href="#expr-preferred-language-property"><code>:preferredLanguageText</code></a>.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="#expr-predicate">Predicate</a>, <a href="#expr-field-property">Field property</a>,
+<a href="../foundations/context.html#ctx-evaluation-context" class="xref page">Evaluation context</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="expr-node-reference"><a class="anchor" href="#expr-node-reference"></a>Node reference</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A node reference points to the occurrences of a node, which groups related fields in the notice.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>&lt;node-identifier&gt;
+&lt;node-identifier&gt;[&lt;condition&gt;]
+&lt;node-identifier&gt;[at &lt;position&gt;]</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;node-identifier&gt;</dt>
+<dd>
+<p>the identifier of a node defined in the SDK, for example <code>ND-SubNode</code>.</p>
+</dd>
+<dt class="hdlist1">&lt;condition&gt;</dt>
+<dd>
+<p>optional. A condition that keeps some of the occurrences of the node (see <a href="#expr-predicate">Predicate</a>).</p>
+</dd>
+<dt class="hdlist1">&lt;position&gt;</dt>
+<dd>
+<p>optional. The position of the one occurrence to select (see
+<a href="sequences.html#expr-index" class="xref page">Index</a>).</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>A node has no value of its own. You use a node reference where EFX needs a place in the notice, not a value:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>in a presence condition, to test whether the node occurs (see
+<a href="operators.html#expr-presence" class="xref page">Presence</a>);</p>
+</li>
+<li>
+<p>in <code>count</code>, to count its occurrences (see <a href="../functions/sequence.html#fn-count" class="xref page">count</a>);</p>
+</li>
+<li>
+<p>as the context of a template line or a rule-set (see
+<a href="../templates/template-lines.html#tpl-context-declaration" class="xref page">Context declaration</a> and
+<a href="../rules/rule-sets.html#rul-with-clause" class="xref page"><code>WITH</code> clause</a>);</p>
+</li>
+<li>
+<p>in a context variable (see
+<a href="variables.html#expr-context-variable" class="xref page">Context variable</a>);</p>
+</li>
+<li>
+<p>after <code>::</code> in a <a href="#expr-context-override">context override</a>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Like a field reference, a node reference is read from the context, unless it starts with a slash (see
+<a href="#expr-absolute-reference">Absolute reference</a>).</p>
+</div>
+<div class="paragraph">
+<p><strong>Restrictions</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>You cannot use a node reference as a value: <code>ND-SubNode == 'x'</code> is an error. Apart from <code>count</code>, no built-in
+function accepts a node.</p>
+</li>
+<li>
+<p>No property or attribute reference can follow a node reference.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">ND-SubNode is present</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-Root COMPUTE ND-RepeatableNode[BT-00-Number-In-Repeatable-Node &gt; 5] is present</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>True when at least one occurrence of <code>ND-RepeatableNode</code> has a number greater than 5.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-RepeatableNode DISPLAY ${BT-00-Text-In-Repeatable-Node};</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A template line whose context is a node. The line is displayed once for each occurrence of the node.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-Root COMPUTE count(ND-RepeatableNode)</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The number of occurrences of <code>ND-RepeatableNode</code>.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="EFX-1"></i>
+</td>
+<td class="content">
+EFX-1 accepted only field and attribute references in presence conditions, and could not count nodes.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="../foundations/notice-data.html#data-node" class="xref page">Node</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="expr-attribute-reference"><a class="anchor" href="#expr-attribute-reference"></a>Attribute reference</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>An attribute reference reads an XML attribute of a field, such as the codelist name of a code or the language of a
+multilingual text.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>&lt;field-reference&gt;/@&lt;attribute-name&gt;</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;field-reference&gt;</dt>
+<dd>
+<p>a <a href="#expr-field-reference">field reference</a>. It can have predicates and an index, start with a
+slash, or follow a context override.</p>
+</dd>
+<dt class="hdlist1">&lt;attribute-name&gt;</dt>
+<dd>
+<p>the name of the attribute as it is written in the notice, for example <code>listName</code> or <code>languageID</code>,
+directly after <code>@</code>, without a space.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>EFX reads the attribute on each occurrence that the field reference gives. Its value is always a text. To calculate
+with it, convert it first, for example with <code>number(…)</code>. The reference gives a single value or a sequence by the same
+rules as the field reference before it.</p>
+</div>
+<div class="paragraph">
+<p>The SDK defines some attributes as fields of their own (see
+<a href="../foundations/notice-data.html#data-attribute" class="xref page">Attribute</a>), and you can also read them with a
+field reference to that field. An attribute reference reads any attribute by its name, whether or not the SDK defines
+a field for it.</p>
+</div>
+<div class="paragraph">
+<p><strong>Restrictions</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Only a field reference can come before <code>/@</code>: a node reference, a variable or any other expression cannot.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Code/@listName == 'authority-activity'</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">'ENG' in BT-00-Text-Multilingual/@languageID</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The language of each text of a multilingual field is an attribute, so there is one value for each language.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Code[BT-00-Code == 'x']/@listName</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="expr-absolute-reference"><a class="anchor" href="#expr-absolute-reference"></a>Absolute reference</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>An absolute reference starts with a slash and is read from the root of the notice, whatever the context.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>/&lt;field-identifier&gt;
+/&lt;field-identifier&gt;[&lt;condition&gt;]
+/&lt;node-identifier&gt;
+/&lt;node-identifier&gt;[&lt;condition&gt;]</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;field-identifier&gt;, &lt;node-identifier&gt;</dt>
+<dd>
+<p>the field or node to read.</p>
+</dd>
+<dt class="hdlist1">&lt;condition&gt;</dt>
+<dd>
+<p>optional. A condition that keeps some of the occurrences (see <a href="#expr-predicate">Predicate</a>).</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>A reference that starts with a slash gives the same result wherever you write it. Use it where the context is not
+the right starting point:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>inside a predicate, where the context is the occurrence being tested;</p>
+</li>
+<li>
+<p>in a template line or a rule-set whose context is deep in the notice;</p>
+</li>
+<li>
+<p>to compare a value with all the values of a field in the notice.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>An absolute field reference gives a single value or a sequence in the same way as the same reference from <code>ND-Root</code>:
+it gives a sequence when the field is repeatable, is a multilingual text, or is below a repeatable node.</p>
+</div>
+<div class="paragraph">
+<p>An absolute reference cannot come after <code>::</code> in a context override. A property, such as <code>:rawValue</code>, can follow it
+(see <a href="#expr-raw-value">Raw value</a>).</p>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-SubNode COMPUTE /BT-00-Text</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The value of <code>BT-00-Text</code>, read from the root of the notice.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-SubNode COMPUTE count(BT-13-Text[BT-13-Text == /BT-00-Text])</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Inside the predicate, the context is the occurrence of <code>BT-13-Text</code> that is being tested, and <code>/BT-00-Text</code> is read
+from the root.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Text is unique in /BT-00-Repeatable-Text</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">/ND-RepeatableNode[BT-00-Number-In-Repeatable-Node &gt; 5] is present</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="../foundations/context.html#ctx-relative-and-absolute-references" class="xref page">Relative and absolute references</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="expr-predicate"><a class="anchor" href="#expr-predicate"></a>Predicate</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A predicate keeps, among the occurrences of a field or a node, only those that meet a condition.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>&lt;field-reference&gt;[&lt;condition&gt;]
+&lt;node-reference&gt;[&lt;condition&gt;]</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;field-reference&gt;, &lt;node-reference&gt;</dt>
+<dd>
+<p>the field or node whose occurrences are filtered: a
+<a href="#expr-field-reference">field reference</a> or a <a href="#expr-node-reference">node reference</a>. It can start with a slash,
+follow a context override, have a <a href="#expr-linked-field-property">linked property</a>, and already have predicates or an
+index.</p>
+</dd>
+<dt class="hdlist1">&lt;condition&gt;</dt>
+<dd>
+<p>an expression of type indicator.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>EFX checks the condition once for each occurrence of the field or node. It keeps the occurrences for which the
+condition is true, and leaves out the others.</p>
+</div>
+<div class="paragraph">
+<p>Inside the brackets, the context is the occurrence that is being tested, and the references in the condition are read
+from it. In <code>BT-13-Text[BT-13-Number &gt; 0]</code>, for example, the number is read in the same occurrence of
+<code>ND-RepeatableInSubNode</code> as the text that is being tested. A reference to the filtered field itself gives the value of the occurrence being tested. To
+read data from somewhere else, use an <a href="#expr-absolute-reference">absolute reference</a>, a variable, or a
+<a href="#expr-context-override">context override</a> with a context variable.</p>
+</div>
+<div class="paragraph">
+<p>A predicate does not change whether a reference gives a single value or a sequence: it only removes occurrences. A
+reference to a repeatable field with a predicate is still a sequence. To select one occurrence, use an
+<a href="sequences.html#expr-index" class="xref page">index</a>.</p>
+</div>
+<div class="paragraph">
+<p>Several predicates can follow each other: <code>BT-13-Text[BT-13-Number &gt; 0][BT-13-Indicator == TRUE]</code> keeps the
+occurrences that meet both conditions, as <code>and</code> would. A predicate after an index tests the occurrence that the index
+selects.</p>
+</div>
+<div class="paragraph">
+<p>You can write a predicate wherever a field or node reference is accepted, including the context of a template line or
+a rule-set, a context variable, and the reference after <code>::</code> in a context override. The only exception is the context
+of a single expression.</p>
+</div>
+<div class="paragraph">
+<p><strong>Restrictions</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The condition must be of type indicator. A number in the brackets is not a position: <code>BT-13-Text[1]</code> is an error.
+To select by position, write an index: <code>BT-13-Text[at 1]</code>.</p>
+</li>
+<li>
+<p>A predicate can only follow a field or node reference. It cannot follow a variable, a sequence in square brackets,
+an iteration or a function call: <code>['a', 'b'][TRUE]</code> is an error. To filter such a sequence, use an
+<a href="sequences.html#expr-iteration" class="xref page">iteration</a>.</p>
+</li>
+<li>
+<p>Inside the condition, a field that can have several values from the occurrence that is being tested is a sequence,
+as anywhere else, and you cannot compare it with <code>==</code>. Use a
+<a href="sequences.html#expr-quantified-expression" class="xref page">quantified expression</a> instead
+(see the last example).</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-Root COMPUTE count(BT-13-Text[BT-13-Number &gt; 0])</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The number of <code>BT-13-Text</code> values whose <code>BT-13-Number</code>, in the same node, is positive.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-Root COMPUTE ND-RepeatableNode[BT-00-Text-In-Repeatable-Node == 'x'] is present</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-Root COMPUTE count(BT-00-Repeatable-Text[BT-00-Repeatable-Text like '[A-Z]+'])</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>In the predicate, <code>BT-00-Repeatable-Text</code> is the value of the occurrence that is being tested.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-Root COMPUTE count(BT-13-Text[BT-13-Number &gt; 0][BT-13-Indicator == TRUE])</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Two predicates: the texts whose number is positive and whose indicator is true.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-Root COMPUTE BT-00-Text[some text:$x in BT-00-Repeatable-Text satisfies $x == 'test']</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>BT-00-Repeatable-Text</code> can have several values, so you test it with <code>some … satisfies</code>, not with <code>==</code>.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="EFX-1"></i>
+</td>
+<td class="content">
+EFX-1 accepted at most one predicate after a reference.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="../foundations/context.html#ctx-context-changes" class="xref page">Context changes</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="expr-context-override"><a class="anchor" href="#expr-context-override"></a>Context override (<code>::</code>)</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A context override reads a field or a node from the occurrence that a context variable holds, instead of from the
+context.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>$&lt;variable-name&gt;::&lt;field-reference&gt;
+$&lt;variable-name&gt;::&lt;node-reference&gt;</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;variable-name&gt;</dt>
+<dd>
+<p>the name of a
+<a href="variables.html#expr-context-variable" class="xref page">context variable</a>.</p>
+</dd>
+<dt class="hdlist1">&lt;field-reference&gt;, &lt;node-reference&gt;</dt>
+<dd>
+<p>the field or node to read from there: an identifier, which can be followed by
+predicates and an index, and for a field by a <a href="#expr-linked-field-property">linked property</a>.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>The field or node after <code>::</code> is read from the occurrence that the variable holds, as if that occurrence were the
+context. The result is a single value when the field gives a single value from that occurrence: <code>BT-21-Number</code> gives
+a single value from an occurrence of <code>ND-RepeatableNode</code>, so <code>$n::BT-21-Number</code> is a single value when <code>$n</code> holds one
+occurrence of that node.</p>
+</div>
+<div class="paragraph">
+<p>You need a context override wherever the context is not the occurrence that you want to read from:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>An iteration does not change the context. When an iteration takes the occurrences of a node with a context
+variable, you read a field of the current occurrence with <code>$variable::field</code>. Without the override, the field would
+be read from the context of the whole expression.</p>
+</li>
+<li>
+<p>In a nested template line, a context variable declared in a line above names the context of that line, and
+<code>$variable::field</code> reads a field from there.</p>
+</li>
+<li>
+<p>Inside a predicate, where the context is the occurrence that is being tested, <code>$variable::field</code> reads a field from
+the occurrence that the variable holds.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>To read a field from some occurrences of a node only, iterate over those occurrences with a context variable, as in
+the third example.</p>
+</div>
+<div class="paragraph">
+<p>The override is part of the path to the field: when the variable holds no occurrence, the reference gives no value.</p>
+</div>
+<div class="paragraph">
+<p>You can use the result wherever a field or node reference is accepted: in presence conditions, before <code>/@</code> in an
+attribute reference, before <code>:rawValue</code>, and with a predicate or an index.</p>
+</div>
+<div class="paragraph">
+<p><strong>Restrictions</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Only a context variable can come before <code>::</code>. A field, a node or a variable of another type is an error:
+<code>ND-RepeatableNode::BT-21-Number</code> is an error.</p>
+</li>
+<li>
+<p>Another <code>::</code> cannot follow a context override.</p>
+</li>
+<li>
+<p>The reference after <code>::</code> cannot start with a slash.</p>
+</li>
+<li>
+<p>A privacy property cannot follow a context override (see <a href="#expr-privacy-property">Privacy property</a>).</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-Root COMPUTE for context:$n in ND-RepeatableNode return $n::BT-00-Text-In-Repeatable-Node</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>One value for each occurrence of <code>ND-RepeatableNode</code>, read in that occurrence.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-Root COMPUTE every context:$n in ND-RepeatableNode satisfies $n::BT-21-Number &gt; 0</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>From one occurrence of <code>ND-RepeatableNode</code>, <code>BT-21-Number</code> is a single value, so you can compare it.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-Root COMPUTE sum(for context:$n in ND-RepeatableNode[BT-00-Text-In-Repeatable-Node == 'x'] return $n::BT-00-Number-In-Repeatable-Node)</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The numbers of the occurrences of <code>ND-RepeatableNode</code> whose text is <code>x</code>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-Root COMPUTE every context:$n in ND-RepeatableNode satisfies count(BT-23-Number[BT-23-Number &gt; $n::BT-21-Number]) &gt;= 0</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Inside the predicate, <code>$n::BT-21-Number</code> is read from the occurrence of <code>ND-RepeatableNode</code> that <code>$n</code> holds.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH context:$lot = ND-RepeatableNode DISPLAY ${BT-00-Text-In-Repeatable-Node};
+    WITH ND-RepeatableInRepeatableNode DISPLAY ${BT-23-Text} (${$lot::BT-00-Number-In-Repeatable-Node});</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>In the nested template line, the context is <code>ND-RepeatableInRepeatableNode</code>, and the number is read from the
+occurrence of <code>ND-RepeatableNode</code> that <code>$lot</code> holds.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="EFX-1"></i>
+</td>
+<td class="content">
+In EFX-1, a field or a node could also come before <code>::</code>. EFX-2 accepts only a context variable there, so that it is
+always clear which occurrence the reference is read from. A node can now follow <code>::</code>.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="variables.html#expr-iterator-variable" class="xref page">Iterator variable</a>,
+<a href="../foundations/context.html#ctx-context-changes" class="xref page">Context changes</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="expr-field-property"><a class="anchor" href="#expr-field-property"></a>Field property</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A field property gives information about a field other than its value: its content exactly as written, the privacy
+fields that accompany it, whether it is withheld from publication, or its text in the preferred language.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>&lt;field&gt;:&lt;property&gt;</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;field&gt;</dt>
+<dd>
+<p>the field whose property you read. What you can write here depends on the property (see below).</p>
+</dd>
+<dt class="hdlist1">&lt;property&gt;</dt>
+<dd>
+<p>the name of the property, written exactly as in the table, with the same upper and lower case.</p>
+</dd>
+</dl>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 22.2222%;">
+<col style="width: 44.4444%;">
+<col style="width: 11.1111%;">
+<col style="width: 22.2223%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Property</th>
+<th class="tableblock halign-left valign-top">Gives</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Entry</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>rawValue</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the content of the field exactly as written in the notice</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#expr-raw-value">Raw value</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>publicationDate</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the date from which a withheld field can be published</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">date</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#expr-linked-field-property">Linked field property</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>justificationCode</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the code of the justification for withholding the field</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#expr-linked-field-property">Linked field property</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>justificationDescription</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the description of the justification for withholding the field</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#expr-linked-field-property">Linked field property</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>privacyCode</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the privacy code of the field</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#expr-privacy-property">Privacy property</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>isWithholdable</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">whether the field can be withheld from publication</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">indicator</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#expr-privacy-property">Privacy property</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>wasWithheld</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">whether the field was withheld from publication</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">indicator</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#expr-privacy-property">Privacy property</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>isWithheld</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">whether the field is still withheld</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">indicator</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#expr-privacy-property">Privacy property</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>isDisclosed</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">whether the field was withheld and its value has since been disclosed</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">indicator</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#expr-privacy-property">Privacy property</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>isMasked</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">whether the value of the field has been replaced by a masking value</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">indicator</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#expr-privacy-property">Privacy property</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>preferredLanguage</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the language of the preferred text of a multilingual field (templates only)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#expr-preferred-language-property">Preferred language property</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>preferredLanguageText</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the preferred text of a multilingual field (templates only)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#expr-preferred-language-property">Preferred language property</a></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The linked properties <code>publicationDate</code>, <code>justificationCode</code> and <code>justificationDescription</code> follow a field identifier
+and then work like field references. The privacy properties follow a field identifier only. <code>rawValue</code>,
+<code>preferredLanguage</code> and <code>preferredLanguageText</code> follow any field reference: it can start with a slash, have predicates
+and an index, and follow a context override. You can put spaces around the colon.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="EFX-1"></i>
+</td>
+<td class="content">
+Field properties are new in EFX-2.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="expr-linked-field-property"><a class="anchor" href="#expr-linked-field-property"></a>Linked field property</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A linked field property reads one of the privacy fields that accompany a field that can be withheld from
+publication.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>&lt;field-identifier&gt;:publicationDate
+&lt;field-identifier&gt;:justificationCode
+&lt;field-identifier&gt;:justificationDescription
+&lt;field-identifier&gt;:&lt;linked-property&gt;[&lt;condition&gt;]</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;field-identifier&gt;</dt>
+<dd>
+<p>a field that can be withheld from publication.</p>
+</dd>
+<dt class="hdlist1">&lt;linked-property&gt;</dt>
+<dd>
+<p>one of <code>publicationDate</code>, <code>justificationCode</code>, <code>justificationDescription</code>.</p>
+</dd>
+<dt class="hdlist1">&lt;condition&gt;</dt>
+<dd>
+<p>optional. See <a href="#expr-predicate">Predicate</a>.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>In eForms, the publication of some information in a notice can be postponed: the field is <em>withheld from
+publication</em>. For each field that can be withheld, the SDK defines a privacy code and four companion fields, which
+record in the notice that the field is withheld, why, and until when. The linked properties read three of these
+companion fields without naming them:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>publicationDate</code></dt>
+<dd>
+<p>the date from which the field can be published. Type date.</p>
+</dd>
+<dt class="hdlist1"><code>justificationCode</code></dt>
+<dd>
+<p>the code of the justification for withholding the field. Type text.</p>
+</dd>
+<dt class="hdlist1"><code>justificationDescription</code></dt>
+<dd>
+<p>the description of the justification. It is a multilingual text, so it gives one value
+for each language.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>A linked property works like a field reference to the companion field. EFX reads it from the context, and the same
+rules decide whether it gives a single value or a sequence. You can use it wherever you can use a field reference:
+with predicates and an index, after a slash, after a context override, before <code>/@</code>, <code>:rawValue</code> or
+<code>:preferredLanguageText</code>, and in presence conditions.</p>
+</div>
+<div class="paragraph">
+<p><strong>Restrictions</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The field must be one that can be withheld from publication.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-RepeatableNode COMPUTE BT-00-Text-In-Repeatable-Node:publicationDate &gt; 2025-01-01Z</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-RepeatableNode COMPUTE BT-00-Text-In-Repeatable-Node:justificationCode is present</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-RepeatableNode DISPLAY ${BT-00-Text-In-Repeatable-Node:justificationDescription:preferredLanguageText};</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>In a template, the justification in the preferred language.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="EFX-1"></i>
+</td>
+<td class="content">
+In EFX-1, you could refer to the companion fields only by their own identifiers.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="#expr-privacy-property">Privacy property</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="expr-privacy-property"><a class="anchor" href="#expr-privacy-property"></a>Privacy property</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A privacy property says whether a field can be withheld from publication and, if so, whether it was withheld, is still
+withheld, or has been disclosed.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>&lt;field-identifier&gt;:privacyCode
+&lt;field-identifier&gt;:isWithholdable
+&lt;field-identifier&gt;:wasWithheld
+&lt;field-identifier&gt;:isWithheld
+&lt;field-identifier&gt;:isDisclosed
+&lt;field-identifier&gt;:isMasked</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;field-identifier&gt;</dt>
+<dd>
+<p>the field. The privacy property follows the field identifier directly.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>The properties mean the following (the companion fields are described in <a href="#expr-linked-field-property">Linked field property</a>):</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>privacyCode</code></dt>
+<dd>
+<p>the privacy code that the SDK gives to the field. A notice names its withheld fields by this code.
+Type text. The value comes from the SDK and does not depend on the content of the notice.</p>
+</dd>
+<dt class="hdlist1"><code>isWithholdable</code></dt>
+<dd>
+<p><code>TRUE</code> when the field can be withheld from publication, that is, when the SDK gives it a privacy
+code; <code>FALSE</code> otherwise. The value comes from the SDK and does not depend on the content of the notice.</p>
+</dd>
+<dt class="hdlist1"><code>wasWithheld</code></dt>
+<dd>
+<p><code>TRUE</code> when the notice states that the field is withheld from publication, that is, when the privacy
+code of the field is among its withheld fields. It remains <code>TRUE</code> after the publication date has passed.</p>
+</dd>
+<dt class="hdlist1"><code>isWithheld</code></dt>
+<dd>
+<p><code>TRUE</code> when the field was withheld and is still withheld: either no publication date is given, or the
+publication date is later than the current date.</p>
+</dd>
+<dt class="hdlist1"><code>isDisclosed</code></dt>
+<dd>
+<p><code>TRUE</code> when the field was withheld, is no longer withheld because its publication date has been
+reached, and its value is not the masking value.</p>
+</dd>
+<dt class="hdlist1"><code>isMasked</code></dt>
+<dd>
+<p><code>TRUE</code> when the field was withheld and its value is the masking value. The masking value takes the place
+of the real value of a withheld field; the SDK defines one for each data type, for example <code>unpublished</code> for texts
+and codes, <code>-1</code> for numbers and <code>1970-01-01Z</code> for dates.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>All the privacy properties except <code>privacyCode</code> are indicators, which you can combine with logical operators.</p>
+</div>
+<div class="paragraph">
+<p><code>wasWithheld</code>, <code>isWithheld</code>, <code>isDisclosed</code> and <code>isMasked</code> read the privacy information of the notice from the
+context. To get the status of each occurrence of a repeatable field, use them in the context of the field or of its
+node, for example in a template line or a rule-set whose context is the field.</p>
+</div>
+<div class="paragraph">
+<p>A privacy property can also follow a linked property, as in
+<code>BT-00-Text-In-Repeatable-Node:publicationDate:isWithholdable</code>. It then applies to the companion field, which cannot
+itself be withheld.</p>
+</div>
+<div class="paragraph">
+<p><strong>Restrictions</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Except for <code>isWithholdable</code>, the field must be one that can be withheld from publication.</p>
+</li>
+<li>
+<p>The field identifier cannot have a predicate or an index, start with a slash or follow a context override.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-RepeatableNode COMPUTE BT-00-Text-In-Repeatable-Node:isWithheld</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-RepeatableNode COMPUTE BT-00-Date-In-Repeatable-Node:wasWithheld and not(BT-00-Date-In-Repeatable-Node:isWithheld)</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>True when the date was withheld and its publication date has been reached.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">---- STAGE 1a ----
+WITH ND-RepeatableNode
+  ASSERT BT-00-Number-In-Repeatable-Node:isWithheld or not(BT-00-Number-In-Repeatable-Node:isMasked)
+  AS ERROR R-AB1-C2D FOR BT-00-Number-In-Repeatable-Node IN *;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A rule that allows a masking value only while the field is withheld.</p>
+</div>
+<div class="listingblock">
+<div class="title">From the SDK (<code>view-templates/1.efx</code>, indentation removed)</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH BT-16-Organization-Company WHEN BT-16-Organization-Company:isMasked DISPLAY #{name}: #{auxiliary|text|undisclosed} OTHERWISE DISPLAY #{name}: $value; // Organization Part Name</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The line displays a label instead of a masked value.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="EFX-1"></i>
+</td>
+<td class="content">
+Privacy properties are new in EFX-2.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="#expr-field-property">Field property</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="expr-preferred-language-property"><a class="anchor" href="#expr-preferred-language-property"></a>Preferred language property</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The preferred language properties select one of the texts of a multilingual field, for display in a template.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>&lt;field-reference&gt;:preferredLanguage
+&lt;field-reference&gt;:preferredLanguageText</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;field-reference&gt;</dt>
+<dd>
+<p>a reference to a multilingual text field. It can start with a slash, have predicates and an
+<a href="sequences.html#expr-index" class="xref page">index</a>, and follow a context override.</p>
+</dd>
+<dt class="hdlist1"><code>preferredLanguage</code></dt>
+<dd>
+<p>the language code of the preferred text, for example <code>ENG</code>. Type text.</p>
+</dd>
+<dt class="hdlist1"><code>preferredLanguageText</code></dt>
+<dd>
+<p>the preferred text itself. Type text.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>A multilingual field holds the same text in several languages, and a template usually displays only one of them. These
+properties choose the text in the preferred language. They do the same as the functions
+<a href="../functions/template-only.html#fn-preferred-language" class="xref page">preferred-language</a> and
+<a href="../functions/template-only.html#fn-preferred-language-text" class="xref page">preferred-language-text</a>,
+whose entries describe how the preferred language is chosen.</p>
+</div>
+<div class="paragraph">
+<p><strong>Restrictions</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>You can use these properties in template files only, not in single expressions or rules files.</p>
+</li>
+<li>
+<p>The field must be a multilingual text field.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-Root DISPLAY ${BT-00-Text-Multilingual:preferredLanguageText};</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-RepeatableInSubNode DISPLAY ${BT-13-TextMultilingual:preferredLanguageText} (${BT-13-TextMultilingual:preferredLanguage});</code></pre>
+</div>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="EFX-1"></i>
+</td>
+<td class="content">
+EFX-1 templates displayed multilingual fields in the preferred language automatically. In EFX-2, the template chooses:
+these properties or functions select the preferred text, and the field reference alone gives all the texts.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="#expr-field-property">Field property</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="expr-raw-value"><a class="anchor" href="#expr-raw-value"></a>Raw value</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The raw value of a field is its content exactly as written in the notice, as a text.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>&lt;field-reference&gt;:rawValue</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;field-reference&gt;</dt>
+<dd>
+<p>a reference to a field. It can start with a slash, have predicates and an
+<a href="sequences.html#expr-index" class="xref page">index</a>, and follow a context override.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>A field reference converts the content of the field to the data type of the field and, for a text, removes the extra
+spaces (see <a href="#expr-field-reference">Field reference</a>). The raw value skips this conversion: it is always a text, and it is the content
+as written, spaces included. For a number field, it is the number as written, for example <code>12.50</code>. For a duration
+field, it is the number written in the notice, without its unit. To calculate with a raw value, convert it first, for
+example with <code>number(…)</code>.</p>
+</div>
+<div class="paragraph">
+<p>Use the raw value to check how a value is written, to compare identifiers exactly as they are written in the notice,
+or to apply a text function to a field of another type.</p>
+</div>
+<div class="paragraph">
+<p>A raw value gives a single value or a sequence by the same rules as a field reference. For a multilingual field, it
+gives one value for each language.</p>
+</div>
+<div class="paragraph">
+<p><strong>Restrictions</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>:rawValue</code> can only follow a field reference. It cannot follow an attribute reference, a variable or any other
+expression: <code>BT-00-Text/@Attribute:rawValue</code> is an error.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Number:rawValue like '[0-9]+\.[0-9]+'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>True when the number is written with a decimal point.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">string-length(BT-00-Text:rawValue)</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">number(BT-00-Duration:rawValue) &gt; 3</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="title">From the SDK (<code>validation/stage-5m.efx</code>)</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">LET text* : $global-lot-ids = BT-137-Lot:rawValue;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The identifiers of all the lots, as written, held in a sequence variable.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="EFX-1"></i>
+</td>
+<td class="content">
+The raw value is new in EFX-2.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="#expr-field-property">Field property</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="expr-codelist-reference"><a class="anchor" href="#expr-codelist-reference"></a>Codelist reference</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A codelist reference gives all the codes of a codelist, as a sequence of texts.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>[...&lt;codelist-identifier&gt;]</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;codelist-identifier&gt;</dt>
+<dd>
+<p>the identifier of a codelist defined in the SDK, for example <code>main-activity</code>, directly after
+<code>...</code>, without a space.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>The codes come from the SDK when the expression is translated, so the sequence does not depend on the content of the
+notice. You mostly use a codelist reference with <code>in</code> and <code>not in</code>, to check that a code belongs to a codelist, but you
+can use it wherever a sequence of texts is expected.</p>
+</div>
+<div class="paragraph">
+<p>Although you write <code>[...&lt;codelist-identifier&gt;]</code> in square brackets, it is not a
+<a href="literals.html#expr-sequence-literal" class="xref page">sequence literal</a>: you cannot write
+anything else in the brackets. To combine a codelist with other values, use a function such as <code>value-union</code>.</p>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Code in [...main-activity]</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Code not in [...main-activity]</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">value-union([...main-activity], ['other'])</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">LET text*:$activities = [...main-activity];
+WITH ND-Root DISPLAY ${count($activities)};</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A codelist held in a sequence variable of a template file.</p>
+</div>
+<div class="listingblock">
+<div class="title">From the SDK (<code>validation/rules.efx</code>)</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">  ASSERT BT-01-notice in [...legal-basis-1]
+    AS ERROR R-D9C-MQY
+    FOR BT-01-notice
+    IN 1;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A rule that checks a code against a codelist.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="EFX-1"></i>
+</td>
+<td class="content">
+In EFX-1, a codelist was written in parentheses: <code>(main-activity)</code>. EFX-2 writes <code>[...main-activity]</code>, so that
+parentheses only group expressions.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="operators.html#expr-membership" class="xref page">Membership</a>,
+<a href="../foundations/notice-data.html#data-codelist" class="xref page">Codelist</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="expr-variable-reference"><a class="anchor" href="#expr-variable-reference"></a>Variable reference</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A variable reference reads the value of a variable or of a parameter.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>$&lt;variable-name&gt;</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;variable-name&gt;</dt>
+<dd>
+<p>the name of a variable, iterator variable, context variable or parameter, directly after <code>$</code>,
+without a space. Names are case-sensitive.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>The name must be declared, and the reference must be within its scope (see
+<a href="variables.html#expr-scope-of-variables" class="xref page">Scope of variables</a>). You declare
+variables with <code>LET</code> or in a <code>WITH</code> clause, in an iteration, or as parameters of a single expression, of a
+user-defined function or of a callable template.</p>
+</div>
+<div class="paragraph">
+<p>The reference has the type of the variable. A variable declared with a sequence type, such as <code>text*</code>, is a
+sequence, and you cannot use it where a single value is required.</p>
+</div>
+<div class="paragraph">
+<p>A reference does not compute the value of the variable again: it reads the value computed where the variable is
+declared (see <a href="variables.html#expr-variable-declaration" class="xref page">Variable declaration</a>).</p>
+</div>
+<div class="paragraph">
+<p>A reference to a context variable has two uses. Followed by <code>::</code>, it is the starting point of a
+<a href="#expr-context-override">context override</a>. Used alone, a context variable that holds a field gives the value of that
+occurrence of the field, with the data type of the field. A context variable that holds a node has no value.</p>
+</div>
+<div class="paragraph">
+<p>An <a href="sequences.html#expr-index" class="xref page">index</a> can follow a variable, as in
+<code>$names[at 1]</code>, but a predicate cannot. In template files, the name of a dictionary followed by a key in square
+brackets is a <a href="../templates/declarations.html#tpl-dictionary-lookup" class="xref page">dictionary lookup</a>.</p>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">LET number:$threshold = 100;
+WITH ND-Root DISPLAY ${BT-00-Number &gt; $threshold};</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-Root COMPUTE for text:$x in BT-13-Text return upper-case($x)</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">LET text*:$allowed = ['a', 'b'];
+WITH ND-Root DISPLAY ${BT-00-Text in $allowed};</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH context:$n = BT-13-Number DISPLAY ${$n + 1};</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A context variable that holds a number field, used as a number.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="EFX-1"></i>
+</td>
+<td class="content">
+EFX-1 had only iterator variables and parameters, and their names could not contain hyphens.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="variables.html#expr-context-variable" class="xref page">Context variable</a></p>
+</div>
+</div>
+</div>
+</article>
+    <div id="widgetContainer">
+      <article class="widget">
+<div class="widget-title">
+    <p>Access other sites in the TED family</p>
+  </div>
+  <div class="links">
+    <a href="https://enotices2.ted.europa.eu/" target="_blank">eNotices2</a>
+    <a href="https://developer.ted.europa.eu/" target="_blank">TED Developer Portal</a>
+    <a href="https://ted.europa.eu/" target="_blank">TED Website</a>
+  </div>
+</article>
+    </div>
+  </div>
+</main>
+
+<script>
+  // Get the current URL
+  var url = window.location.href;
+
+  // Check if the URL ends with 'home/index.html'
+  if (!url.endsWith('/home/index.html')) {
+    // If it doesn't, hide the widget
+    document.getElementById('widgetContainer').style.display = 'none';
+  }
+</script></div>
+<script src="../../../../../_/js/site.js"></script>
+<script async src="../../../../../_/js/vendor/highlight.js"></script>
+<script src="../../../../../_/js/vendor/docsearch-2.6.3.js"></script>
+<script src="../../../../../_/js/vendor/search-algolia.js" id="search-script" data-api-key="7bd6f4bbe2cb3188cd99f1625cb00f75" data-api-id="BE8MR7O2G7" data-index-name="ted-docs-idx"></script>
+<!-- Cookie Consent Kit -->
+  <script type="application/json">
+    {
+      "utility" : "cck",
+      "url": {
+        "en": "https://ted.europa.eu/en/cookie-choice",
+        "fr": "https://ted.europa.eu/fr/cookie-choice"
+      },
+      "appendix": {
+        "en": "We use cookies to improve your experience and analyze our traffic.",
+        "fr": "Nous utilisons des cookies pour améliorer votre expérience et analyser notre trafic."
+      },
+      "target": true
+    }
+    </script>
+    
+  <!-- Cookie Consent Kit -->
+  <script>
+    window.addEventListener("cck_all_accepted", function () {
+      var consentAccepted = {consents: {analytics: {status: 1}}};
+      ppms.cm.api('setComplianceSettings', consentAccepted, function (new_consent) { });
+    });
+    window.addEventListener("cck_technical_accepted", function () {
+      var consentRejected = {consents: {analytics: {status: 0}}};
+      ppms.cm.api('setComplianceSettings', consentRejected, function (new_consent) { });
+    });
+  </script>
+<div class="footer">
+    <div class="three-columns">
+
+        <div class="col-md-12 col-lg-4">
+            <div class="ls-footer-logo-DD"><a href="https://docs.ted.europa.eu/home/index.html"><img
+                        alt="TED Developer Docs" class="ls-op" src="../../../../../_/img/ted-logo-footer2.png"
+                        height="48" /></a></div>
+            <span class="ted-footer__title ted-footer__title--main"></span>
+            <div class="ted-footer__rich-text">
+                <p>This website is managed by:
+                    <u>
+                        <a href="https://op.europa.eu/en/home" target="_blank">Publications Office of the European
+                            Union</a>
+                    </u>
+                </p>
+
+            </div>
+        </div>
+
+        <div class="col-md-12 col-lg-4">
+
+            <h3 class="ted-footer__title">Need Help?</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/en/help-page">Help</a></li>
+                <li class="li-footer"><a href="https://ted.europa.eu/en/contact">Contact the TED Helpdesk</a></li>
+            </ul>
+
+            <h3 class="ted-footer__title">Follow us</h3>
+            <ul class="ul-footer">
+                <li class="li-footer">
+                    <a href="https://x.com/EUPublications"> <img src="../../../../../_/img/twitter.svg"
+                            class="icon-footer" /><span>X/Twitter</span></a>
+                    <a href="https://www.youtube.com/playlist?list=PLT5rARDev_rkQdFimoHlpv2Och1H0uBLs"><img
+                            src="../../../../../_/img/youtube.svg" class="icon-footer-2nd" /><span>YouTube</span></a>
+                </li>
+            </ul>
+
+            <h3 class="ted-footer__title">Legal</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/en/legal-notice" target="_blank">Legal Notice</a>
+                </li>
+                <li class="li-footer"><a href="https://ted.europa.eu/en/cookie-choice" target="_blank">Cookies</a>
+                </li>
+                <li class="li-footer"><a
+                        href="https://ted.europa.eu/en/accessibility"
+                        target="_blank">Accessibility</a>
+                </li>
+            </ul>
+
+        </div>
+
+        <div class="col-md-12 col-lg-4">
+
+            <h3 class="ted-footer__title">About us</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/">About TED</a></li>
+            </ul>
+
+            <h3 class="ted-footer__title">Other services</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/TED/main/HomePage.do">EU tenders</a></li>
+                <li class="li-footer"><a href="https://data.europa.eu/en">European data</a></li>
+                <li class="li-footer"><a href="https://op.europa.eu/en/web/eu-vocabularies">EU vocabularies</a></li>
+                <li class="li-footer"><a href="https://cordis.europa.eu/">EU research results</a></li>
+                <li class="li-footer"><a href="https://op.europa.eu/en/web/who-is-who">EU Whoiswho</a></li>
+                <li class="li-footer"><a href="https://op.europa.eu/en/web/librarians-corner">EU publications</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="three-columns">
+        <div class="col-md-12 col-lg-4">
+            <!--<h2 class="sr-only" id="section-title-op">Publications Office of the European Union</h2> -->
+
+            <div class="ls-footer-logo"><a aria-labelledby="section-title-op" href="/"><img alt="European Union"
+                        class="ls-op" /></a></div>
+            <span class="ted-footer__title ted-footer__title--main"></span>
+           
+            <div class="ted-footer__rich-text">
+                <p class="byline-footer">Discover more on <a class="ls-underline" href="https://europa.eu/en/home"><span
+                            style="word-break: keep-all; white-space: nowrap; text-decoration: underline!important">europa.eu</span></a>
+                </p>
+
+            </div>
+        </div>
+        <div class="col-md-12 col-lg-4">
+            <h3 class="ted-footer__title">Contact the EU</h3>
+
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="tel:0080067891011">Call us 00 800 6 7 8 9 10 11</a></li>
+                <li class="li-footer"><a href="https://european-union.europa.eu/contact-eu/call-us_en">Use other
+                        Telephone options</a></li>
+                <li class="li-footer"><a href="https://european-union.europa.eu/contact-eu/write-us_en">Write to us via
+                        our contact forms</a></li>
+                <li class="li-footer"><a href="https://european-union.europa.eu/contact-eu/meet-us_en">Meet us at one of
+                        the EU centres</a></li>
+
+            </ul>
+
+        </div>
+        <div class="col-md-12 col-lg-4">
+             <h3 class="ted-footer__title">Social Media</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a
+                        href="https://european-union.europa.eu/contact-eu/social-media-channels_en#/search"><i
+                            aria-hidden="true" class="gs-icon-twitter"></i>Search of EU social media channels</a></li>
+
+            </ul>
+            <h3 class="ted-footer__title">EU institutions and bodies</h3>
+
+            <ul class="ul-footer">
+                <li class="li-footer institutions"><a href="https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies/search-all-eu-institutions-and-bodies_en">Search all EU institutions and bodies</a></li>
+               
+            </ul>
+        </div>
+    </div>
+</div>  </body>
+</html>

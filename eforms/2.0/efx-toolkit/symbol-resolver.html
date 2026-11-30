@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Symbol resolver architecture :: TED Developer Docs</title>
+    <meta name="generator" content="Antora 3.1.7">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+    <link rel="stylesheet" href="../../../_/css/custom.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/docsearch-2.6.3.css">
+        <link rel="apple-touch-icon" sizes="180x180" href="../../../_/img/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../../_/img/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../../_/img/icons/favicon-16x16.png">
+    <link rel="mask-icon" href="../../../_/img/icons/safari-pinned-tab.svg" color="#5bbad5">
+    <link rel="shortcut icon" href="../../../_/img/icons/favicon.ico">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="msapplication-config" content="../../../_/img/icons/browserconfig.xml">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="stylesheet" href="../../../_/css/custom.css">
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <meta content="IE=edge" http-equiv="X-UA-Compatible" />
+<meta name="google-site-verification" content="google8bce9cd167a02a39.html" />
+<script>var uiRootPath = '../../../_'</script>
+<script defer src="https://webtools.europa.eu/load.js" type="text/javascript"></script>  </head>
+  <body class="article">
+ <!-- Piwik PRO Tracking Code -->
+ <!-- followed the istructions bellow -->
+<!-- citnet.tech.ec.europa.eu/CITnet/jira/secure/attachment/3485014/OP_PiwikPRO_TED-docs-installation-CCK-web-analytics_v1.txt -->
+  <script type="text/javascript">
+    (function (window, document, dataLayerName, id) {
+      window[dataLayerName] = window[dataLayerName] || [], window[dataLayerName].push({start: (new Date).getTime(), event: "stg.start"});
+      var scripts = document.getElementsByTagName('script')[0], tags = document.createElement('script');
+      function stgCreateCookie(a, b, c) {var d = ""; if (c) {var e = new Date; e.setTime(e.getTime() + 24 * c * 60 * 60 * 1e3), d = "; expires=" + e.toUTCString(); f = "; SameSite=Strict"} document.cookie = a + "=" + b + d + f + "; path=/"}
+      var isStgDebug = (window.location.href.match("stg_debug") || document.cookie.match("stg_debug")) && !window.location.href.match("stg_disable_debug"); stgCreateCookie("stg_debug", isStgDebug ? 1 : "", isStgDebug ? 14 : -1);
+      var qP = []; dataLayerName !== "dataLayer" && qP.push("data_layer_name=" + dataLayerName), isStgDebug && qP.push("stg_debug"); var qPString = qP.length > 0 ? ("?" + qP.join("&")) : "";
+      tags.async = !0, tags.src = "https://analytics.webanalytics.op.europa.eu/containers/" + id + ".js" + qPString, scripts.parentNode.insertBefore(tags, scripts);
+      !function (a, n, i) {a[n] = a[n] || {}; for (var c = 0; c < i.length; c++)!function (i) {a[n][i] = a[n][i] || {}, a[n][i].api = a[n][i].api || function () {var a = [].slice.call(arguments, 0); "string" == typeof a[0] && window[dataLayerName].push({event: n + "." + i + ":" + a[0], parameters: [].slice.call(arguments, 1)})}}(i[c])}(window, "ppms", ["tm", "cm"]);
+    })(window, document, 'dataLayer', '363c8269-fce7-42d6-88eb-0abc9e22ea96');
+  </script><script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js" crossorigin="anonymous"></script>
+<script defer src="https://europa.eu/webtools/load.js?globan=1110" type="text/javascript"></script>
+<div class="eu-flag">
+    <nav class="navbar-scrollable">
+        <div class="navbar-brand">
+
+            <div class="eu-emblem" style="display: inline-block;">
+                <!-- flag and logo-->
+                <a href="https://european-union.europa.eu/index_en" target="_blank">
+                    <div class="eu-emblem-std-en"><span></span>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+        <div class="sep-frame">
+            <div class="rect-grey"></div>
+        </div>
+    </nav>
+
+</div>
+
+<div class="eu-tenders">
+    <nav class="navbar">
+        <div class="text-eu-tenders">
+            <a href="https://ted.europa.eu/en/" target="_blank">EU tenders</a>
+        </div>
+        <div id="topbar-nav" class="navbar-menu">
+
+            <div class="text-eu-subtext-text">
+                <a href="https://docs.ted.europa.eu">TED Developer Docs</a>
+            </div>
+            <div class="text-eu-subtext-label">
+                <a href="https://docs.ted.europa.eu">Documentation for TED developers and eSenders</a>
+            </div>
+            <div class="navbar-end">
+                <div class="navbar-item search">
+                    <input id="search-input" type="text" placeholder="Search docs">
+                </div>
+            </div>
+        </div>
+    </nav>
+</div>
+<div class="body">
+<div class="nav-container" data-component="eforms" data-version="2.0">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">eForms SDK</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../eforms-common/FAQ/index.html">Frequently Asked Questions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../eforms-common/preview/index.html">Preview Environment</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../eforms-common/roadmap/index.html">SDK Roadmap</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../eforms-common/active-versions/index.html">Active SDK Versions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../eforms-common/versioning/index.html">SDK Versioning</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>General Reference</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../schema/index.html">eForms Specification</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/introduction.html">Introduction</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/documents-forms-and-notices.html">Documents, forms &amp; notices</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/notice-content.html">Notice content</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Elements</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../schema/schemas.html">Schemas</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../schema/notices-xml-structure.html">Notices XML structure</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../schema/notice-information.html">Notice information</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../schema/procedure-lot-part-information.html">Procedure, Group of Lots, Lot &amp; Part related information</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../schema/competition-results.html">Competition Results</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../schema/parties.html">Parties</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/change-notice.html">Change notice</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/contract-modification-notice.html">Contract Modification Notice</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/withheld-publication.html">Withheld publication of information</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/codelists-and-fields.html">Codelists and Fields</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/identifiers.html">Identifiers</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/acronyms-and-abbreviations.html">Acronyms &amp; abbreviations</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/terms-and-definitions.html">Terms &amp; definitions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/other-resources.html">Other Resources</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../reference/index.html">Metadata Reference</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../reference/business-terms/index.html">Business Terms</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../reference/business-rules/index.html">Business Rules</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../reference/code-lists/index.html">Codelists</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>SDK Contents</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../fields/index.html">Field metadata</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../fields/xml-structure.html">XML Structure</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../codelists/index.html">Codelists</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../notice-types/index.html">Notice Types</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../viewer-templates/index.html">View Templates</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../translations/index.html">Translations</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../schemas/index.html">XML Schemas</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../schematrons/index.html">Schematron</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../efx/efx-grammar.html">EFX grammar</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>EFX</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../efx/index.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../efx/language-reference/index.html">Language Reference</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Foundations</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/foundations/lexical-structure.html">Lexical structure</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/foundations/notice-data.html">Notice data</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/foundations/context.html">Context</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/foundations/data-types.html">Data types</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/foundations/typing.html">Typing</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Expressions</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/expressions/expression-forms.html">Expression forms</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/expressions/literals.html">Literals</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/expressions/references.html">References</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/expressions/variables.html">Variables</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/expressions/operators.html">Operators</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/expressions/conditional.html">Conditional expression</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/expressions/sequences.html">Sequences and iteration</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/expressions/function-calls.html">Function calls</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/expressions/regular-expressions.html">Regular expressions</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../efx/language-reference/functions/index.html">Built-in functions</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/functions/conversion.html">Conversion functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/functions/text.html">Text functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/functions/numeric.html">Numeric functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/functions/indicator.html">Indicator functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/functions/date-time-duration.html">Date, time and duration functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/functions/sequence.html">Sequence functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/functions/template-only.html">Template-only functions</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Templates</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/templates/template-file.html">Template files</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/templates/declarations.html">Declarations</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/templates/sections.html">Sections</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/templates/template-lines.html">Template lines</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/templates/content.html">Template content</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Rules</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/rules/rules-file.html">Rules files</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/rules/declarations.html">Declarations</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/rules/validation-stages.html">Validation stages</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/rules/rule-sets.html">Rule-sets</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/rules/rule-clauses.html">Rules and rule clauses</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Appendices</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/appendices/operator-precedence.html">Operator precedence</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/appendices/type-conversions.html">Type conversions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/appendices/syntax-summary.html">Syntax summary</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/appendices/keywords.html">Keywords</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/appendices/changes-from-efx-1.html">Changes from EFX-1</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/appendices/glossary.html">Glossary</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/appendices/index-of-terms.html">Index</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Developer Guide</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../guide/index.html">Start Here</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../guide/understanding-the-sdk.html">Understanding the SDK</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../guide/sdk-glossary.html">SDK glossary</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Working with the SDK</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guide/notice-forms.html">Create the forms</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guide/xml-generation.html">Generate XML</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guide/visualisation.html">Visualise notices</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guide/validation.html">Validate notices</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../guide/implementing-eforms-without-the-sdk.html">Working without the SDK</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Java Libraries</strong></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="index.html">EFX Toolkit</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="getting-started.html">Getting started</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="which-translator.html">Choosing a translator</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Implementation guide</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="expression-model.html">The expression and markup model</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="implementing-script-generator.html">Implementing ScriptGenerator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="implementing-markup-generator.html">Implementing MarkupGenerator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="implementing-validator-generator.html">Implementing ValidatorGenerator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="using-symbol-resolver.html">Using the symbol resolver</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="wiring-and-running.html">Assembling and running a translator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="testing.html">Testing a translator</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="working-with-types.html">Working with EFX types</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Architecture</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="type-resolution.html">Type system internals</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="call-stack-architecture.html">Call stack architecture</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="3">
+    <a class="nav-link" href="symbol-resolver.html">Symbol resolver architecture</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../eforms-common/eforms-core/index.html">eForms Core Library</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Sample Applications</strong></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../eforms-common/notice-viewer/index.html">Notice Viewer (Java)</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../eforms-common/notice-editor/index.html">Notice Editor (Java)</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+      <div class="context">
+          <span class="title">eForms SDK</span>
+          <span class="version">2.0.0-alpha</span>
+      </div>
+  <ul class="components">
+      <li class="component is-current">
+        <a class="title" href="../../latest/index.html">eForms SDK</a>
+        <ul class="versions">
+            <li class="version is-current">
+              <a href="../index.html">2.0.0-alpha</a>
+            </li>
+            <li class="version is-latest">
+              <a href="../../latest/index.html">1.16</a>
+            </li>
+            <li class="version">
+              <a href="../../1.15/index.html">1.15</a>
+            </li>
+            <li class="version">
+              <a href="../../1.14/index.html">1.14</a>
+            </li>
+            <li class="version">
+              <a href="../../1.13/index.html">1.13</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../EPO/latest/index.html">eProcurement Ontology</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../EPO/latest/index.html">5.2.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/5.1/index.html">5.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/5/index.html">5.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/4.2/index.html">4.2.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/4.1/index.html">4.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/4/index.html">4.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/3.1/index.html">3.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/3.0.1/index.html">3.0.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/2.0.1/index.html">2.0.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/2.0.0/index.html">2.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/1.0.0/index.html">1.0.0</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../ESPD-EDM/latest/index.html">ESPD EDM</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../ESPD-EDM/latest/index.html">4.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../ESPD-EDM/4.0.0/index.html">4.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../ESPD-EDM/3.3.0/index.html">3.3.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../ESPD-EDM/3.2.0/index.html">3.2.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../ESPD-EDM/3.1.0/index.html">3.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../ESPD-EDM/3.0.1/index.html">3.0.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../ESPD-EDM/2.1.1/index.html">2.1.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../ESPD-EDM/2.0.2/index.html">2.0.2</a>
+            </li>
+            <li class="version">
+              <a href="../../../ESPD-EDM/1.0.2/index.html">1.0.2</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../M2O/latest/index.html">Model2Owl Documentation</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../M2O/latest/index.html">3.1.0</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../api/latest/index.html">TED API</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../api/latest/index.html">3.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../api/2.0/index.html">2.0</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../ODS/latest/index.html">TED Open Data</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../ODS/latest/index.html">1.0</a>
+            </li>
+        </ul>
+      </li>
+  </ul>
+</div>    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../../../home/index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">eForms SDK</a></li>
+    <li><a href="index.html">EFX Toolkit</a></li>
+    <li>Architecture</li>
+    <li><a href="symbol-resolver.html">Symbol resolver architecture</a></li>
+  </ul>
+</nav>
+<div class="page-versions">
+  <button class="version-menu-toggle" title="Show other versions of page">2.0.0-alpha</button>
+  <div class="version-menu">
+    <a class="version is-current" href="symbol-resolver.html">2.0.0-alpha</a>
+    <a class="version is-missing" href="../../latest/index.html">1.16</a>
+    <a class="version is-missing" href="../../1.15/index.html">1.15</a>
+    <a class="version is-missing" href="../../1.14/index.html">1.14</a>
+    <a class="version is-missing" href="../../1.13/index.html">1.13</a>
+  </div>
+</div>
+</div>
+  <div class="content">
+    <aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+    <article class="doc">
+<h1 class="page">Symbol resolver architecture</h1>
+<div class="sect1">
+<h2 id="_overview"><a class="anchor" href="#_overview"></a>Overview</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>During the translation of EFX, the interface <code>SymbolResolver</code> gives information about what the parts of the eForms
+SDK mean. The parser handles the syntax, and the <code>CallStack</code> manages the names declared in EFX, such as variables and
+functions. The <code>SymbolResolver</code> gives the meaning of the fixed names of the SDK: fields, nodes and codelists.</p>
+</div>
+<div class="paragraph">
+<p>This page explains the role of the <code>SymbolResolver</code>, the design of its interface, and the patterns on which it rests.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_symbol_resolution_problem"><a class="anchor" href="#_the_symbol_resolution_problem"></a>The symbol resolution problem</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>EFX expressions contain references to eForms entities:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>BT-00-Text                    // Field reference
+ND-Lot                        // Node reference
+[...notice-type]              // Codelist reference</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>These are <strong>symbols</strong>: names for which the translator must find the information that they stand for:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>the XPath that locates <code>BT-00-Text</code> in the XML;</p>
+</li>
+<li>
+<p>its data type;</p>
+</li>
+<li>
+<p>whether it is repeatable;</p>
+</li>
+<li>
+<p>its parent node.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>This information is in the metadata of the eForms SDK, not in the EFX grammar. The <code>SymbolResolver</code> reads it for the translator.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_static_and_dynamic_symbols"><a class="anchor" href="#_static_and_dynamic_symbols"></a>Static and dynamic symbols</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>EFX has two kinds of symbols, which the translator looks up in different ways:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Kind</th>
+<th class="tableblock halign-left valign-top">Examples</th>
+<th class="tableblock halign-left valign-top">Looked up by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Static symbols</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fields (<code>BT-00-Text</code>), nodes (<code>ND-Lot</code>), codelists (<code>notice-type</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SymbolResolver</code>, in the SDK metadata</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dynamic symbols</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Variables (<code>$x</code>), functions (<code>?my-function</code>), templates (<code>my-template</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CallStack</code>, according to the scope</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The SDK defines the static symbols, and they never change during the translation. The EFX code declares the dynamic
+symbols, which follow the rules of scope.</p>
+</div>
+<div class="paragraph">
+<p>The <code>SymbolResolver</code> handles only static symbols. Its name says what it does: it resolves the symbols of the SDK,
+that is, it finds their metadata. The <code>CallStack</code> finds variables and functions.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_symbolresolver_interface"><a class="anchor" href="#_the_symbolresolver_interface"></a>The SymbolResolver interface</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The interface provides several groups of operations:</p>
+</div>
+<div class="sect2">
+<h3 id="_path_resolution"><a class="anchor" href="#_path_resolution"></a>Path resolution</h3>
+<div class="paragraph">
+<p>Its main task is to find the paths that lead to the data of a symbol in the notice:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Absolute paths from the document root
+PathExpression getAbsolutePathOfField(String fieldId);
+PathExpression getAbsolutePathOfNode(String nodeId);
+
+// Relative paths from a context
+PathExpression getRelativePathOfField(String fieldId, String contextId);
+PathExpression getRelativePathOfNode(String nodeId, String contextId);</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>It returns the paths as <code>PathExpression</code> objects, which hold a text with its type. The syntax of the path, such as
+XPath or JSONPath, depends on the implementation.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_type_information"><a class="anchor" href="#_type_information"></a>Type information</h3>
+<div class="paragraph">
+<p>With the types of fields, the translator writes code with the right types:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">String getTypeOfField(String fieldId);           // e.g., "text", "code", "number"
+String getRootCodelistOfField(String fieldId);   // For code-type fields</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_hierarchy"><a class="anchor" href="#_hierarchy"></a>Hierarchy</h3>
+<div class="paragraph">
+<p>The SDK defines a hierarchy of nodes and fields:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">String getParentNodeOfField(String fieldId);
+String getRootNodeId();
+PathExpression getRootPath();</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_repeatability_analysis"><a class="anchor" href="#_repeatability_analysis"></a>Repeatability analysis</h3>
+<div class="paragraph">
+<p>An important question is whether a field or node gives one value or several:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">boolean isFieldRepeatableFromContext(String fieldId, String contextNodeId);
+boolean isNodeRepeatableFromContext(String nodeId, String contextNodeId);</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Repeatability <strong>depends on the context</strong>. A field that has one value in its parent node can give several values when
+the translator reads it from a higher context, because a node between them repeats.</p>
+</div>
+<div class="paragraph">
+<p>The path methods use repeatability too. They return the path as an object of a class that matches the type of the
+field and its repeatability from the context: a <code>StringPath</code> for a text field with one value, a
+<code>StringSequencePath</code> for a text field with several values, a <code>NodePath</code> or a <code>NodeSequencePath</code> for a node, and so
+on. The translator relies on this class for its type checks, so a symbol resolver of your own must return the right
+class.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_codelists_and_notice_subtypes"><a class="anchor" href="#_codelists_and_notice_subtypes"></a>Codelists and notice subtypes</h3>
+<div class="paragraph">
+<p>For validation and for writing code, the resolver can list the codes of a codelist, and the notice subtypes of the
+SDK:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">List&lt;String&gt; expandCodelist(String codelistId);
+List&lt;SdkNoticeSubtype&gt; getAllNoticeSubtypes();</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_attribute_fields"><a class="anchor" href="#_attribute_fields"></a>Attribute fields</h3>
+<div class="paragraph">
+<p>Some fields are XML attributes rather than XML elements:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">boolean isAttributeField(String fieldId);
+String getAttributeNameFromAttributeField(String fieldId);
+PathExpression getAbsolutePathOfFieldWithoutTheAttribute(String fieldId);</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>With these methods, the translator writes correct XPath for fields that are attributes.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_implementation_xpathsymbolresolver_and_sdksymbolresolver"><a class="anchor" href="#_implementation_xpathsymbolresolver_and_sdksymbolresolver"></a>Implementation: XPathSymbolResolver and SdkSymbolResolver</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The toolkit splits the implementation into two classes:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>XPathSymbolResolver</code></dt>
+<dd>
+<p>An abstract class that holds all the logic: the paths, the types, the repeatability, the attribute fields and so on.
+It does not know where the metadata comes from. It reads the fields, nodes, codelists and data types through
+abstract methods: <code>fieldById</code>, <code>nodeById</code>, <code>codelistById</code>, <code>dataTypeById</code>, <code>allNodes</code> and <code>getAllNoticeSubtypes</code>.</p>
+</dd>
+<dt class="hdlist1"><code>SdkSymbolResolver</code></dt>
+<dd>
+<p>A subclass that reads the metadata from the files of an SDK on disk, with the repositories of the library
+<code>eforms-core-java</code>: the fields and nodes from <code>fields/fields.json</code>, the codelists from <code>codelists</code>, and the notice
+subtypes from <code>notice-types/notice-types.json</code>.</p>
+</dd>
+</dl>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">@SdkComponent(versions = { "1", "2" }, componentType = SdkComponentType.SYMBOL_RESOLVER)
+public class SdkSymbolResolver extends XPathSymbolResolver {
+
+  protected SdkFieldRepository fieldById;
+  protected SdkNodeRepository nodeById;
+  protected Map&lt;String, SdkCodelist&gt; codelistById;
+  protected Map&lt;String, SdkNoticeSubtype&gt; noticeTypesById;
+  protected SdkDataTypeRepository dataTypeById;
+
+  // ...
+
+  @Override
+  protected SdkField fieldById(final String fieldId) {
+    return this.fieldById.get(fieldId);
+  }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>So, to read the metadata from another store, such as a database, extend <code>XPathSymbolResolver</code> and implement only
+these loading methods. The paths it gives are XPath paths. For another kind of path, such as JSON paths, implement
+<code>SymbolResolver</code> yourself.</p>
+</div>
+<div class="paragraph">
+<p><code>XPathSymbolResolver</code> is not thread-safe: it completes the links between fields and nodes when it first needs them,
+and keeps some results in memory, without synchronisation. Keep each resolver in one thread, or synchronise the access
+to it.</p>
+</div>
+<div class="sect2">
+<h3 id="_one_resolver_for_each_sdk_version"><a class="anchor" href="#_one_resolver_for_each_sdk_version"></a>One resolver for each SDK version</h3>
+<div class="paragraph">
+<p>The <code>ComponentFactory</code> keeps one symbol resolver for each SDK version and qualifier in memory, so that it does not
+load the metadata again and again:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">public static synchronized SymbolResolver getSymbolResolver(final String sdkVersion, final String qualifier,
+    final Path sdkRootPath) throws InstantiationException {
+  VersionQualifier key = ComponentFactory.INSTANCE.new VersionQualifier(sdkVersion, qualifier);
+
+  // Check if already exists
+  SymbolResolver existing = instances.get(key);
+  if (existing != null) {
+    return existing;
+  }
+
+  // Create new instance (this can throw InstantiationException)
+  SymbolResolver newInstance = ComponentFactory.INSTANCE.getComponentImpl(sdkVersion,
+      SdkComponentType.SYMBOL_RESOLVER, qualifier, SymbolResolver.class, sdkVersion, sdkRootPath);
+
+  // Store and return
+  instances.put(key, newInstance);
+  return newInstance;
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This follows the <strong>flyweight pattern</strong>: all the translations that use the same SDK version share the same resolver.
+Because the resolver is not thread-safe, translations that share it must not run in parallel threads, unless you
+synchronise them.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_computing_repeatability"><a class="anchor" href="#_computing_repeatability"></a>Computing repeatability</h3>
+<div class="paragraph">
+<p>A field gives several values from a context in these cases:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>the field itself is repeatable;</p>
+</li>
+<li>
+<p>the field is multilingual: it has one XML element for each language;</p>
+</li>
+<li>
+<p>a repeatable node lies between the parent node of the field and the context. The context node itself does not
+count, even if it repeats, because the translation is then inside one of its occurrences.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>When the context is the field itself, the field gives one value, even if it is repeatable or multilingual. From the
+context of another field, a field repeats as it does from the parent node of that field.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_component_system"><a class="anchor" href="#_the_component_system"></a>The component system</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The EFX Toolkit uses a system of components to support several SDK versions. The annotation <code>@SdkComponent</code>
+registers each implementation with the major versions of the SDK that it supports, as <code>SdkSymbolResolver</code> does above
+with <code>versions = { "1", "2" }</code>. The <code>ComponentFactory</code> then finds the right implementation for the version in use:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>getSymbolResolver("1.10.0", sdkPath)  →  SdkSymbolResolver (matches "1")
+getSymbolResolver("2.0.0", sdkPath)   →  SdkSymbolResolver (matches "2")</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>In this way, the toolkit supports several SDK versions at the same time. For the qualifier, which tells apart several
+implementations for the same version, see
+<a href="wiring-and-running.html#_component_registration" class="xref page">Component registration</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_design_patterns"><a class="anchor" href="#_design_patterns"></a>Design patterns</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_abstract_data_type"><a class="anchor" href="#_abstract_data_type"></a>Abstract data type</h3>
+<div class="paragraph">
+<p>The interface <code>SymbolResolver</code> follows the pattern of an <strong>abstract data type</strong>. It defines operations, and hides how
+they work. The code that calls it works with field identifiers, and receives paths, types and indicators, never the
+data structures of the SDK.</p>
+</div>
+<div class="paragraph">
+<p>Because of this:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>there can be several implementations: one that reads the SDK, one that stands in for it in tests, or one that reads
+another store of data;</p>
+</li>
+<li>
+<p>an implementation can change without any change to the code that calls it;</p>
+</li>
+<li>
+<p>the interface states clearly what information is available.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_separation_of_concerns"><a class="anchor" href="#_separation_of_concerns"></a>Separation of concerns</h3>
+<div class="paragraph">
+<p>The interface keeps clear limits between the tasks of the components:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Task</th>
+<th class="tableblock halign-left valign-top">Component</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reading the SDK metadata</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SymbolResolver</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Scope of variables and functions</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CallStack</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Syntax of the target language</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ScriptGenerator</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Context</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ContextStack</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The <code>SymbolResolver</code> does not write code in the target language. It gives the information that other components use
+to write code.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_relationship_to_other_components"><a class="anchor" href="#_relationship_to_other_components"></a>Relationship to other components</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The <code>SymbolResolver</code> works with several components of the translator:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">ContextStack</dt>
+<dd>
+<p>Uses <code>getAbsolutePathOfField</code>, <code>getRelativePathOfField</code> and the same methods for nodes, to compute the paths of each
+new context.</p>
+</dd>
+<dt class="hdlist1">Expression visitor</dt>
+<dd>
+<p>Asks for the path of each field and node reference from the current context, which gives its type and
+repeatability. It also asks for the type of fields, their attributes, their privacy settings and the codes of
+codelists.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>The <code>ScriptGenerator</code> does not call the <code>SymbolResolver</code>. It receives the paths that the resolver gave, already typed,
+and turns them into code, for example with <code>contextualizePath</code>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_example"><a class="anchor" href="#_example"></a>Example</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>For the field reference <code>BT-00-Text</code>, read from the context <code>ND-Root</code>, the expression visitor asks the resolver for
+the path of the field from the context:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">PathExpression path = symbols.getRelativePathOfField("BT-00-Text", "ND-Root");
+// A StringPath if BT-00-Text has one value from ND-Root, a StringSequencePath otherwise</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The class of the path carries the type and the number of values, so the visitor does not need to ask for them
+separately. It then passes the path to the script generator, for example to <code>composeFieldValueReference</code>, when it
+needs the value of the field.</p>
+</div>
+<hr>
+<div class="paragraph">
+<p><strong>See also:</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="call-stack-architecture.html" class="xref page">Call stack architecture</a></p>
+</li>
+<li>
+<p><a href="type-resolution.html" class="xref page">Type system internals</a></p>
+</li>
+<li>
+<p><a href="../efx/efx-grammar.html" class="xref page">EFX grammar</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</article>
+    <div id="widgetContainer">
+      <article class="widget">
+<div class="widget-title">
+    <p>Access other sites in the TED family</p>
+  </div>
+  <div class="links">
+    <a href="https://enotices2.ted.europa.eu/" target="_blank">eNotices2</a>
+    <a href="https://developer.ted.europa.eu/" target="_blank">TED Developer Portal</a>
+    <a href="https://ted.europa.eu/" target="_blank">TED Website</a>
+  </div>
+</article>
+    </div>
+  </div>
+</main>
+
+<script>
+  // Get the current URL
+  var url = window.location.href;
+
+  // Check if the URL ends with 'home/index.html'
+  if (!url.endsWith('/home/index.html')) {
+    // If it doesn't, hide the widget
+    document.getElementById('widgetContainer').style.display = 'none';
+  }
+</script></div>
+<script src="../../../_/js/site.js"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script src="../../../_/js/vendor/docsearch-2.6.3.js"></script>
+<script src="../../../_/js/vendor/search-algolia.js" id="search-script" data-api-key="7bd6f4bbe2cb3188cd99f1625cb00f75" data-api-id="BE8MR7O2G7" data-index-name="ted-docs-idx"></script>
+<!-- Cookie Consent Kit -->
+  <script type="application/json">
+    {
+      "utility" : "cck",
+      "url": {
+        "en": "https://ted.europa.eu/en/cookie-choice",
+        "fr": "https://ted.europa.eu/fr/cookie-choice"
+      },
+      "appendix": {
+        "en": "We use cookies to improve your experience and analyze our traffic.",
+        "fr": "Nous utilisons des cookies pour améliorer votre expérience et analyser notre trafic."
+      },
+      "target": true
+    }
+    </script>
+    
+  <!-- Cookie Consent Kit -->
+  <script>
+    window.addEventListener("cck_all_accepted", function () {
+      var consentAccepted = {consents: {analytics: {status: 1}}};
+      ppms.cm.api('setComplianceSettings', consentAccepted, function (new_consent) { });
+    });
+    window.addEventListener("cck_technical_accepted", function () {
+      var consentRejected = {consents: {analytics: {status: 0}}};
+      ppms.cm.api('setComplianceSettings', consentRejected, function (new_consent) { });
+    });
+  </script>
+<div class="footer">
+    <div class="three-columns">
+
+        <div class="col-md-12 col-lg-4">
+            <div class="ls-footer-logo-DD"><a href="https://docs.ted.europa.eu/home/index.html"><img
+                        alt="TED Developer Docs" class="ls-op" src="../../../_/img/ted-logo-footer2.png"
+                        height="48" /></a></div>
+            <span class="ted-footer__title ted-footer__title--main"></span>
+            <div class="ted-footer__rich-text">
+                <p>This website is managed by:
+                    <u>
+                        <a href="https://op.europa.eu/en/home" target="_blank">Publications Office of the European
+                            Union</a>
+                    </u>
+                </p>
+
+            </div>
+        </div>
+
+        <div class="col-md-12 col-lg-4">
+
+            <h3 class="ted-footer__title">Need Help?</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/en/help-page">Help</a></li>
+                <li class="li-footer"><a href="https://ted.europa.eu/en/contact">Contact the TED Helpdesk</a></li>
+            </ul>
+
+            <h3 class="ted-footer__title">Follow us</h3>
+            <ul class="ul-footer">
+                <li class="li-footer">
+                    <a href="https://x.com/EUPublications"> <img src="../../../_/img/twitter.svg"
+                            class="icon-footer" /><span>X/Twitter</span></a>
+                    <a href="https://www.youtube.com/playlist?list=PLT5rARDev_rkQdFimoHlpv2Och1H0uBLs"><img
+                            src="../../../_/img/youtube.svg" class="icon-footer-2nd" /><span>YouTube</span></a>
+                </li>
+            </ul>
+
+            <h3 class="ted-footer__title">Legal</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/en/legal-notice" target="_blank">Legal Notice</a>
+                </li>
+                <li class="li-footer"><a href="https://ted.europa.eu/en/cookie-choice" target="_blank">Cookies</a>
+                </li>
+                <li class="li-footer"><a
+                        href="https://ted.europa.eu/en/accessibility"
+                        target="_blank">Accessibility</a>
+                </li>
+            </ul>
+
+        </div>
+
+        <div class="col-md-12 col-lg-4">
+
+            <h3 class="ted-footer__title">About us</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/">About TED</a></li>
+            </ul>
+
+            <h3 class="ted-footer__title">Other services</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/TED/main/HomePage.do">EU tenders</a></li>
+                <li class="li-footer"><a href="https://data.europa.eu/en">European data</a></li>
+                <li class="li-footer"><a href="https://op.europa.eu/en/web/eu-vocabularies">EU vocabularies</a></li>
+                <li class="li-footer"><a href="https://cordis.europa.eu/">EU research results</a></li>
+                <li class="li-footer"><a href="https://op.europa.eu/en/web/who-is-who">EU Whoiswho</a></li>
+                <li class="li-footer"><a href="https://op.europa.eu/en/web/librarians-corner">EU publications</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="three-columns">
+        <div class="col-md-12 col-lg-4">
+            <!--<h2 class="sr-only" id="section-title-op">Publications Office of the European Union</h2> -->
+
+            <div class="ls-footer-logo"><a aria-labelledby="section-title-op" href="/"><img alt="European Union"
+                        class="ls-op" /></a></div>
+            <span class="ted-footer__title ted-footer__title--main"></span>
+           
+            <div class="ted-footer__rich-text">
+                <p class="byline-footer">Discover more on <a class="ls-underline" href="https://europa.eu/en/home"><span
+                            style="word-break: keep-all; white-space: nowrap; text-decoration: underline!important">europa.eu</span></a>
+                </p>
+
+            </div>
+        </div>
+        <div class="col-md-12 col-lg-4">
+            <h3 class="ted-footer__title">Contact the EU</h3>
+
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="tel:0080067891011">Call us 00 800 6 7 8 9 10 11</a></li>
+                <li class="li-footer"><a href="https://european-union.europa.eu/contact-eu/call-us_en">Use other
+                        Telephone options</a></li>
+                <li class="li-footer"><a href="https://european-union.europa.eu/contact-eu/write-us_en">Write to us via
+                        our contact forms</a></li>
+                <li class="li-footer"><a href="https://european-union.europa.eu/contact-eu/meet-us_en">Meet us at one of
+                        the EU centres</a></li>
+
+            </ul>
+
+        </div>
+        <div class="col-md-12 col-lg-4">
+             <h3 class="ted-footer__title">Social Media</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a
+                        href="https://european-union.europa.eu/contact-eu/social-media-channels_en#/search"><i
+                            aria-hidden="true" class="gs-icon-twitter"></i>Search of EU social media channels</a></li>
+
+            </ul>
+            <h3 class="ted-footer__title">EU institutions and bodies</h3>
+
+            <ul class="ul-footer">
+                <li class="li-footer institutions"><a href="https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies/search-all-eu-institutions-and-bodies_en">Search all EU institutions and bodies</a></li>
+               
+            </ul>
+        </div>
+    </div>
+</div>  </body>
+</html>

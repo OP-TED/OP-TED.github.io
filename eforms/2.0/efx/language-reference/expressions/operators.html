@@ -1,0 +1,2193 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Operators :: TED Developer Docs</title>
+    <meta name="generator" content="Antora 3.1.7">
+    <link rel="stylesheet" href="../../../../../_/css/site.css">
+    <link rel="stylesheet" href="../../../../../_/css/custom.css">
+    <link rel="stylesheet" href="../../../../../_/css/vendor/docsearch-2.6.3.css">
+        <link rel="apple-touch-icon" sizes="180x180" href="../../../../../_/img/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../../../../_/img/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../../../../_/img/icons/favicon-16x16.png">
+    <link rel="mask-icon" href="../../../../../_/img/icons/safari-pinned-tab.svg" color="#5bbad5">
+    <link rel="shortcut icon" href="../../../../../_/img/icons/favicon.ico">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="msapplication-config" content="../../../../../_/img/icons/browserconfig.xml">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="stylesheet" href="../../../../../_/css/custom.css">
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <meta content="IE=edge" http-equiv="X-UA-Compatible" />
+<meta name="google-site-verification" content="google8bce9cd167a02a39.html" />
+<script>var uiRootPath = '../../../../../_'</script>
+<script defer src="https://webtools.europa.eu/load.js" type="text/javascript"></script>  </head>
+  <body class="article">
+ <!-- Piwik PRO Tracking Code -->
+ <!-- followed the istructions bellow -->
+<!-- citnet.tech.ec.europa.eu/CITnet/jira/secure/attachment/3485014/OP_PiwikPRO_TED-docs-installation-CCK-web-analytics_v1.txt -->
+  <script type="text/javascript">
+    (function (window, document, dataLayerName, id) {
+      window[dataLayerName] = window[dataLayerName] || [], window[dataLayerName].push({start: (new Date).getTime(), event: "stg.start"});
+      var scripts = document.getElementsByTagName('script')[0], tags = document.createElement('script');
+      function stgCreateCookie(a, b, c) {var d = ""; if (c) {var e = new Date; e.setTime(e.getTime() + 24 * c * 60 * 60 * 1e3), d = "; expires=" + e.toUTCString(); f = "; SameSite=Strict"} document.cookie = a + "=" + b + d + f + "; path=/"}
+      var isStgDebug = (window.location.href.match("stg_debug") || document.cookie.match("stg_debug")) && !window.location.href.match("stg_disable_debug"); stgCreateCookie("stg_debug", isStgDebug ? 1 : "", isStgDebug ? 14 : -1);
+      var qP = []; dataLayerName !== "dataLayer" && qP.push("data_layer_name=" + dataLayerName), isStgDebug && qP.push("stg_debug"); var qPString = qP.length > 0 ? ("?" + qP.join("&")) : "";
+      tags.async = !0, tags.src = "https://analytics.webanalytics.op.europa.eu/containers/" + id + ".js" + qPString, scripts.parentNode.insertBefore(tags, scripts);
+      !function (a, n, i) {a[n] = a[n] || {}; for (var c = 0; c < i.length; c++)!function (i) {a[n][i] = a[n][i] || {}, a[n][i].api = a[n][i].api || function () {var a = [].slice.call(arguments, 0); "string" == typeof a[0] && window[dataLayerName].push({event: n + "." + i + ":" + a[0], parameters: [].slice.call(arguments, 1)})}}(i[c])}(window, "ppms", ["tm", "cm"]);
+    })(window, document, 'dataLayer', '363c8269-fce7-42d6-88eb-0abc9e22ea96');
+  </script><script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js" crossorigin="anonymous"></script>
+<script defer src="https://europa.eu/webtools/load.js?globan=1110" type="text/javascript"></script>
+<div class="eu-flag">
+    <nav class="navbar-scrollable">
+        <div class="navbar-brand">
+
+            <div class="eu-emblem" style="display: inline-block;">
+                <!-- flag and logo-->
+                <a href="https://european-union.europa.eu/index_en" target="_blank">
+                    <div class="eu-emblem-std-en"><span></span>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+        <div class="sep-frame">
+            <div class="rect-grey"></div>
+        </div>
+    </nav>
+
+</div>
+
+<div class="eu-tenders">
+    <nav class="navbar">
+        <div class="text-eu-tenders">
+            <a href="https://ted.europa.eu/en/" target="_blank">EU tenders</a>
+        </div>
+        <div id="topbar-nav" class="navbar-menu">
+
+            <div class="text-eu-subtext-text">
+                <a href="https://docs.ted.europa.eu">TED Developer Docs</a>
+            </div>
+            <div class="text-eu-subtext-label">
+                <a href="https://docs.ted.europa.eu">Documentation for TED developers and eSenders</a>
+            </div>
+            <div class="navbar-end">
+                <div class="navbar-item search">
+                    <input id="search-input" type="text" placeholder="Search docs">
+                </div>
+            </div>
+        </div>
+    </nav>
+</div>
+<div class="body">
+<div class="nav-container" data-component="eforms" data-version="2.0">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../../../index.html">eForms SDK</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/FAQ/index.html">Frequently Asked Questions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/preview/index.html">Preview Environment</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/roadmap/index.html">SDK Roadmap</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/active-versions/index.html">Active SDK Versions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/versioning/index.html">SDK Versioning</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>General Reference</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../../schema/index.html">eForms Specification</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/introduction.html">Introduction</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/documents-forms-and-notices.html">Documents, forms &amp; notices</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/notice-content.html">Notice content</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Elements</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../schema/schemas.html">Schemas</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../schema/notices-xml-structure.html">Notices XML structure</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../schema/notice-information.html">Notice information</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../schema/procedure-lot-part-information.html">Procedure, Group of Lots, Lot &amp; Part related information</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../schema/competition-results.html">Competition Results</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../schema/parties.html">Parties</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/change-notice.html">Change notice</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/contract-modification-notice.html">Contract Modification Notice</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/withheld-publication.html">Withheld publication of information</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/codelists-and-fields.html">Codelists and Fields</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/identifiers.html">Identifiers</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/acronyms-and-abbreviations.html">Acronyms &amp; abbreviations</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/terms-and-definitions.html">Terms &amp; definitions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/other-resources.html">Other Resources</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../../reference/index.html">Metadata Reference</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../reference/business-terms/index.html">Business Terms</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../reference/business-rules/index.html">Business Rules</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../reference/code-lists/index.html">Codelists</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>SDK Contents</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../../fields/index.html">Field metadata</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../fields/xml-structure.html">XML Structure</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../codelists/index.html">Codelists</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../notice-types/index.html">Notice Types</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../viewer-templates/index.html">View Templates</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../translations/index.html">Translations</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../schemas/index.html">XML Schemas</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../schematrons/index.html">Schematron</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../efx-grammar.html">EFX grammar</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>EFX</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../index.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../index.html">Language Reference</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Foundations</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../foundations/lexical-structure.html">Lexical structure</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../foundations/notice-data.html">Notice data</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../foundations/context.html">Context</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../foundations/data-types.html">Data types</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../foundations/typing.html">Typing</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Expressions</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="expression-forms.html">Expression forms</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="literals.html">Literals</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="references.html">References</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="variables.html">Variables</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="3">
+    <a class="nav-link" href="operators.html">Operators</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="conditional.html">Conditional expression</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="sequences.html">Sequences and iteration</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="function-calls.html">Function calls</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="regular-expressions.html">Regular expressions</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../functions/index.html">Built-in functions</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/conversion.html">Conversion functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/text.html">Text functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/numeric.html">Numeric functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/indicator.html">Indicator functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/date-time-duration.html">Date, time and duration functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/sequence.html">Sequence functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/template-only.html">Template-only functions</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Templates</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../templates/template-file.html">Template files</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../templates/declarations.html">Declarations</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../templates/sections.html">Sections</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../templates/template-lines.html">Template lines</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../templates/content.html">Template content</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Rules</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../rules/rules-file.html">Rules files</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../rules/declarations.html">Declarations</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../rules/validation-stages.html">Validation stages</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../rules/rule-sets.html">Rule-sets</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../rules/rule-clauses.html">Rules and rule clauses</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Appendices</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../appendices/operator-precedence.html">Operator precedence</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../appendices/type-conversions.html">Type conversions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../appendices/syntax-summary.html">Syntax summary</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../appendices/keywords.html">Keywords</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../appendices/changes-from-efx-1.html">Changes from EFX-1</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../appendices/glossary.html">Glossary</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../appendices/index-of-terms.html">Index</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Developer Guide</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../guide/index.html">Start Here</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../guide/understanding-the-sdk.html">Understanding the SDK</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../guide/sdk-glossary.html">SDK glossary</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Working with the SDK</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../guide/notice-forms.html">Create the forms</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../guide/xml-generation.html">Generate XML</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../guide/visualisation.html">Visualise notices</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../guide/validation.html">Validate notices</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../guide/implementing-eforms-without-the-sdk.html">Working without the SDK</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Java Libraries</strong></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../../efx-toolkit/index.html">EFX Toolkit</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../efx-toolkit/getting-started.html">Getting started</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../efx-toolkit/which-translator.html">Choosing a translator</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Implementation guide</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/expression-model.html">The expression and markup model</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/implementing-script-generator.html">Implementing ScriptGenerator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/implementing-markup-generator.html">Implementing MarkupGenerator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/implementing-validator-generator.html">Implementing ValidatorGenerator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/using-symbol-resolver.html">Using the symbol resolver</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/wiring-and-running.html">Assembling and running a translator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/testing.html">Testing a translator</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../efx-toolkit/working-with-types.html">Working with EFX types</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Architecture</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/type-resolution.html">Type system internals</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/call-stack-architecture.html">Call stack architecture</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/symbol-resolver.html">Symbol resolver architecture</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/eforms-core/index.html">eForms Core Library</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Sample Applications</strong></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/notice-viewer/index.html">Notice Viewer (Java)</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/notice-editor/index.html">Notice Editor (Java)</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+      <div class="context">
+          <span class="title">eForms SDK</span>
+          <span class="version">2.0.0-alpha</span>
+      </div>
+  <ul class="components">
+      <li class="component is-current">
+        <a class="title" href="../../../../latest/index.html">eForms SDK</a>
+        <ul class="versions">
+            <li class="version is-current">
+              <a href="../../../index.html">2.0.0-alpha</a>
+            </li>
+            <li class="version is-latest">
+              <a href="../../../../latest/index.html">1.16</a>
+            </li>
+            <li class="version">
+              <a href="../../../../1.15/index.html">1.15</a>
+            </li>
+            <li class="version">
+              <a href="../../../../1.14/index.html">1.14</a>
+            </li>
+            <li class="version">
+              <a href="../../../../1.13/index.html">1.13</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../../../EPO/latest/index.html">eProcurement Ontology</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../../../EPO/latest/index.html">5.2.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/5.1/index.html">5.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/5/index.html">5.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/4.2/index.html">4.2.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/4.1/index.html">4.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/4/index.html">4.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/3.1/index.html">3.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/3.0.1/index.html">3.0.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/2.0.1/index.html">2.0.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/2.0.0/index.html">2.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/1.0.0/index.html">1.0.0</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../../../ESPD-EDM/latest/index.html">ESPD EDM</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../../../ESPD-EDM/latest/index.html">4.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/4.0.0/index.html">4.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/3.3.0/index.html">3.3.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/3.2.0/index.html">3.2.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/3.1.0/index.html">3.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/3.0.1/index.html">3.0.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/2.1.1/index.html">2.1.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/2.0.2/index.html">2.0.2</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/1.0.2/index.html">1.0.2</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../../../M2O/latest/index.html">Model2Owl Documentation</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../../../M2O/latest/index.html">3.1.0</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../../../api/latest/index.html">TED API</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../../../api/latest/index.html">3.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../api/2.0/index.html">2.0</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../../../ODS/latest/index.html">TED Open Data</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../../../ODS/latest/index.html">1.0</a>
+            </li>
+        </ul>
+      </li>
+  </ul>
+</div>    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../../../../../home/index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../../../index.html">eForms SDK</a></li>
+    <li><a href="../index.html">Language Reference</a></li>
+    <li>Expressions</li>
+    <li><a href="operators.html">Operators</a></li>
+  </ul>
+</nav>
+<div class="page-versions">
+  <button class="version-menu-toggle" title="Show other versions of page">2.0.0-alpha</button>
+  <div class="version-menu">
+    <a class="version is-current" href="operators.html">2.0.0-alpha</a>
+    <a class="version is-missing" href="../../../../latest/index.html">1.16</a>
+    <a class="version is-missing" href="../../../../1.15/index.html">1.15</a>
+    <a class="version is-missing" href="../../../../1.14/index.html">1.14</a>
+    <a class="version is-missing" href="../../../../1.13/index.html">1.13</a>
+  </div>
+</div>
+</div>
+  <div class="content">
+    <aside class="toc sidebar" data-title="Contents" data-levels="1">
+  <div class="toc-menu"></div>
+</aside>
+    <article class="doc">
+<h1 class="page">Operators</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>Operators combine values into new values or into conditions. This page describes:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>the arithmetic operators, including those that compute with dates and durations;</p>
+</li>
+<li>
+<p>the comparison and logical operators;</p>
+</li>
+<li>
+<p>the operators that test a value or a sequence: membership, pattern matching, presence, emptiness, uniqueness and
+duplicates.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The last entry explains how parentheses group the parts of an expression, and in which order the operators apply.</p>
+</div>
+<div class="paragraph">
+<p>You write operators in lower case only. Their operands, that is, the values that they combine, can be literals,
+references, variables, function calls or other operations. Each operator accepts only certain data types. The
+translator checks them when it translates the expression, before any notice is processed (see
+<a href="../foundations/typing.html#type-type-checking" class="xref page">Type checking</a>).</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="expr-arithmetic-operators"><a class="anchor" href="#expr-arithmetic-operators"></a>Arithmetic operators</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The arithmetic operators compute a number from two numbers.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>&lt;number&gt; + &lt;number&gt;
+&lt;number&gt; - &lt;number&gt;
+&lt;number&gt; * &lt;number&gt;
+&lt;number&gt; / &lt;number&gt;
+&lt;number&gt; % &lt;number&gt;</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;number&gt;</dt>
+<dd>
+<p>an expression that gives a single number (scalar): a number literal, a reference to a numeric field, a
+numeric variable, a function call that returns a number, or another arithmetic operation.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>The operators are addition (<code>&#43;</code>), subtraction (<code>-</code>), multiplication (<code>*</code>), division (<code>/</code>) and remainder
+(<code>%</code>). The result is a number.</p>
+</div>
+<div class="paragraph">
+<p>Division gives a decimal result: <code>10 / 4</code> is <code>2.5</code>. The remainder operator <code>%</code> gives the remainder of a division:
+<code>10 % 4</code> is <code>2</code>, because 10 is twice 4, with a remainder of 2. The remainder has the sign of the first number:
+<code>-10 % 4</code> is <code>-2</code>. You often use <code>%</code> to test whether a number is a whole number (<code>BT-00-Number % 1 == 0</code>) or an even
+number (<code>BT-00-Number % 2 == 0</code>).</p>
+</div>
+<div class="paragraph">
+<p>Every numeric field gives a number, whatever its field type (for example <code>number</code>, <code>integer</code> or <code>amount</code>). So you can
+combine the values of different numeric fields (see
+<a href="../foundations/data-types.html#type-field-types-and-their-efx-data-types" class="xref page">Field types and their EFX data types</a>).</p>
+</div>
+<div class="paragraph">
+<p>Multiplication, division and remainder apply before addition and subtraction. Operators of the same level apply from
+left to right: <code>10 - 2 - 3</code> is <code>5</code>. You can change this order with parentheses (see
+<a href="#expr-parentheses-and-precedence">Parentheses and precedence</a>).</p>
+</div>
+<div class="paragraph">
+<p>When an operand has no value, for example a field that is not present in the notice, the result has no value either.
+A comparison with such a result is <code>FALSE</code> (see
+<a href="#expr-comparison-operators">Comparison operators</a>).</p>
+</div>
+<div class="paragraph">
+<p>A minus sign written directly before a number belongs to the number literal: <code>-3</code> is a negative number (see
+<a href="literals.html#expr-number-literal" class="xref page">Number literal</a>). EFX has no unary minus,
+that is, no minus sign that you can put before any expression to change its sign. Write <code>0 - BT-00-Number</code> or
+<code>-1 * BT-00-Number</code> instead.</p>
+</div>
+<div class="paragraph">
+<p><strong>Restrictions</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Both operands must be numbers. In particular, <code>&#43;</code> does not join texts: use the function
+<a href="../functions/text.html#fn-concat" class="xref page">concat</a> for this.</p>
+</li>
+<li>
+<p>Each operand must be a single value. A reference to a field that can have several values from the context, such
+as <code>BT-13-Number</code> from <code>ND-Root</code>, is an error. To compute with all the values of a sequence, use a function such as
+<a href="../functions/numeric.html#fn-sum" class="xref page">sum</a>, or an
+<a href="sequences.html#expr-iteration" class="xref page">iteration</a>.</p>
+</li>
+<li>
+<p>Apart from numbers, <code>&#43;</code>, <code>-</code> and <code>*</code> accept only the combinations of dates and durations described
+in <a href="#expr-date-and-duration-arithmetic">Date and duration arithmetic</a>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Number + 1</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Number * 2 - 1</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The multiplication applies first, then the subtraction.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">(BT-00-Number + BT-00-Integer) / 2</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The average of two numeric fields. Because of the parentheses, the addition applies before the division.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Number % 2 == 0</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>TRUE</code> when <code>BT-00-Number</code> is an even number.</p>
+</div>
+<div class="listingblock">
+<div class="title">From the SDK (<code>validation/rules.efx</code>)</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">ASSERT every number:$ordImp in BT-541-Lot-WeightNumber[BT-5421-Lot == 'ord-imp'] satisfies ($ordImp % 1 == 0)</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A rule that requires every weight of the lot award criteria of type <code>ord-imp</code> to be a whole number.</p>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="../foundations/data-types.html#type-number" class="xref page">Number</a>,
+<a href="../functions/numeric.html" class="xref page">Numeric functions</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="expr-date-and-duration-arithmetic"><a class="anchor" href="#expr-date-and-duration-arithmetic"></a>Date and duration arithmetic</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The operators <code>-</code>, <code>&#43;</code> and <code>*</code> also compute with dates and durations. With them, you can compute the
+time between two dates, move a date by a duration, add or subtract two durations, and multiply a duration.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>&lt;date&gt; - &lt;date&gt;
+&lt;date&gt; + &lt;duration&gt;
+&lt;duration&gt; + &lt;date&gt;
+&lt;date&gt; - &lt;duration&gt;
+&lt;duration&gt; + &lt;duration&gt;
+&lt;duration&gt; - &lt;duration&gt;
+&lt;number&gt; * &lt;duration&gt;
+&lt;duration&gt; * &lt;number&gt;</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;date&gt;</dt>
+<dd>
+<p>an expression that gives a single date.</p>
+</dd>
+<dt class="hdlist1">&lt;duration&gt;</dt>
+<dd>
+<p>an expression that gives a single duration.</p>
+</dd>
+<dt class="hdlist1">&lt;number&gt;</dt>
+<dd>
+<p>an expression that gives a single number.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>The difference between two dates is the duration from the second date to the first, in days. It is positive when the
+first date is later than the second: <code>2024-03-01Z - 2024-02-01Z</code> is <code>P29D</code>. You usually compare such a duration with a
+limit, for example to check that the time between two dates is not longer than one year (see
+<a href="#expr-comparison-operators">Comparison operators</a>).</p>
+</div>
+<div class="paragraph">
+<p>The sum or difference of two durations is a duration: <code>P3W - P1D</code> is <code>P20D</code>. The product of a number and a duration
+is the duration multiplied by that number, in either order: <code>3 * P1W</code> is <code>P21D</code>, and <code>P1M * 2</code> is
+<code>P2M</code>. A negative number gives a negative duration.</p>
+</div>
+<div class="paragraph">
+<p>A date plus a duration, or a date minus a duration, is a date. For example, <code>2024-01-31Z &#43; P1M</code> is the last day of
+February 2024, and <code>BT-00-EndDate - P30D</code> is the date 30 days before <code>BT-00-EndDate</code>. In an addition, you can write the
+duration first (<code>P30D &#43; BT-00-StartDate</code>), but not in a subtraction. The functions
+<a href="../functions/date-time-duration.html#fn-add-duration" class="xref page">add-duration</a> and
+<a href="../functions/date-time-duration.html#fn-subtract-duration" class="xref page">subtract-duration</a> give the same
+results.</p>
+</div>
+<div class="paragraph">
+<p><strong>Restrictions</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>You cannot add two dates: <code>BT-00-StartDate &#43; BT-00-EndDate</code> is an error. You cannot subtract a date from a
+duration: <code>P1D - BT-00-StartDate</code> is an error.</p>
+</li>
+<li>
+<p>You cannot add or subtract times, or combine a time with a duration: <code>BT-00-StartTime - BT-00-EndTime</code> and
+<code>BT-00-StartTime &#43; P1D</code> are errors.</p>
+</li>
+<li>
+<p>You cannot divide a duration: <code>P2D / 2</code> is an error.</p>
+</li>
+<li>
+<p>A duration is either in years and months, or in weeks and days (see
+<a href="../foundations/data-types.html#type-duration" class="xref page">Duration</a>). You cannot add a duration of one
+kind to a duration of the other kind, or subtract one from the other: <code>P1Y &#43; P2D</code> is an error.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-EndDate - BT-00-StartDate</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The number of days from <code>BT-00-StartDate</code> to <code>BT-00-EndDate</code>, as a duration.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-EndDate - BT-00-StartDate &lt;= P1Y</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>TRUE</code> when the period from <code>BT-00-StartDate</code> to <code>BT-00-EndDate</code> is not longer than one year.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Duration * 2</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Twice the duration in <code>BT-00-Duration</code>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Number * BT-00-Duration</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The duration in <code>BT-00-Duration</code> multiplied by the number in <code>BT-00-Number</code>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-StartDate + BT-00-Duration &lt;= BT-00-EndDate</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>TRUE</code> when <code>BT-00-StartDate</code> plus <code>BT-00-Duration</code> is not later than <code>BT-00-EndDate</code>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-EndDate - P30D &gt; BT-00-StartDate</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>TRUE</code> when <code>BT-00-StartDate</code> is more than 30 days before <code>BT-00-EndDate</code>.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="EFX-1"></i>
+</td>
+<td class="content">
+EFX-1 could subtract two dates, and add or subtract two durations. To add a duration to a date, or to subtract it,
+EFX-1 needed the functions <code>add-measure</code> and <code>subtract-measure</code>, now called <code>add-duration</code> and <code>subtract-duration</code>.
+EFX-2 also accepts <code>&#43;</code> and <code>-</code> for this. In EFX-1, the type <code>duration</code> was called <code>measure</code>.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="#expr-arithmetic-operators">Arithmetic operators</a>,
+<a href="../foundations/data-types.html#type-date" class="xref page">Date</a>,
+<a href="../functions/date-time-duration.html" class="xref page">Date, time and duration functions</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="expr-comparison-operators"><a class="anchor" href="#expr-comparison-operators"></a>Comparison operators</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A comparison compares two values of the same type and gives an indicator: <code>TRUE</code> or <code>FALSE</code>.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>&lt;value&gt; == &lt;value&gt;
+&lt;value&gt; != &lt;value&gt;
+&lt;value&gt; &lt; &lt;value&gt;
+&lt;value&gt; &lt;= &lt;value&gt;
+&lt;value&gt; &gt; &lt;value&gt;
+&lt;value&gt; &gt;= &lt;value&gt;</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;value&gt;</dt>
+<dd>
+<p>an expression that gives a single value (scalar) of type text, number, indicator, date, time or duration.
+Both values must have the same type.</p>
+</dd>
+</dl>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Operator</th>
+<th class="tableblock halign-left valign-top"><code>TRUE</code> when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>==</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the two values are equal</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>!=</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the two values are different</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the first value is less than the second</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;=</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the first value is less than or equal to the second</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the first value is greater than the second</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&gt;=</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the first value is greater than or equal to the second</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The order that <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code> and <code>&gt;=</code> use depends on the type:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Numbers: by value.</p>
+</li>
+<li>
+<p>Dates and times: in order of time.</p>
+</li>
+<li>
+<p>Texts: character by character, in the order of the Unicode codes of the characters. This is not the order of a
+dictionary. Every upper-case letter of the Latin alphabet comes before every lower-case letter (<code>'B' &lt; 'a'</code> is
+<code>TRUE</code>), and accented letters come after <code>z</code>.</p>
+</li>
+<li>
+<p>Indicators: <code>FALSE</code> is less than <code>TRUE</code>.</p>
+</li>
+<li>
+<p>Durations: EFX adds each duration to the current date and compares the two dates that result. So a duration in years
+or months and a duration in weeks or days can compare differently on different dates. For example, <code>P1M &gt; P30D</code> is
+<code>TRUE</code> on 15 January, and <code>FALSE</code> on 15 February. Durations of the same kind always compare in the same way:
+<code>P1Y == P12M</code> and <code>P1W == P7D</code> are <code>TRUE</code>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Codes are texts, so you compare the value of a code field with a text, for example <code>BT-00-Code == 'a'</code>.</p>
+</div>
+<div class="paragraph">
+<p>A comparison gives an indicator, which you can compare in turn. EFX reads comparisons from the left, so <code>1 &lt; 2 == TRUE</code>
+means <code>(1 &lt; 2) == TRUE</code>. The conditions on this page, such as <code>in</code> and <code>is present</code>, apply before the comparisons (see
+<a href="#expr-parentheses-and-precedence">Parentheses and precedence</a>).</p>
+</div>
+<div class="paragraph">
+<p>When one of the values does not exist, for example because a field is not present in the notice, the comparison is
+<code>FALSE</code>, whatever the operator. This also applies to <code>!=</code>: <code>BT-00-Text != 'a'</code> is <code>FALSE</code> when <code>BT-00-Text</code> is not
+present. To accept that case, test the presence of the field as well, as in the last example below.</p>
+</div>
+<div class="paragraph">
+<p><strong>Restrictions</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The two values must have the same type: <code>BT-00-Text == 42</code> and <code>BT-00-StartDate == BT-00-StartTime</code> are errors. To
+compare values of different types, convert one of them first (see
+<a href="../foundations/typing.html#type-type-conversion" class="xref page">Type conversion</a>).</p>
+</li>
+<li>
+<p>Each value must be a single value. A reference to a field that can have several values from the context, such as
+<code>BT-13-Text</code> from <code>ND-Root</code>, is an error. Instead:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>to test whether a sequence contains a value, use <code>in</code> (see
+<a href="#expr-membership">Membership (<code>in</code>, <code>not in</code>)</a>);</p>
+</li>
+<li>
+<p>to test all its values, or at least one, use a
+<a href="sequences.html#expr-quantified-expression" class="xref page">quantified expression</a>;</p>
+</li>
+<li>
+<p>to compare two sequences, use the function
+<a href="../functions/indicator.html#fn-sequence-equal" class="xref page">sequence-equal</a>.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>You write equality as <code>==</code>. A single <code>=</code> is not a comparison operator: you use it in declarations.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Number &gt;= 10</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-StartDate &lt; BT-00-EndDate</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-StartTime &lt;= 12:00:00Z</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Indicator == TRUE</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Text is not present or BT-00-Text != 'a'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>TRUE</code> when <code>BT-00-Text</code> is not present, or when it is present with a value other than <code>'a'</code>.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="EFX-1"></i>
+</td>
+<td class="content">
+In EFX-1, you could compare a field with several values with a single value, and the comparison was <code>TRUE</code> as soon as
+one of the values matched. Because of this, mistakes could remain unnoticed, so EFX-2 reports such a comparison as an
+error. Write <code>'a' in BT-13-Text</code> instead of <code>BT-13-Text == 'a'</code>, or use a quantified expression.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="#expr-logical-operators">Logical operators</a>,
+<a href="../foundations/typing.html#type-type-checking" class="xref page">Type checking</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="expr-logical-operators"><a class="anchor" href="#expr-logical-operators"></a>Logical operators</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The logical operators <code>and</code> and <code>or</code> combine two conditions into one.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>&lt;condition&gt; and &lt;condition&gt;
+&lt;condition&gt; or &lt;condition&gt;</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;condition&gt;</dt>
+<dd>
+<p>an expression that gives an indicator, such as a comparison, a test described on this page, an
+indicator literal or an indicator variable.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p><code>and</code> gives <code>TRUE</code> when both conditions are <code>TRUE</code>. <code>or</code> gives <code>TRUE</code> when at least one of the conditions is <code>TRUE</code>.</p>
+</div>
+<div class="paragraph">
+<p><code>and</code> applies before <code>or</code>: <code>TRUE or FALSE and FALSE</code> is <code>TRUE</code>, because EFX reads it as <code>TRUE or (FALSE and FALSE)</code>.
+You can change this order with parentheses. Both operators apply after the arithmetic, comparison and test operators,
+so you can combine conditions without parentheses (see
+<a href="#expr-parentheses-and-precedence">Parentheses and precedence</a>).</p>
+</div>
+<div class="paragraph">
+<p>EFX has no negation operator. To negate a condition, use the function
+<a href="../functions/indicator.html#fn-not" class="xref page">not</a>. The word <code>not</code> in <code>not in</code>, <code>not like</code>,
+<code>is not present</code>, <code>is not empty</code> and <code>is not unique in</code> is part of those operators.</p>
+</div>
+<div class="paragraph">
+<p><strong>Restrictions</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Both operands must be indicators: <code>BT-00-Text and TRUE</code> is an error.</p>
+</li>
+<li>
+<p>You write the operators as <code>and</code> and <code>or</code>: <code>AND</code>, <code>&amp;&amp;</code> and <code>||</code> are errors.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Number &gt; 0 and BT-00-Number &lt; 100</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Text is present or BT-00-Code is present</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">(BT-00-Text == 'a' or BT-00-Text == 'b') and BT-00-Number &gt; 1</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Without the parentheses, EFX would read the expression as
+<code>BT-00-Text == 'a' or (BT-00-Text == 'b' and BT-00-Number &gt; 1)</code>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">not(BT-00-Indicator == TRUE and BT-00-Number &gt; 0)</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Indicator or BT-00-Number &gt; 0</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>An indicator field used directly as a condition: its value is <code>TRUE</code> or <code>FALSE</code>.</p>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="#expr-comparison-operators">Comparison operators</a>,
+<a href="../foundations/data-types.html#type-indicator" class="xref page">Indicator</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="expr-membership"><a class="anchor" href="#expr-membership"></a>Membership (<code>in</code>, <code>not in</code>)</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The operator <code>in</code> tests whether a value is one of the values of a sequence.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>&lt;value&gt; in &lt;sequence&gt;
+&lt;value&gt; not in &lt;sequence&gt;</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;value&gt;</dt>
+<dd>
+<p>an expression that gives a single value.</p>
+</dd>
+<dt class="hdlist1">&lt;sequence&gt;</dt>
+<dd>
+<p>a sequence of values of the same type as <code>&lt;value&gt;</code>: values in square brackets, a codelist reference, a
+field reference, a variable, an iteration, or a function call that returns a sequence (see
+<a href="sequences.html#expr-sequence-construction" class="xref page">Sequence construction</a>). You can
+also write a single value, which counts as a sequence of one value.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p><code>in</code> gives <code>TRUE</code> when the value is equal to at least one value of the sequence. Values are equal in the same sense as
+for <code>==</code> (see <a href="#expr-comparison-operators">Comparison operators</a>).
+<code>not in</code> gives the opposite result.</p>
+</div>
+<div class="paragraph">
+<p>A codelist reference, such as <code>[...authority-activity]</code>, stands for the sequence of all the codes of the codelist
+(see <a href="references.html#expr-codelist-reference" class="xref page">Codelist reference</a>). You can use
+a reference to any field as the sequence, whether or not the field can repeat.</p>
+</div>
+<div class="paragraph">
+<p>When the value does not exist, for example because a field is not present in the notice, <code>in</code> gives <code>FALSE</code> and
+<code>not in</code> gives <code>TRUE</code>.</p>
+</div>
+<div class="paragraph">
+<p><strong>Restrictions</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The value must be a single value. On the left of <code>in</code>, a reference to a field that can have several values from the
+context, such as <code>BT-13-Text</code> from <code>ND-Root</code>, is an error. To test all the values of a sequence, use a
+<a href="sequences.html#expr-quantified-expression" class="xref page">quantified expression</a>.</p>
+</li>
+<li>
+<p>The value and the sequence must have the same type: <code>'a' in BT-13-Number</code> is an error.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Code in [...authority-activity]</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>TRUE</code> when the value of <code>BT-00-Code</code> is one of the codes of the codelist <code>authority-activity</code>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Number not in [0, 1]</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Text in BT-13-Text</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>TRUE</code> when the value of <code>BT-00-Text</code> is equal to at least one value of <code>BT-13-Text</code>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">'x' in for text:$t in BT-13-Text return lower-case($t)</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>An iteration as the sequence. The iteration extends to the end of the expression. So, to combine the condition with
+another one, put the iteration, or the whole condition, in parentheses.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="EFX-1"></i>
+</td>
+<td class="content">
+In EFX-1, you wrote sequences in parentheses, as in <code>BT-00-Code in ('a', 'b')</code>, and codelists as <code>(codelist-name)</code>.
+EFX-2 uses square brackets: <code>BT-00-Code in ['a', 'b']</code> and <code>BT-00-Code in [...codelist-name]</code>. The EFX-1 forms
+are errors in EFX-2. In EFX-1, the value on the left of <code>in</code> could also be a field with several values.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="#expr-uniqueness">Uniqueness (<code>is unique in</code>)</a>,
+<a href="../functions/sequence.html#fn-index-of" class="xref page">index-of</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="expr-pattern-matching"><a class="anchor" href="#expr-pattern-matching"></a>Pattern matching (<code>like</code>)</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The operator <code>like</code> tests whether a text matches a pattern written as a regular expression.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>&lt;text&gt; like &lt;pattern&gt;
+&lt;text&gt; not like &lt;pattern&gt;</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;text&gt;</dt>
+<dd>
+<p>an expression that gives a single text, for example a reference to a text or code field.</p>
+</dd>
+<dt class="hdlist1">&lt;pattern&gt;</dt>
+<dd>
+<p>a text literal that contains a regular expression (see
+<a href="regular-expressions.html" class="xref page">Regular expressions</a>).</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p><code>like</code> gives <code>TRUE</code> when the text contains a match for the pattern. The match does not need to cover the whole text:
+the pattern <code>'[0-9]'</code> matches any text that contains a digit. To require the whole text to match, start the pattern
+with <code>^</code> and end it with <code>$</code>. <code>not like</code> gives the opposite result.</p>
+</div>
+<div class="paragraph">
+<p>Before the match, EFX removes the spaces at the start and at the end of the text. It also replaces each run of spaces,
+tabs or line breaks inside the text with a single space. EFX matches a text that does not exist, for example a field
+that is not present in the notice, as an empty text.</p>
+</div>
+<div class="paragraph">
+<p>The translator checks the pattern when it translates the expression. The pattern can use only the parts of regular
+expressions that EFX supports, so that it gives the same result in every environment.</p>
+</div>
+<div class="paragraph">
+<p><strong>Restrictions</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The pattern must be a text literal. A variable, a field reference or any other expression is an error.</p>
+</li>
+<li>
+<p>The pattern must use only the supported parts of regular expressions: <code>'\d'</code> is an error (see
+<a href="regular-expressions.html" class="xref page">Regular expressions</a>).</p>
+</li>
+<li>
+<p>The value must be a text: <code>BT-00-Number like '[0-9]&#43;'</code> is an error. To match the digits of a number, convert
+the number first with the function <a href="../functions/conversion.html#fn-text" class="xref page">text</a>.</p>
+</li>
+<li>
+<p>The value must be a single value.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Text like '^[A-Z]{2}-[0-9]{3}$'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>TRUE</code> when the whole text is two capital letters, a hyphen and three digits, as in <code>AB-123</code>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Text like '[0-9]'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>TRUE</code> when the text contains at least one digit.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Code not like '^[a-z-]+$'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>TRUE</code> when the code contains a character other than a lower-case letter or a hyphen.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">text(BT-00-Number) like '^[0-9]+$'</code></pre>
+</div>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="EFX-1"></i>
+</td>
+<td class="content">
+In EFX-1, the pattern could use any part of the regular expressions of XPath. EFX-2 accepts only the parts listed in
+<a href="regular-expressions.html" class="xref page">Regular expressions</a>.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="../functions/text.html#fn-replace-regex" class="xref page">replace-regex</a>,
+<a href="../functions/indicator.html#fn-contains" class="xref page">contains</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="expr-presence"><a class="anchor" href="#expr-presence"></a>Presence (<code>is present</code>)</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The operator <code>is present</code> tests whether a field, a node or an attribute occurs in the notice.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>&lt;reference&gt; is present
+&lt;reference&gt; is not present</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;reference&gt;</dt>
+<dd>
+<p>a field reference, a node reference, an attribute reference or a context variable. A reference can
+start with a slash, have predicates and an index, or follow a context override (see
+<a href="references.html#expr-field-reference" class="xref page">Field reference</a>,
+<a href="references.html#expr-node-reference" class="xref page">Node reference</a> and
+<a href="references.html#expr-attribute-reference" class="xref page">Attribute reference</a>).</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p><code>is present</code> gives <code>TRUE</code> when the notice contains at least one occurrence of the field, node or attribute, looked up
+from the context of the expression. The value does not matter: a field that occurs with an empty value is present. For
+a field or node that can repeat, one occurrence is enough. With a predicate, at least one occurrence must meet the
+condition of the predicate.</p>
+</div>
+<div class="paragraph">
+<p><code>is not present</code> gives <code>TRUE</code> when there is no such occurrence.</p>
+</div>
+<div class="paragraph">
+<p><strong>Restrictions</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>You cannot test the presence of a literal, of a function call, or of a variable other than a context variable:
+<code>'a' is present</code> is an error.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Text is present</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">ND-SubNode is not present</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-13-Text[BT-13-Text == 'a'] is present</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>TRUE</code> when at least one occurrence of <code>BT-13-Text</code> has the value <code>'a'</code>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">/BT-00-Text is not present</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>An absolute reference: the result is the same from any context.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="EFX-1"></i>
+</td>
+<td class="content">
+In EFX-1, you could test the presence of fields and attributes only. EFX-2 also accepts nodes.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="#expr-emptiness">Emptiness (<code>is empty</code>)</a>,
+<a href="references.html#expr-predicate" class="xref page">Predicate</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="expr-emptiness"><a class="anchor" href="#expr-emptiness"></a>Emptiness (<code>is empty</code>)</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The operator <code>is empty</code> tests whether a sequence has no values.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>&lt;sequence&gt; is empty
+&lt;sequence&gt; is not empty</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;sequence&gt;</dt>
+<dd>
+<p>an expression that gives a sequence: a field reference, a variable, values in square brackets, an
+iteration or a function call that returns a sequence. You can also write a single value, which counts as a sequence
+of one value.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p><code>is empty</code> gives <code>TRUE</code> when the sequence contains no value. <code>is not empty</code> gives <code>TRUE</code> when it contains at least one.</p>
+</div>
+<div class="paragraph">
+<p>You can use a reference to any field, whether or not the field can repeat. The field is empty when it has no value
+from the context, that is, when it is not present in the notice. A field that is present with a blank value is not
+empty. To test whether a text is blank, use the function
+<a href="../functions/indicator.html#fn-empty" class="xref page">empty</a>.</p>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-13-Text is empty</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>TRUE</code> when the notice contains no occurrence of <code>BT-13-Text</code>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Repeatable-Text is not empty</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">value-intersect(BT-13-Text, BT-14-Text) is empty</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>TRUE</code> when <code>BT-13-Text</code> and <code>BT-14-Text</code> have no value in common.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="EFX-1"></i>
+</td>
+<td class="content">
+In EFX-1, <code>is empty</code> tested a text: <code>BT-00-Text is empty</code> was <code>TRUE</code> when the field had an empty value, and <code>FALSE</code>
+when the field was not present. In EFX-2, <code>is empty</code> tests a sequence: <code>BT-00-Text is empty</code> is <code>TRUE</code> when the field
+is not present, and <code>FALSE</code> when it is present with an empty value. For the EFX-1 meaning, you now write
+<code>empty(BT-00-Text)</code>.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="#expr-presence">Presence (<code>is present</code>)</a>,
+<a href="../functions/sequence.html#fn-count" class="xref page">count</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="expr-uniqueness"><a class="anchor" href="#expr-uniqueness"></a>Uniqueness (<code>is unique in</code>)</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The operator <code>is unique in</code> tests whether a value occurs exactly once in a sequence.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>&lt;value&gt; is unique in &lt;sequence&gt;
+&lt;value&gt; is not unique in &lt;sequence&gt;</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;value&gt;</dt>
+<dd>
+<p>an expression that gives a single value.</p>
+</dd>
+<dt class="hdlist1">&lt;sequence&gt;</dt>
+<dd>
+<p>a sequence of values of the same type as <code>&lt;value&gt;</code>. You can also write a single value, which counts as a
+sequence of one value.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p><code>is unique in</code> gives <code>TRUE</code> when exactly one value of the sequence is equal to the value. It gives <code>FALSE</code> in three
+cases: when the value occurs more than once in the sequence, when it does not occur at all, and when the value does
+not exist. <code>is not unique in</code> gives the opposite result.</p>
+</div>
+<div class="paragraph">
+<p>You use this operator mostly to check that an identifier is not used twice in a notice. The sequence then contains all
+the values of the identifier in the notice, including the value that you test. You can give it, for example, with an
+absolute reference or with a variable.</p>
+</div>
+<div class="paragraph">
+<p><strong>Restrictions</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The value must be a single value. On the left of <code>is unique in</code>, a reference to a field that can have several
+values from the context is an error.</p>
+</li>
+<li>
+<p>The value and the sequence must have the same type.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-13-Text is unique in /BT-13-Text</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>In the context of <code>ND-RepeatableInSubNode</code>, <code>TRUE</code> when no other occurrence of <code>BT-13-Text</code> in the notice has the same
+value as the current one.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">'b' is unique in ['a', 'b', 'c']</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>TRUE</code>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">2 is unique in [1, 2, 3, 2]</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>FALSE</code>, because <code>2</code> occurs twice.</p>
+</div>
+<div class="listingblock">
+<div class="title">From the SDK (<code>validation/stage-5m.efx</code>)</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">LET text* : $global-lot-ids = BT-137-Lot:rawValue;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A variable declared at the start of the validation stage collects all the lot identifiers of the notice.</p>
+</div>
+<div class="listingblock">
+<div class="title">From the SDK (<code>validation/stage-5m.efx</code>)</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH BT-137-Lot
+  ASSERT BT-137-Lot is unique in $global-lot-ids</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A rule of the same stage then checks each lot identifier against that variable. The example leaves out the clauses
+that follow the condition.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="EFX-1"></i>
+</td>
+<td class="content">
+In EFX-1, the value had to be a field or attribute reference, and the sequence an absolute field reference. EFX-2
+accepts any single value and any sequence of the same type.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong>
+<a href="#expr-duplicates">Duplicates (<code>has duplicates</code>, <code>has no duplicates</code>)</a>,
+<a href="#expr-membership">Membership (<code>in</code>, <code>not in</code>)</a>,
+<a href="references.html#expr-absolute-reference" class="xref page">Absolute reference</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="expr-duplicates"><a class="anchor" href="#expr-duplicates"></a>Duplicates (<code>has duplicates</code>, <code>has no duplicates</code>)</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The operator <code>has duplicates</code> tests whether a value occurs more than once in a sequence.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>&lt;sequence&gt; has duplicates
+&lt;sequence&gt; has no duplicates</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;sequence&gt;</dt>
+<dd>
+<p>an expression that gives a sequence: a field reference, a variable, values in square brackets, an
+iteration or a function call that returns a sequence. You can also write a single value, which counts as a sequence
+of one value.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p><code>has duplicates</code> gives <code>TRUE</code> when at least two values of the sequence are equal. <code>has no duplicates</code> gives <code>TRUE</code>
+when all the values are different. A sequence with no value, or with a single value, has no duplicates.</p>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-13-Text has no duplicates</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">[1, 2, 1] has duplicates</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>TRUE</code>.</p>
+</div>
+<div class="listingblock">
+<div class="title">From the SDK (<code>validation/rules.efx</code>)</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">ASSERT BT-1351-Procedure-Language has no duplicates</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A rule that forbids the same language twice.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="EFX-1"></i>
+</td>
+<td class="content">
+<code>has duplicates</code> and <code>has no duplicates</code> are new in EFX-2.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="#expr-uniqueness">Uniqueness (<code>is unique in</code>)</a>,
+<a href="../functions/sequence.html#fn-distinct-values" class="xref page">distinct-values</a>,
+<a href="../functions/sequence.html#fn-count-duplicates" class="xref page">count-duplicates</a>,
+<a href="../functions/sequence.html#fn-get-duplicates" class="xref page">get-duplicates</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="expr-parentheses-and-precedence"><a class="anchor" href="#expr-parentheses-and-precedence"></a>Parentheses and precedence</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Parentheses group the parts of an expression. When there are no parentheses, the precedence of the operators decides
+how EFX groups the parts.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>( &lt;expression&gt; )</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;expression&gt;</dt>
+<dd>
+<p>any expression.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>An expression in parentheses has the same value and the same type as the expression inside. The parentheses make the
+expression inside apply as a whole, before the operators around it.</p>
+</div>
+<div class="paragraph">
+<p>Without parentheses, operators apply in the order of the following table, from the highest precedence to the lowest.
+Operators on the same row have the same precedence.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 14.2857%;">
+<col style="width: 57.1428%;">
+<col style="width: 28.5715%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Level</th>
+<th class="tableblock halign-left valign-top">Operators</th>
+<th class="tableblock halign-left valign-top">Grouping</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Parentheses <code>( … )</code>; function calls; and what follows a reference or another expression: predicates <code>[ … ]</code>,
+indexes <code>[at …]</code>, attributes <code>/@…</code>, context overrides <code>::</code> and the properties <code>:rawValue</code>, <code>:preferredLanguage</code> and
+<code>:preferredLanguageText</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">from left to right</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>*</code> <code>/</code> <code>%</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">from left to right</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&#43;</code> <code>-</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">from left to right</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The conditions, each applying before the ones listed after it: <code>in</code> and <code>not in</code>; <code>is unique in</code> and
+<code>is not unique in</code>; <code>is empty</code> and <code>is not empty</code>; <code>has duplicates</code> and <code>has no duplicates</code>; <code>like</code> and <code>not like</code>;
+<code>is present</code> and <code>is not present</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">from left to right</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>==</code> <code>!=</code> <code>&lt;</code> <code>&lt;=</code> <code>&gt;</code> <code>&gt;=</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">from left to right</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">6</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>and</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">from left to right</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">7</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>or</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">from left to right</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">8</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>if … then … else</code>, <code>for … return</code>, <code>every … satisfies</code>, <code>some … satisfies</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the last part extends as far as possible to the right</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>For example, <code>1 &#43; 2 * 3</code> is <code>7</code>, because <code>*</code> applies before <code>&#43;</code>, and
+<code>(1 &#43; 2) * 3</code> is <code>9</code>. In <code>BT-00-Number &#43; 1 in [2, 3]</code>, the addition applies first, then <code>in</code>.</p>
+</div>
+<div class="paragraph">
+<p>This order has three consequences:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>A comparison takes the result of a condition on either side. For example, EFX reads
+<code>BT-00-Indicator == BT-00-Text in ['a', 'b']</code> as <code>BT-00-Indicator == (BT-00-Text in ['a', 'b'])</code>.</p>
+</li>
+<li>
+<p>EFX reads operators of the same level from the left. For example, it reads <code>TRUE == FALSE == FALSE</code> as
+<code>(TRUE == FALSE) == FALSE</code>, which is <code>TRUE</code>.</p>
+</li>
+<li>
+<p>The last part of a conditional expression, an iteration or a quantified expression extends as far as possible to
+the right. In <code>if BT-00-Number &gt; 0 then 1 else 2 == 3</code>, the comparison <code>2 == 3</code> is the value after <code>else</code>. In
+<code>every number:$n in BT-13-Number satisfies $n &gt; 0 or BT-00-Text is present</code>, the <code>or</code> belongs to the condition after
+<code>satisfies</code>. To use such an expression as an operand, put it in parentheses.</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+When an expression combines several operators, use parentheses to show the grouping that you intend.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>Restrictions</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Parentheses do not build a sequence: <code>('a', 'b')</code> is an error. You write a sequence in square brackets (see
+<a href="sequences.html#expr-sequence-construction" class="xref page">Sequence construction</a>).</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">1 + 2 * 3</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>7.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">(1 + 2) * 3</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>9.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">TRUE or FALSE and FALSE</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>TRUE</code>, because <code>and</code> applies before <code>or</code>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">(TRUE or FALSE) and FALSE</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>FALSE</code>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">(every number:$n in BT-13-Number satisfies $n &gt; 0) or BT-00-Indicator == TRUE</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">(if BT-00-Number &gt; 0 then 'positive' else 'other') == 'positive'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Because of the parentheses, the whole conditional expression is the left operand of <code>==</code>.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="EFX-1"></i>
+</td>
+<td class="content">
+In EFX-1, the grouping of an expression depended partly on the types of its parts. In EFX-2, it depends only on the
+order in the table above. If an expression relies on another grouping, you must add parentheses.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="conditional.html#expr-conditional-expression" class="xref page">Conditional expression</a>,
+<a href="../appendices/operator-precedence.html" class="xref page">Operator precedence</a></p>
+</div>
+</div>
+</div>
+</article>
+    <div id="widgetContainer">
+      <article class="widget">
+<div class="widget-title">
+    <p>Access other sites in the TED family</p>
+  </div>
+  <div class="links">
+    <a href="https://enotices2.ted.europa.eu/" target="_blank">eNotices2</a>
+    <a href="https://developer.ted.europa.eu/" target="_blank">TED Developer Portal</a>
+    <a href="https://ted.europa.eu/" target="_blank">TED Website</a>
+  </div>
+</article>
+    </div>
+  </div>
+</main>
+
+<script>
+  // Get the current URL
+  var url = window.location.href;
+
+  // Check if the URL ends with 'home/index.html'
+  if (!url.endsWith('/home/index.html')) {
+    // If it doesn't, hide the widget
+    document.getElementById('widgetContainer').style.display = 'none';
+  }
+</script></div>
+<script src="../../../../../_/js/site.js"></script>
+<script async src="../../../../../_/js/vendor/highlight.js"></script>
+<script src="../../../../../_/js/vendor/docsearch-2.6.3.js"></script>
+<script src="../../../../../_/js/vendor/search-algolia.js" id="search-script" data-api-key="7bd6f4bbe2cb3188cd99f1625cb00f75" data-api-id="BE8MR7O2G7" data-index-name="ted-docs-idx"></script>
+<!-- Cookie Consent Kit -->
+  <script type="application/json">
+    {
+      "utility" : "cck",
+      "url": {
+        "en": "https://ted.europa.eu/en/cookie-choice",
+        "fr": "https://ted.europa.eu/fr/cookie-choice"
+      },
+      "appendix": {
+        "en": "We use cookies to improve your experience and analyze our traffic.",
+        "fr": "Nous utilisons des cookies pour améliorer votre expérience et analyser notre trafic."
+      },
+      "target": true
+    }
+    </script>
+    
+  <!-- Cookie Consent Kit -->
+  <script>
+    window.addEventListener("cck_all_accepted", function () {
+      var consentAccepted = {consents: {analytics: {status: 1}}};
+      ppms.cm.api('setComplianceSettings', consentAccepted, function (new_consent) { });
+    });
+    window.addEventListener("cck_technical_accepted", function () {
+      var consentRejected = {consents: {analytics: {status: 0}}};
+      ppms.cm.api('setComplianceSettings', consentRejected, function (new_consent) { });
+    });
+  </script>
+<div class="footer">
+    <div class="three-columns">
+
+        <div class="col-md-12 col-lg-4">
+            <div class="ls-footer-logo-DD"><a href="https://docs.ted.europa.eu/home/index.html"><img
+                        alt="TED Developer Docs" class="ls-op" src="../../../../../_/img/ted-logo-footer2.png"
+                        height="48" /></a></div>
+            <span class="ted-footer__title ted-footer__title--main"></span>
+            <div class="ted-footer__rich-text">
+                <p>This website is managed by:
+                    <u>
+                        <a href="https://op.europa.eu/en/home" target="_blank">Publications Office of the European
+                            Union</a>
+                    </u>
+                </p>
+
+            </div>
+        </div>
+
+        <div class="col-md-12 col-lg-4">
+
+            <h3 class="ted-footer__title">Need Help?</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/en/help-page">Help</a></li>
+                <li class="li-footer"><a href="https://ted.europa.eu/en/contact">Contact the TED Helpdesk</a></li>
+            </ul>
+
+            <h3 class="ted-footer__title">Follow us</h3>
+            <ul class="ul-footer">
+                <li class="li-footer">
+                    <a href="https://x.com/EUPublications"> <img src="../../../../../_/img/twitter.svg"
+                            class="icon-footer" /><span>X/Twitter</span></a>
+                    <a href="https://www.youtube.com/playlist?list=PLT5rARDev_rkQdFimoHlpv2Och1H0uBLs"><img
+                            src="../../../../../_/img/youtube.svg" class="icon-footer-2nd" /><span>YouTube</span></a>
+                </li>
+            </ul>
+
+            <h3 class="ted-footer__title">Legal</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/en/legal-notice" target="_blank">Legal Notice</a>
+                </li>
+                <li class="li-footer"><a href="https://ted.europa.eu/en/cookie-choice" target="_blank">Cookies</a>
+                </li>
+                <li class="li-footer"><a
+                        href="https://ted.europa.eu/en/accessibility"
+                        target="_blank">Accessibility</a>
+                </li>
+            </ul>
+
+        </div>
+
+        <div class="col-md-12 col-lg-4">
+
+            <h3 class="ted-footer__title">About us</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/">About TED</a></li>
+            </ul>
+
+            <h3 class="ted-footer__title">Other services</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/TED/main/HomePage.do">EU tenders</a></li>
+                <li class="li-footer"><a href="https://data.europa.eu/en">European data</a></li>
+                <li class="li-footer"><a href="https://op.europa.eu/en/web/eu-vocabularies">EU vocabularies</a></li>
+                <li class="li-footer"><a href="https://cordis.europa.eu/">EU research results</a></li>
+                <li class="li-footer"><a href="https://op.europa.eu/en/web/who-is-who">EU Whoiswho</a></li>
+                <li class="li-footer"><a href="https://op.europa.eu/en/web/librarians-corner">EU publications</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="three-columns">
+        <div class="col-md-12 col-lg-4">
+            <!--<h2 class="sr-only" id="section-title-op">Publications Office of the European Union</h2> -->
+
+            <div class="ls-footer-logo"><a aria-labelledby="section-title-op" href="/"><img alt="European Union"
+                        class="ls-op" /></a></div>
+            <span class="ted-footer__title ted-footer__title--main"></span>
+           
+            <div class="ted-footer__rich-text">
+                <p class="byline-footer">Discover more on <a class="ls-underline" href="https://europa.eu/en/home"><span
+                            style="word-break: keep-all; white-space: nowrap; text-decoration: underline!important">europa.eu</span></a>
+                </p>
+
+            </div>
+        </div>
+        <div class="col-md-12 col-lg-4">
+            <h3 class="ted-footer__title">Contact the EU</h3>
+
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="tel:0080067891011">Call us 00 800 6 7 8 9 10 11</a></li>
+                <li class="li-footer"><a href="https://european-union.europa.eu/contact-eu/call-us_en">Use other
+                        Telephone options</a></li>
+                <li class="li-footer"><a href="https://european-union.europa.eu/contact-eu/write-us_en">Write to us via
+                        our contact forms</a></li>
+                <li class="li-footer"><a href="https://european-union.europa.eu/contact-eu/meet-us_en">Meet us at one of
+                        the EU centres</a></li>
+
+            </ul>
+
+        </div>
+        <div class="col-md-12 col-lg-4">
+             <h3 class="ted-footer__title">Social Media</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a
+                        href="https://european-union.europa.eu/contact-eu/social-media-channels_en#/search"><i
+                            aria-hidden="true" class="gs-icon-twitter"></i>Search of EU social media channels</a></li>
+
+            </ul>
+            <h3 class="ted-footer__title">EU institutions and bodies</h3>
+
+            <ul class="ul-footer">
+                <li class="li-footer institutions"><a href="https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies/search-all-eu-institutions-and-bodies_en">Search all EU institutions and bodies</a></li>
+               
+            </ul>
+        </div>
+    </div>
+</div>  </body>
+</html>

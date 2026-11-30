@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Regular expressions :: TED Developer Docs</title>
+    <meta name="generator" content="Antora 3.1.7">
+    <link rel="stylesheet" href="../../../../../_/css/site.css">
+    <link rel="stylesheet" href="../../../../../_/css/custom.css">
+    <link rel="stylesheet" href="../../../../../_/css/vendor/docsearch-2.6.3.css">
+        <link rel="apple-touch-icon" sizes="180x180" href="../../../../../_/img/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../../../../_/img/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../../../../_/img/icons/favicon-16x16.png">
+    <link rel="mask-icon" href="../../../../../_/img/icons/safari-pinned-tab.svg" color="#5bbad5">
+    <link rel="shortcut icon" href="../../../../../_/img/icons/favicon.ico">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="msapplication-config" content="../../../../../_/img/icons/browserconfig.xml">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="stylesheet" href="../../../../../_/css/custom.css">
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <meta content="IE=edge" http-equiv="X-UA-Compatible" />
+<meta name="google-site-verification" content="google8bce9cd167a02a39.html" />
+<script>var uiRootPath = '../../../../../_'</script>
+<script defer src="https://webtools.europa.eu/load.js" type="text/javascript"></script>  </head>
+  <body class="article">
+ <!-- Piwik PRO Tracking Code -->
+ <!-- followed the istructions bellow -->
+<!-- citnet.tech.ec.europa.eu/CITnet/jira/secure/attachment/3485014/OP_PiwikPRO_TED-docs-installation-CCK-web-analytics_v1.txt -->
+  <script type="text/javascript">
+    (function (window, document, dataLayerName, id) {
+      window[dataLayerName] = window[dataLayerName] || [], window[dataLayerName].push({start: (new Date).getTime(), event: "stg.start"});
+      var scripts = document.getElementsByTagName('script')[0], tags = document.createElement('script');
+      function stgCreateCookie(a, b, c) {var d = ""; if (c) {var e = new Date; e.setTime(e.getTime() + 24 * c * 60 * 60 * 1e3), d = "; expires=" + e.toUTCString(); f = "; SameSite=Strict"} document.cookie = a + "=" + b + d + f + "; path=/"}
+      var isStgDebug = (window.location.href.match("stg_debug") || document.cookie.match("stg_debug")) && !window.location.href.match("stg_disable_debug"); stgCreateCookie("stg_debug", isStgDebug ? 1 : "", isStgDebug ? 14 : -1);
+      var qP = []; dataLayerName !== "dataLayer" && qP.push("data_layer_name=" + dataLayerName), isStgDebug && qP.push("stg_debug"); var qPString = qP.length > 0 ? ("?" + qP.join("&")) : "";
+      tags.async = !0, tags.src = "https://analytics.webanalytics.op.europa.eu/containers/" + id + ".js" + qPString, scripts.parentNode.insertBefore(tags, scripts);
+      !function (a, n, i) {a[n] = a[n] || {}; for (var c = 0; c < i.length; c++)!function (i) {a[n][i] = a[n][i] || {}, a[n][i].api = a[n][i].api || function () {var a = [].slice.call(arguments, 0); "string" == typeof a[0] && window[dataLayerName].push({event: n + "." + i + ":" + a[0], parameters: [].slice.call(arguments, 1)})}}(i[c])}(window, "ppms", ["tm", "cm"]);
+    })(window, document, 'dataLayer', '363c8269-fce7-42d6-88eb-0abc9e22ea96');
+  </script><script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js" crossorigin="anonymous"></script>
+<script defer src="https://europa.eu/webtools/load.js?globan=1110" type="text/javascript"></script>
+<div class="eu-flag">
+    <nav class="navbar-scrollable">
+        <div class="navbar-brand">
+
+            <div class="eu-emblem" style="display: inline-block;">
+                <!-- flag and logo-->
+                <a href="https://european-union.europa.eu/index_en" target="_blank">
+                    <div class="eu-emblem-std-en"><span></span>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+        <div class="sep-frame">
+            <div class="rect-grey"></div>
+        </div>
+    </nav>
+
+</div>
+
+<div class="eu-tenders">
+    <nav class="navbar">
+        <div class="text-eu-tenders">
+            <a href="https://ted.europa.eu/en/" target="_blank">EU tenders</a>
+        </div>
+        <div id="topbar-nav" class="navbar-menu">
+
+            <div class="text-eu-subtext-text">
+                <a href="https://docs.ted.europa.eu">TED Developer Docs</a>
+            </div>
+            <div class="text-eu-subtext-label">
+                <a href="https://docs.ted.europa.eu">Documentation for TED developers and eSenders</a>
+            </div>
+            <div class="navbar-end">
+                <div class="navbar-item search">
+                    <input id="search-input" type="text" placeholder="Search docs">
+                </div>
+            </div>
+        </div>
+    </nav>
+</div>
+<div class="body">
+<div class="nav-container" data-component="eforms" data-version="2.0">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../../../index.html">eForms SDK</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/FAQ/index.html">Frequently Asked Questions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/preview/index.html">Preview Environment</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/roadmap/index.html">SDK Roadmap</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/active-versions/index.html">Active SDK Versions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/versioning/index.html">SDK Versioning</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>General Reference</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../../schema/index.html">eForms Specification</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/introduction.html">Introduction</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/documents-forms-and-notices.html">Documents, forms &amp; notices</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/notice-content.html">Notice content</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Elements</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../schema/schemas.html">Schemas</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../schema/notices-xml-structure.html">Notices XML structure</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../schema/notice-information.html">Notice information</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../schema/procedure-lot-part-information.html">Procedure, Group of Lots, Lot &amp; Part related information</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../schema/competition-results.html">Competition Results</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../schema/parties.html">Parties</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/change-notice.html">Change notice</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/contract-modification-notice.html">Contract Modification Notice</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/withheld-publication.html">Withheld publication of information</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/codelists-and-fields.html">Codelists and Fields</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/identifiers.html">Identifiers</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/acronyms-and-abbreviations.html">Acronyms &amp; abbreviations</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/terms-and-definitions.html">Terms &amp; definitions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/other-resources.html">Other Resources</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../../reference/index.html">Metadata Reference</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../reference/business-terms/index.html">Business Terms</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../reference/business-rules/index.html">Business Rules</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../reference/code-lists/index.html">Codelists</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>SDK Contents</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../../fields/index.html">Field metadata</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../fields/xml-structure.html">XML Structure</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../codelists/index.html">Codelists</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../notice-types/index.html">Notice Types</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../viewer-templates/index.html">View Templates</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../translations/index.html">Translations</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../schemas/index.html">XML Schemas</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../schematrons/index.html">Schematron</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../efx-grammar.html">EFX grammar</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>EFX</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../index.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../index.html">Language Reference</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Foundations</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../foundations/lexical-structure.html">Lexical structure</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../foundations/notice-data.html">Notice data</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../foundations/context.html">Context</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../foundations/data-types.html">Data types</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../foundations/typing.html">Typing</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Expressions</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="expression-forms.html">Expression forms</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="literals.html">Literals</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="references.html">References</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="variables.html">Variables</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="operators.html">Operators</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="conditional.html">Conditional expression</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="sequences.html">Sequences and iteration</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="function-calls.html">Function calls</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="3">
+    <a class="nav-link" href="regular-expressions.html">Regular expressions</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../functions/index.html">Built-in functions</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/conversion.html">Conversion functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/text.html">Text functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/numeric.html">Numeric functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/indicator.html">Indicator functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/date-time-duration.html">Date, time and duration functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/sequence.html">Sequence functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/template-only.html">Template-only functions</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Templates</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../templates/template-file.html">Template files</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../templates/declarations.html">Declarations</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../templates/sections.html">Sections</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../templates/template-lines.html">Template lines</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../templates/content.html">Template content</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Rules</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../rules/rules-file.html">Rules files</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../rules/declarations.html">Declarations</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../rules/validation-stages.html">Validation stages</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../rules/rule-sets.html">Rule-sets</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../rules/rule-clauses.html">Rules and rule clauses</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Appendices</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../appendices/operator-precedence.html">Operator precedence</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../appendices/type-conversions.html">Type conversions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../appendices/syntax-summary.html">Syntax summary</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../appendices/keywords.html">Keywords</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../appendices/changes-from-efx-1.html">Changes from EFX-1</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../appendices/glossary.html">Glossary</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../appendices/index-of-terms.html">Index</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Developer Guide</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../guide/index.html">Start Here</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../guide/understanding-the-sdk.html">Understanding the SDK</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../guide/sdk-glossary.html">SDK glossary</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Working with the SDK</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../guide/notice-forms.html">Create the forms</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../guide/xml-generation.html">Generate XML</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../guide/visualisation.html">Visualise notices</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../guide/validation.html">Validate notices</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../guide/implementing-eforms-without-the-sdk.html">Working without the SDK</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Java Libraries</strong></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../../efx-toolkit/index.html">EFX Toolkit</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../efx-toolkit/getting-started.html">Getting started</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../efx-toolkit/which-translator.html">Choosing a translator</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Implementation guide</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/expression-model.html">The expression and markup model</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/implementing-script-generator.html">Implementing ScriptGenerator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/implementing-markup-generator.html">Implementing MarkupGenerator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/implementing-validator-generator.html">Implementing ValidatorGenerator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/using-symbol-resolver.html">Using the symbol resolver</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/wiring-and-running.html">Assembling and running a translator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/testing.html">Testing a translator</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../efx-toolkit/working-with-types.html">Working with EFX types</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Architecture</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/type-resolution.html">Type system internals</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/call-stack-architecture.html">Call stack architecture</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/symbol-resolver.html">Symbol resolver architecture</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/eforms-core/index.html">eForms Core Library</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Sample Applications</strong></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/notice-viewer/index.html">Notice Viewer (Java)</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/notice-editor/index.html">Notice Editor (Java)</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+      <div class="context">
+          <span class="title">eForms SDK</span>
+          <span class="version">2.0.0-alpha</span>
+      </div>
+  <ul class="components">
+      <li class="component is-current">
+        <a class="title" href="../../../../latest/index.html">eForms SDK</a>
+        <ul class="versions">
+            <li class="version is-current">
+              <a href="../../../index.html">2.0.0-alpha</a>
+            </li>
+            <li class="version is-latest">
+              <a href="../../../../latest/index.html">1.16</a>
+            </li>
+            <li class="version">
+              <a href="../../../../1.15/index.html">1.15</a>
+            </li>
+            <li class="version">
+              <a href="../../../../1.14/index.html">1.14</a>
+            </li>
+            <li class="version">
+              <a href="../../../../1.13/index.html">1.13</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../../../EPO/latest/index.html">eProcurement Ontology</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../../../EPO/latest/index.html">5.2.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/5.1/index.html">5.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/5/index.html">5.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/4.2/index.html">4.2.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/4.1/index.html">4.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/4/index.html">4.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/3.1/index.html">3.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/3.0.1/index.html">3.0.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/2.0.1/index.html">2.0.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/2.0.0/index.html">2.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/1.0.0/index.html">1.0.0</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../../../ESPD-EDM/latest/index.html">ESPD EDM</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../../../ESPD-EDM/latest/index.html">4.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/4.0.0/index.html">4.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/3.3.0/index.html">3.3.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/3.2.0/index.html">3.2.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/3.1.0/index.html">3.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/3.0.1/index.html">3.0.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/2.1.1/index.html">2.1.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/2.0.2/index.html">2.0.2</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/1.0.2/index.html">1.0.2</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../../../M2O/latest/index.html">Model2Owl Documentation</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../../../M2O/latest/index.html">3.1.0</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../../../api/latest/index.html">TED API</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../../../api/latest/index.html">3.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../api/2.0/index.html">2.0</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../../../ODS/latest/index.html">TED Open Data</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../../../ODS/latest/index.html">1.0</a>
+            </li>
+        </ul>
+      </li>
+  </ul>
+</div>    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../../../../../home/index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../../../index.html">eForms SDK</a></li>
+    <li><a href="../index.html">Language Reference</a></li>
+    <li>Expressions</li>
+    <li><a href="regular-expressions.html">Regular expressions</a></li>
+  </ul>
+</nav>
+<div class="page-versions">
+  <button class="version-menu-toggle" title="Show other versions of page">2.0.0-alpha</button>
+  <div class="version-menu">
+    <a class="version is-current" href="regular-expressions.html">2.0.0-alpha</a>
+    <a class="version is-missing" href="../../../../latest/index.html">1.16</a>
+    <a class="version is-missing" href="../../../../1.15/index.html">1.15</a>
+    <a class="version is-missing" href="../../../../1.14/index.html">1.14</a>
+    <a class="version is-missing" href="../../../../1.13/index.html">1.13</a>
+  </div>
+</div>
+</div>
+  <div class="content">
+    <aside class="toc sidebar" data-title="Contents" data-levels="1">
+  <div class="toc-menu"></div>
+</aside>
+    <article class="doc">
+<h1 class="page">Regular expressions</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>A regular expression, or pattern, describes the form of a text, for example "two capital letters, a hyphen and three
+digits". EFX uses regular expressions in two places:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>the operator <code>like</code>, which tests whether a text matches a pattern;</p>
+</li>
+<li>
+<p>the function <code>replace-regex</code>, which replaces the parts of a text that match a pattern.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The translator turns EFX expressions into other languages, such as XPath, and each of these languages has its own
+form of regular expressions. So that a pattern gives the same result in all of them, EFX accepts only a part of the
+usual syntax that all of them share. The first entries of this page explain how you write a pattern, and how EFX
+matches and checks it. The entries after them describe each part of the syntax that EFX accepts. The last entry lists
+the parts that EFX does not accept.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="rx-regular-expression"><a class="anchor" href="#rx-regular-expression"></a>Regular expression</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A regular expression is a pattern, written in a text literal, that <code>like</code> and <code>replace-regex</code> use.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>&lt;text&gt; like '&lt;pattern&gt;'
+&lt;text&gt; not like '&lt;pattern&gt;'
+replace-regex(&lt;text&gt;, '&lt;pattern&gt;', &lt;replacement&gt;)</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;text&gt;</dt>
+<dd>
+<p>the text to examine.</p>
+</dd>
+<dt class="hdlist1">&lt;pattern&gt;</dt>
+<dd>
+<p>the pattern, made of the parts described on this page.</p>
+</dd>
+<dt class="hdlist1">&lt;replacement&gt;</dt>
+<dd>
+<p>the text that replaces each match (see
+<a href="../functions/text.html#fn-replace-regex" class="xref page">replace-regex</a>).</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>You write a pattern as the content of a text literal, between single or double quotes. Inside the literal, <code>\'</code>
+and <code>\"</code> stand for a quote character, as in any text literal. Every other backslash stays, and is part of the
+pattern. For example, <code>'[0-9]&#43;\.[0-9]&#43;'</code> is the pattern <code>[0-9]&#43;\.[0-9]&#43;</code>, in
+which <code>\.</code> stands for a full stop.</p>
+</div>
+<div class="paragraph">
+<p>A pattern can contain the following parts:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Part</th>
+<th class="tableblock halign-left valign-top">Entry</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>a</code>, <code>1</code>, <code>-</code>, … (characters that are not metacharacters)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#rx-literal-characters">Literal characters</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>.</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#rx-wildcard">Wildcard</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>*</code>, <code>&#43;</code>, <code>?</code>, <code>{n}</code>, <code>{n,}</code>, <code>{n,m}</code>, and the same followed by <code>?</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#rx-quantifiers">Quantifiers</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>[abc]</code>, <code>[a-z]</code>, <code>[^abc]</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#rx-character-classes">Character classes</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>\.</code>, <code>\\</code>, <code>\(</code>, …, <code>\t</code>, <code>\n</code>, <code>\r</code>, <code>\'</code>, <code>\"</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#rx-escape-sequences">Escape sequences</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(…)</code>, <code>|</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#rx-grouping-and-alternation">Grouping and alternation</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>^</code>, <code>$</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#rx-anchors">Anchors</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>\p{…}</code>, <code>\P{…}</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#rx-unicode-properties">Unicode properties</a></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>A metacharacter is a character with a special meaning in a pattern, such as <code>.</code> or <code>*</code>. The entry
+<a href="#rx-literal-characters">Literal characters</a> lists them
+all.</p>
+</div>
+<div class="paragraph">
+<p><strong>Restrictions</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>With <code>like</code>, the pattern must be a text literal.</p>
+</li>
+<li>
+<p>With <code>replace-regex</code>, the pattern can be any text, for example the value of a field or of a variable. However, the
+translator checks only a pattern written as a text literal (see
+<a href="#rx-checking-of-patterns">Checking of patterns</a>).</p>
+</li>
+<li>
+<p>A pattern must use only the parts listed above (see
+<a href="#rx-unsupported-constructs">Unsupported constructs</a>).</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Text like '^[A-Z]{2}-[0-9]{3}$'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>TRUE</code> for a text such as <code>AB-123</code>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Text not like '[0-9]'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>TRUE</code> when the text contains no digit.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">replace-regex(BT-00-Text, '[,;]', ' ')</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Replaces each comma and each semicolon with a space.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="EFX-1"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>EFX-1 did not check patterns. It passed parts such as <code>\d</code>, <code>\s</code>, <code>\w</code> and <code>\b</code> on to the target language,
+although they do not exist in the same form in every target language. EFX-2 reports them as errors. So you may have
+to rewrite a pattern written for EFX-1: <code>\d</code> becomes <code>[0-9]</code>, and <code>\s</code> becomes <code>[ \t\n\r]</code> (see
+<a href="#rx-unsupported-constructs">Unsupported constructs</a>).</p>
+</div>
+<div class="paragraph">
+<p>EFX-1 text literals also accepted only a few escape sequences, and did not turn <code>\'</code> and <code>\"</code> into quote
+characters (see <a href="#rx-escape-sequences">Escape sequences</a>).
+The function <code>replace-regex</code> is new in EFX-2.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="operators.html#expr-pattern-matching" class="xref page">Pattern matching (<code>like</code>)</a>,
+<a href="literals.html#expr-text-literal" class="xref page">Text literal</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="rx-matching"><a class="anchor" href="#rx-matching"></a>Matching</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Matching compares a text with a pattern.</p>
+</div>
+<div class="paragraph">
+<p>A pattern matches a text when some part of the text has the form that the pattern describes. The operator <code>like</code> is
+<code>TRUE</code> when the pattern matches any part of the text, not necessarily the whole text: <code>'abc123' like '[0-9]&#43;'</code>
+is <code>TRUE</code>. To require the whole text to have the form of the pattern, start the pattern with <code>^</code> and end it with <code>$</code>
+(see <a href="#rx-anchors">Anchors</a>).</p>
+</div>
+<div class="paragraph">
+<p>Before the match, <code>like</code> removes the spaces at the start and at the end of the text. It also replaces each run of
+spaces, tabs or line breaks inside the text with a single space. This also applies to the raw value of a field. <code>like</code>
+matches a text that has no value as an empty text.</p>
+</div>
+<div class="paragraph">
+<p>The function <code>replace-regex</code> looks for matches from the start of the text to the end. It replaces each match and
+continues after it, so matches do not overlap. At a given place, EFX tries the alternatives from left to right. The
+quantifiers repeat as many times as possible, unless they are non-greedy (see
+<a href="#rx-grouping-and-alternation">Grouping and alternation</a>
+and <a href="#rx-quantifiers">Quantifiers</a>).</p>
+</div>
+<div class="paragraph">
+<p>Matching always distinguishes upper case from lower case: <code>a</code> does not match <code>A</code>. No option changes this. Instead,
+write both forms in a character class, such as <code>[Aa]</code>, or convert the text first with
+<a href="../functions/text.html#fn-lower-case" class="xref page">lower-case</a> or
+<a href="../functions/text.html#fn-upper-case" class="xref page">upper-case</a>.</p>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Text like '[0-9]+'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>TRUE</code> when the text contains at least one digit.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Text like '^[0-9]+$'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>TRUE</code> when the text contains only digits, and at least one.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">lower-case(BT-00-Text) like '^framework'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>TRUE</code> when the text starts with <code>framework</code>, in upper or lower case.</p>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="operators.html#expr-pattern-matching" class="xref page">Pattern matching (<code>like</code>)</a>,
+<a href="../functions/text.html#fn-replace-regex" class="xref page">replace-regex</a>,
+<a href="references.html#expr-raw-value" class="xref page">Raw value</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="rx-checking-of-patterns"><a class="anchor" href="#rx-checking-of-patterns"></a>Checking of patterns</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The translator checks that a pattern uses only the parts that EFX accepts.</p>
+</div>
+<div class="paragraph">
+<p>The translator checks a pattern written as a text literal, with <code>like</code> or as the second argument of <code>replace-regex</code>,
+when it translates the expression. The following are errors: a part that EFX does not accept, a group or a character
+class that is not closed, and a quantifier that is not complete. The error message gives the position of the problem
+in the pattern and, in most cases, another way to write the same pattern that works in every target language.</p>
+</div>
+<div class="paragraph">
+<p>When <code>replace-regex</code> receives its pattern in another way, for example from a field or a variable, the translator
+cannot check it. EFX uses that pattern as it is. It must follow the same rules, and an invalid pattern causes an error
+when the expression is applied to a notice.</p>
+</div>
+<div class="paragraph">
+<p>The check does not find every part that EFX does not accept: see the end of
+<a href="#rx-unsupported-constructs">Unsupported constructs</a>.</p>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Text like '^[0-9]{5}$'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Accepted. The same test written <code>^\d{5}$</code> is an error when the translator translates the expression, because EFX
+does not accept <code>\d</code>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">replace-regex(BT-00-Text, BT-00-Code, '')</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Not checked: the pattern is the value of a field.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="EFX-1"></i>
+</td>
+<td class="content">
+EFX-1 did not check patterns. The check is new in EFX-2.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="#rx-unsupported-constructs">Unsupported constructs</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="rx-literal-characters"><a class="anchor" href="#rx-literal-characters"></a>Literal characters</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A literal character matches itself.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>&lt;character&gt;
+&lt;character&gt;&lt;character&gt;…</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;character&gt;</dt>
+<dd>
+<p>any character other than the metacharacters <code>.</code>, <code>\</code>, <code>?</code>, <code>*</code>, <code>&#43;</code>, <code>{</code>, <code>}</code>, <code>(</code>, <code>)</code>,
+<code>[</code>, <code>]</code>, <code>|</code>, <code>^</code> and <code>$</code>.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>A literal character matches the same character in the text, and a series of literal characters matches the same
+series. Upper-case and lower-case letters are different characters. To match a metacharacter, write a backslash
+before it (see <a href="#rx-escape-sequences">Escape sequences</a>).</p>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Text like 'framework'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>TRUE</code> when the text contains <code>framework</code>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Text like '^LOT-'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>TRUE</code> when the text starts with <code>LOT-</code>.</p>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="../functions/indicator.html#fn-contains" class="xref page">contains</a>,
+<a href="../functions/indicator.html#fn-starts-with" class="xref page">starts-with</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="rx-wildcard"><a class="anchor" href="#rx-wildcard"></a>Wildcard</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The wildcard, a full stop, matches any single character.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>.</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The full stop matches any one character, except a line feed or a carriage return. Inside a character class, the full
+stop is a literal character. To match a full stop outside a class, write <code>\.</code>.</p>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Text like '^A.C$'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>TRUE</code> for <code>ABC</code>, <code>A-C</code> or <code>A C</code>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Text like '^.{3}$'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>TRUE</code> for a text of exactly three characters.</p>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="#rx-quantifiers">Quantifiers</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="rx-quantifiers"><a class="anchor" href="#rx-quantifiers"></a>Quantifiers</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A quantifier, written after a part of a pattern, states how many times that part can repeat.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>&lt;atom&gt;*
+&lt;atom&gt;+
+&lt;atom&gt;?
+&lt;atom&gt;{&lt;n&gt;}
+&lt;atom&gt;{&lt;n&gt;,}
+&lt;atom&gt;{&lt;n&gt;,&lt;m&gt;}
+&lt;atom&gt;*?
+&lt;atom&gt;+?
+&lt;atom&gt;??
+&lt;atom&gt;{&lt;n&gt;}?
+&lt;atom&gt;{&lt;n&gt;,}?
+&lt;atom&gt;{&lt;n&gt;,&lt;m&gt;}?</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;atom&gt;</dt>
+<dd>
+<p>the part to repeat: a literal character, the wildcard, a character class, an escape sequence or a group.</p>
+</dd>
+<dt class="hdlist1">&lt;n&gt;, &lt;m&gt;</dt>
+<dd>
+<p>whole numbers written with digits. <code>&lt;n&gt;</code> is not greater than <code>&lt;m&gt;</code>.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>The quantifiers mean:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>*</code>: zero or more times;</p>
+</li>
+<li>
+<p><code>&#43;</code>: one or more times;</p>
+</li>
+<li>
+<p><code>?</code>: zero times or once;</p>
+</li>
+<li>
+<p><code>{&lt;n&gt;}</code>: exactly <code>&lt;n&gt;</code> times;</p>
+</li>
+<li>
+<p><code>{&lt;n&gt;,}</code>: at least <code>&lt;n&gt;</code> times;</p>
+</li>
+<li>
+<p><code>{&lt;n&gt;,&lt;m&gt;}</code>: at least <code>&lt;n&gt;</code> and at most <code>&lt;m&gt;</code> times.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>A quantifier applies to the atom directly before it. To repeat several characters, put them in a group: <code>(ab)&#43;</code>.</p>
+</div>
+<div class="paragraph">
+<p>The quantifiers are greedy: they match as many repetitions as possible. When you write <code>?</code> after them, they become
+non-greedy and match as few repetitions as possible. This makes a difference for <code>replace-regex</code>, because it changes
+which parts of the text are replaced. With <code>'a&#43;'</code>, <code>aaa</code> is one match. With <code>'a&#43;?'</code>, it is three matches.</p>
+</div>
+<div class="paragraph">
+<p><strong>Restrictions</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>A quantifier must follow an atom. EFX does not accept a pattern that starts with <code>*</code>, or that has two quantifiers
+in a row, such as <code>a&#43;&#43;</code>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Text like '^[0-9]{5}$'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Exactly five digits.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Text like '^[A-Z]{2,3}-[0-9]+$'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Two or three capital letters, a hyphen and one or more digits.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">replace-regex(BT-00-Text, ' +', ' ')</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Replaces each run of spaces with a single space.</p>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="#rx-grouping-and-alternation">Grouping and alternation</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="rx-character-classes"><a class="anchor" href="#rx-character-classes"></a>Character classes</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A character class is a list of characters in square brackets. It matches one character of the list, or one character
+that is not in the list.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>[&lt;item&gt;&lt;item&gt;…]
+[^&lt;item&gt;&lt;item&gt;…]</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;item&gt;</dt>
+<dd>
+<p>one of the following:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>a character, which stands for itself;</p>
+</li>
+<li>
+<p>a range <code>&lt;first&gt;-&lt;last&gt;</code>, which stands for all the characters from <code>&lt;first&gt;</code> to <code>&lt;last&gt;</code> in the order of their
+Unicode codes, for example <code>a-z</code> or <code>0-9</code>;</p>
+</li>
+<li>
+<p>an escape sequence, such as <code>\]</code>, <code>\-</code>, <code>\\</code> or <code>\t</code> (see
+<a href="#rx-escape-sequences">Escape sequences</a>);</p>
+</li>
+<li>
+<p>a Unicode property such as <code>\p{L}</code> (see
+<a href="#rx-unicode-properties">Unicode properties</a>).</p>
+</li>
+</ul>
+</div>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>A class matches one character of the text that is among its items. A class whose first character is <code>^</code> matches
+one character that is not among its items. Inside a class, the metacharacters <code>.</code>, <code>*</code>, <code>&#43;</code>, <code>?</code>, <code>(</code>, <code>)</code>,
+<code>{</code>, <code>}</code>, <code>|</code> and <code>$</code> are literal characters. A <code>^</code> that is not the first character, and a <code>-</code> that is the
+first or the last character, are also literal characters.</p>
+</div>
+<div class="paragraph">
+<p><strong>Restrictions</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Write a <code>]</code> inside a class as <code>\]</code>. EFX does not accept a <code>]</code> without a backslash as the first character, as in
+<code>[]a]</code>.</p>
+</li>
+<li>
+<p>A class must have at least one item. EFX does not accept <code>[]</code> and <code>[^]</code>.</p>
+</li>
+<li>
+<p>You must close a class with <code>]</code>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Text like '^[A-Z][a-z]+$'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A capital letter followed by one or more lower-case letters.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Text like '^[^.]+\.[^.]+$'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Two parts without full stops, separated by one full stop.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">replace-regex(BT-00-Text, '[^0-9]', '')</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Removes every character that is not a digit.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Text like '^[0-9\-]+$'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Digits and hyphens only.</p>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="#rx-unicode-properties">Unicode properties</a>,
+<a href="#rx-unsupported-constructs">Unsupported constructs</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="rx-escape-sequences"><a class="anchor" href="#rx-escape-sequences"></a>Escape sequences</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>An escape sequence is a backslash followed by a character. It stands for a metacharacter, a white-space character or
+a quote.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>\&lt;metacharacter&gt;
+\t
+\n
+\r
+\'
+\"</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;metacharacter&gt;</dt>
+<dd>
+<p>one of <code>.</code>, <code>\</code>, <code>?</code>, <code>*</code>, <code>&#43;</code>, <code>{</code>, <code>}</code>, <code>(</code>, <code>)</code>, <code>[</code>, <code>]</code>, <code>|</code>, <code>^</code> and <code>$</code>.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>The escape sequences mean:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>\</code> followed by a metacharacter: that character, as a literal character. For example, <code>\.</code> matches a full stop,
+and <code>\\</code> a backslash.</p>
+</li>
+<li>
+<p><code>\t</code>: a tab.</p>
+</li>
+<li>
+<p><code>\n</code>: a line feed.</p>
+</li>
+<li>
+<p><code>\r</code>: a carriage return.</p>
+</li>
+<li>
+<p><code>\'</code> and <code>\"</code>: a single and a double quote. These are the escape sequences of the text literal that contains the
+pattern. You need them when the quote is the same as the one that encloses the literal.</p>
+</li>
+<li>
+<p><code>\-</code>: a hyphen. EFX accepts this escape sequence only inside a character class.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>EFX accepts no other escape sequence.</p>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Text like '^[0-9]+\.[0-9]{2}$'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A number with exactly two decimal places, such as <code>12.50</code>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Text like '\(EUR\)$'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>TRUE</code> when the text ends with <code>(EUR)</code>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Text like 'it\'s'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>TRUE</code> when the text contains <code>it's</code>.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="EFX-1"></i>
+</td>
+<td class="content">
+In EFX-1, a text literal accepted only the escape sequences <code>\d</code>, <code>\D</code>, <code>\w</code>, <code>\W</code>, <code>\s</code>, <code>\S</code>, <code>\n</code>,
+<code>\t</code>, <code>\r</code>, <code>\v</code>, <code>\f</code>, <code>\b</code>, <code>\c</code>, <code>\x</code>, <code>\u</code>, <code>\0</code>, <code>\'</code>, <code>\"</code> and <code>\\</code>. You could not
+escape a metacharacter other than the backslash, so you wrote a class such as <code>[.]</code> instead. EFX-1 did not turn
+<code>\'</code> and <code>\"</code> into quote characters.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="literals.html#expr-text-literal" class="xref page">Text literal</a>,
+<a href="#rx-unsupported-constructs">Unsupported constructs</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="rx-grouping-and-alternation"><a class="anchor" href="#rx-grouping-and-alternation"></a>Grouping and alternation</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Parentheses group a part of a pattern, and a vertical bar separates alternatives.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>(&lt;pattern&gt;)
+&lt;pattern&gt;|&lt;pattern&gt;
+&lt;pattern&gt;|&lt;pattern&gt;|…</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;pattern&gt;</dt>
+<dd>
+<p>a pattern, which can be empty.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>A group treats a part of a pattern as one atom, so that a quantifier applies to all of it: <code>(ab)&#43;</code> matches <code>ab</code>,
+<code>abab</code> and so on.</p>
+</div>
+<div class="paragraph">
+<p>A vertical bar separates alternatives: the pattern matches when one of the alternatives matches. EFX tries the
+alternatives from left to right, and uses the first one that matches. So, in <code>replace-regex</code>, the pattern <code>a|ab</code>
+replaces only the <code>a</code> of <code>ab</code>. A group limits the reach of the alternatives. <code>^(EUR|USD)$</code> matches exactly <code>EUR</code> or
+<code>USD</code>, but <code>^EUR|USD$</code> matches a text that starts with <code>EUR</code> or ends with <code>USD</code>.</p>
+</div>
+<div class="paragraph">
+<p>In <code>replace-regex</code>, each group also captures the part of the text that it matches. The replacement text can insert
+the captured parts with <code>$1</code>, <code>$2</code> and so on, numbered in the order of the opening parentheses. You cannot refer to
+the captured parts inside the pattern itself.</p>
+</div>
+<div class="paragraph">
+<p><strong>Restrictions</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Groups must be balanced: every <code>(</code> must have its <code>)</code>.</p>
+</li>
+<li>
+<p>EFX accepts only plain groups. <code>(?:…)</code>, <code>(?=…)</code>, <code>(?!…)</code>, <code>(?&lt;=…)</code>, <code>(?&lt;!…)</code>, named groups and any other form
+that starts with <code>(?</code> are errors.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Code like '^(EUR|USD|GBP)$'</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Text like '^([0-9]{3}-)*[0-9]{3}$'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Groups of three digits separated by hyphens, such as <code>123-456-789</code>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">replace-regex(BT-00-Text, '([0-9]{4})/([0-9]{2})/([0-9]{2})', '$3.$2.$1')</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Rewrites a date such as <code>2024/03/01</code> as <code>01.03.2024</code>.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="EFX-1"></i>
+</td>
+<td class="content">
+EFX-1 did not reject the group forms that start with <code>(?</code>.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="../functions/text.html#fn-replace-regex" class="xref page">replace-regex</a>,
+<a href="#rx-quantifiers">Quantifiers</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="rx-anchors"><a class="anchor" href="#rx-anchors"></a>Anchors</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>An anchor matches the start or the end of the text, not a character.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>^&lt;pattern&gt;
+&lt;pattern&gt;$
+^&lt;pattern&gt;$</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;pattern&gt;</dt>
+<dd>
+<p>a pattern.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p><code>^</code> matches at the start of the text, and <code>$</code> at the end of the text. Line breaks inside the text do not count as a
+start or an end. <code>like</code> is <code>TRUE</code> when the pattern matches any part of the text. So a pattern that must describe the
+whole text starts with <code>^</code> and ends with <code>$</code>. Inside a character class, <code>^</code> as the first character means "not",
+and <code>$</code> is a literal character.</p>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Text like '^[0-9]+$'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Only digits.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Url like '^https://'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Starts with <code>https://</code>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Email like '\.eu$'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Ends with <code>.eu</code>.</p>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="#rx-matching">Matching</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="rx-unicode-properties"><a class="anchor" href="#rx-unicode-properties"></a>Unicode properties</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A Unicode property matches a character by its Unicode category, such as letter or digit.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>\p{&lt;category&gt;}
+\P{&lt;category&gt;}</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;category&gt;</dt>
+<dd>
+<p>the name of a Unicode general category, for example <code>L</code> (letter), <code>Lu</code> (upper-case letter), <code>Ll</code>
+(lower-case letter), <code>N</code> (number), <code>Nd</code> (decimal digit), <code>P</code> (punctuation), <code>S</code> (symbol), <code>Z</code> (separator) or <code>C</code>
+(control and other characters).</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p><code>\p{&lt;category&gt;}</code> matches a character that belongs to the category, and <code>\P{&lt;category&gt;}</code> a character that does
+not. The categories include the characters of all scripts. For example, <code>\p{L}</code> matches <code>a</code>, <code>é</code>, <code>ß</code>, <code>Ω</code> and <code>ж</code>,
+and <code>\p{Nd}</code> matches the digits of all scripts, not only <code>0</code> to <code>9</code>. You can use Unicode properties on their own or
+inside a character class.</p>
+</div>
+<div class="paragraph">
+<p><strong>Restrictions</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>\p</code> and <code>\P</code> must be followed by a category name between braces.</p>
+</li>
+<li>
+<p>Only the names of general categories work in every target language. EFX does not accept the names of Unicode
+blocks, such as <code>IsGreek</code>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Text like '^\p{Lu}'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Starts with an upper-case letter, in any script.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Text like '^[\p{L}\p{N} ]+$'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Letters, digits and spaces only.</p>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="#rx-character-classes">Character classes</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="rx-unsupported-constructs"><a class="anchor" href="#rx-unsupported-constructs"></a>Unsupported constructs</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>EFX does not accept some common parts of regular expressions. This entry lists them, each with another way to write
+the same pattern.</p>
+</div>
+<div class="paragraph">
+<p>The following parts are errors in a pattern written as a text literal. The translator reports the error when it
+translates the expression.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Part</th>
+<th class="tableblock halign-left valign-top">Alternative</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>\d</code>, <code>\D</code> (digit, non-digit)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>[0-9]</code> and <code>[^0-9]</code>, or <code>\p{Nd}</code> and <code>\P{Nd}</code> for the digits of all scripts.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>\w</code>, <code>\W</code> (word character)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A class that lists the characters, such as <code>[a-zA-Z0-9_]</code> or <code>[\p{L}\p{N}_]</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>\s</code>, <code>\S</code> (white space)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>[ \t\n\r]</code> and <code>[^ \t\n\r]</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>\b</code>, <code>\B</code> (word boundary)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The anchors <code>^</code> and <code>$</code>, or a class that lists the characters.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>\1</code> to <code>\9</code> (back-reference to a group)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None. In <code>replace-regex</code>, the replacement text can use <code>$1</code>, <code>$2</code>, ….</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(?=…)</code>, <code>(?!…)</code> (lookahead), <code>(?&lt;=…)</code>, <code>(?&lt;!…)</code> (lookbehind)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(?:…)</code> (non-capturing group), <code>(?&lt;name&gt;…)</code> and <code>(?P&lt;name&gt;…)</code> (named group), and any other group that starts with
+<code>(?</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A plain group <code>(…)</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>\0</code>, <code>\x…</code>, <code>\u…</code> (character given by its code)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The character itself.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>\p</code> or <code>\P</code> without a category name between braces</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>\p{L}</code>, <code>\P{Z}</code> and so on.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">a backslash followed by any other character, such as <code>\a</code>, <code>\i</code> or <code>\/</code>, and <code>\-</code> outside a character class</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">An escape sequence that EFX accepts, or the character itself.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">a <code>[</code> or a <code>(</code> without its closing <code>]</code> or <code>)</code>, a <code>)</code> without its opening <code>(</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Balanced brackets and parentheses, or the escape sequences <code>\[</code>, <code>\]</code>, <code>\(</code> and <code>\)</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">a repetition that is not complete, such as <code>{2</code> or <code>{2,x}</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>{2}</code>, <code>{2,}</code> or <code>{2,5}</code>, or <code>\{</code> for a brace.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>EFX does not accept the following parts either. They cause an error when the expression is applied to a notice, or
+they do not give the same result in all target languages. The translator does not report them.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>\f</code> (form feed);</p>
+</li>
+<li>
+<p>a <code>{</code> or a <code>}</code> that is not part of a quantifier: write <code>\{</code> and <code>\}</code>;</p>
+</li>
+<li>
+<p>a <code>]</code> outside a character class, or as the first character of a class: write <code>\]</code>;</p>
+</li>
+<li>
+<p>two quantifiers in a row, as in the possessive quantifiers <code>a*&#43;</code> and <code>a&#43;&#43;</code>;</p>
+</li>
+<li>
+<p>the subtraction of classes, as in <code>[a-z-[aeiou]]</code>;</p>
+</li>
+<li>
+<p>Unicode properties that name a block, such as <code>\p{IsGreek}</code>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-Text like '^[0-9]{5}$'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The form of <code>^\d{5}$</code> that works in every target language.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">replace-regex(BT-00-Text, '[ \t\n\r]+', ' ')</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The form of <code>replace-regex(BT-00-Text, '\s&#43;', ' ')</code> that works in every target language.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="EFX-1"></i>
+</td>
+<td class="content">
+EFX-1 accepted these parts without checking them.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="#rx-checking-of-patterns">Checking of patterns</a></p>
+</div>
+</div>
+</div>
+</article>
+    <div id="widgetContainer">
+      <article class="widget">
+<div class="widget-title">
+    <p>Access other sites in the TED family</p>
+  </div>
+  <div class="links">
+    <a href="https://enotices2.ted.europa.eu/" target="_blank">eNotices2</a>
+    <a href="https://developer.ted.europa.eu/" target="_blank">TED Developer Portal</a>
+    <a href="https://ted.europa.eu/" target="_blank">TED Website</a>
+  </div>
+</article>
+    </div>
+  </div>
+</main>
+
+<script>
+  // Get the current URL
+  var url = window.location.href;
+
+  // Check if the URL ends with 'home/index.html'
+  if (!url.endsWith('/home/index.html')) {
+    // If it doesn't, hide the widget
+    document.getElementById('widgetContainer').style.display = 'none';
+  }
+</script></div>
+<script src="../../../../../_/js/site.js"></script>
+<script async src="../../../../../_/js/vendor/highlight.js"></script>
+<script src="../../../../../_/js/vendor/docsearch-2.6.3.js"></script>
+<script src="../../../../../_/js/vendor/search-algolia.js" id="search-script" data-api-key="7bd6f4bbe2cb3188cd99f1625cb00f75" data-api-id="BE8MR7O2G7" data-index-name="ted-docs-idx"></script>
+<!-- Cookie Consent Kit -->
+  <script type="application/json">
+    {
+      "utility" : "cck",
+      "url": {
+        "en": "https://ted.europa.eu/en/cookie-choice",
+        "fr": "https://ted.europa.eu/fr/cookie-choice"
+      },
+      "appendix": {
+        "en": "We use cookies to improve your experience and analyze our traffic.",
+        "fr": "Nous utilisons des cookies pour améliorer votre expérience et analyser notre trafic."
+      },
+      "target": true
+    }
+    </script>
+    
+  <!-- Cookie Consent Kit -->
+  <script>
+    window.addEventListener("cck_all_accepted", function () {
+      var consentAccepted = {consents: {analytics: {status: 1}}};
+      ppms.cm.api('setComplianceSettings', consentAccepted, function (new_consent) { });
+    });
+    window.addEventListener("cck_technical_accepted", function () {
+      var consentRejected = {consents: {analytics: {status: 0}}};
+      ppms.cm.api('setComplianceSettings', consentRejected, function (new_consent) { });
+    });
+  </script>
+<div class="footer">
+    <div class="three-columns">
+
+        <div class="col-md-12 col-lg-4">
+            <div class="ls-footer-logo-DD"><a href="https://docs.ted.europa.eu/home/index.html"><img
+                        alt="TED Developer Docs" class="ls-op" src="../../../../../_/img/ted-logo-footer2.png"
+                        height="48" /></a></div>
+            <span class="ted-footer__title ted-footer__title--main"></span>
+            <div class="ted-footer__rich-text">
+                <p>This website is managed by:
+                    <u>
+                        <a href="https://op.europa.eu/en/home" target="_blank">Publications Office of the European
+                            Union</a>
+                    </u>
+                </p>
+
+            </div>
+        </div>
+
+        <div class="col-md-12 col-lg-4">
+
+            <h3 class="ted-footer__title">Need Help?</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/en/help-page">Help</a></li>
+                <li class="li-footer"><a href="https://ted.europa.eu/en/contact">Contact the TED Helpdesk</a></li>
+            </ul>
+
+            <h3 class="ted-footer__title">Follow us</h3>
+            <ul class="ul-footer">
+                <li class="li-footer">
+                    <a href="https://x.com/EUPublications"> <img src="../../../../../_/img/twitter.svg"
+                            class="icon-footer" /><span>X/Twitter</span></a>
+                    <a href="https://www.youtube.com/playlist?list=PLT5rARDev_rkQdFimoHlpv2Och1H0uBLs"><img
+                            src="../../../../../_/img/youtube.svg" class="icon-footer-2nd" /><span>YouTube</span></a>
+                </li>
+            </ul>
+
+            <h3 class="ted-footer__title">Legal</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/en/legal-notice" target="_blank">Legal Notice</a>
+                </li>
+                <li class="li-footer"><a href="https://ted.europa.eu/en/cookie-choice" target="_blank">Cookies</a>
+                </li>
+                <li class="li-footer"><a
+                        href="https://ted.europa.eu/en/accessibility"
+                        target="_blank">Accessibility</a>
+                </li>
+            </ul>
+
+        </div>
+
+        <div class="col-md-12 col-lg-4">
+
+            <h3 class="ted-footer__title">About us</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/">About TED</a></li>
+            </ul>
+
+            <h3 class="ted-footer__title">Other services</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/TED/main/HomePage.do">EU tenders</a></li>
+                <li class="li-footer"><a href="https://data.europa.eu/en">European data</a></li>
+                <li class="li-footer"><a href="https://op.europa.eu/en/web/eu-vocabularies">EU vocabularies</a></li>
+                <li class="li-footer"><a href="https://cordis.europa.eu/">EU research results</a></li>
+                <li class="li-footer"><a href="https://op.europa.eu/en/web/who-is-who">EU Whoiswho</a></li>
+                <li class="li-footer"><a href="https://op.europa.eu/en/web/librarians-corner">EU publications</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="three-columns">
+        <div class="col-md-12 col-lg-4">
+            <!--<h2 class="sr-only" id="section-title-op">Publications Office of the European Union</h2> -->
+
+            <div class="ls-footer-logo"><a aria-labelledby="section-title-op" href="/"><img alt="European Union"
+                        class="ls-op" /></a></div>
+            <span class="ted-footer__title ted-footer__title--main"></span>
+           
+            <div class="ted-footer__rich-text">
+                <p class="byline-footer">Discover more on <a class="ls-underline" href="https://europa.eu/en/home"><span
+                            style="word-break: keep-all; white-space: nowrap; text-decoration: underline!important">europa.eu</span></a>
+                </p>
+
+            </div>
+        </div>
+        <div class="col-md-12 col-lg-4">
+            <h3 class="ted-footer__title">Contact the EU</h3>
+
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="tel:0080067891011">Call us 00 800 6 7 8 9 10 11</a></li>
+                <li class="li-footer"><a href="https://european-union.europa.eu/contact-eu/call-us_en">Use other
+                        Telephone options</a></li>
+                <li class="li-footer"><a href="https://european-union.europa.eu/contact-eu/write-us_en">Write to us via
+                        our contact forms</a></li>
+                <li class="li-footer"><a href="https://european-union.europa.eu/contact-eu/meet-us_en">Meet us at one of
+                        the EU centres</a></li>
+
+            </ul>
+
+        </div>
+        <div class="col-md-12 col-lg-4">
+             <h3 class="ted-footer__title">Social Media</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a
+                        href="https://european-union.europa.eu/contact-eu/social-media-channels_en#/search"><i
+                            aria-hidden="true" class="gs-icon-twitter"></i>Search of EU social media channels</a></li>
+
+            </ul>
+            <h3 class="ted-footer__title">EU institutions and bodies</h3>
+
+            <ul class="ul-footer">
+                <li class="li-footer institutions"><a href="https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies/search-all-eu-institutions-and-bodies_en">Search all EU institutions and bodies</a></li>
+               
+            </ul>
+        </div>
+    </div>
+</div>  </body>
+</html>

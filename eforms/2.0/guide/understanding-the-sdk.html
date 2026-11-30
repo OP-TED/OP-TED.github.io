@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Understanding the eForms SDK :: TED Developer Docs</title>
+    <link rel="canonical" href="https://docs.ted.europa.eu/eforms/latest/guide/understanding-the-sdk.html">
+    <meta name="generator" content="Antora 3.1.7">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+    <link rel="stylesheet" href="../../../_/css/custom.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/docsearch-2.6.3.css">
+        <link rel="apple-touch-icon" sizes="180x180" href="../../../_/img/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../../_/img/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../../_/img/icons/favicon-16x16.png">
+    <link rel="mask-icon" href="../../../_/img/icons/safari-pinned-tab.svg" color="#5bbad5">
+    <link rel="shortcut icon" href="../../../_/img/icons/favicon.ico">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="msapplication-config" content="../../../_/img/icons/browserconfig.xml">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="stylesheet" href="../../../_/css/custom.css">
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <meta content="IE=edge" http-equiv="X-UA-Compatible" />
+<meta name="google-site-verification" content="google8bce9cd167a02a39.html" />
+<script>var uiRootPath = '../../../_'</script>
+<script defer src="https://webtools.europa.eu/load.js" type="text/javascript"></script>  </head>
+  <body class="article">
+ <!-- Piwik PRO Tracking Code -->
+ <!-- followed the istructions bellow -->
+<!-- citnet.tech.ec.europa.eu/CITnet/jira/secure/attachment/3485014/OP_PiwikPRO_TED-docs-installation-CCK-web-analytics_v1.txt -->
+  <script type="text/javascript">
+    (function (window, document, dataLayerName, id) {
+      window[dataLayerName] = window[dataLayerName] || [], window[dataLayerName].push({start: (new Date).getTime(), event: "stg.start"});
+      var scripts = document.getElementsByTagName('script')[0], tags = document.createElement('script');
+      function stgCreateCookie(a, b, c) {var d = ""; if (c) {var e = new Date; e.setTime(e.getTime() + 24 * c * 60 * 60 * 1e3), d = "; expires=" + e.toUTCString(); f = "; SameSite=Strict"} document.cookie = a + "=" + b + d + f + "; path=/"}
+      var isStgDebug = (window.location.href.match("stg_debug") || document.cookie.match("stg_debug")) && !window.location.href.match("stg_disable_debug"); stgCreateCookie("stg_debug", isStgDebug ? 1 : "", isStgDebug ? 14 : -1);
+      var qP = []; dataLayerName !== "dataLayer" && qP.push("data_layer_name=" + dataLayerName), isStgDebug && qP.push("stg_debug"); var qPString = qP.length > 0 ? ("?" + qP.join("&")) : "";
+      tags.async = !0, tags.src = "https://analytics.webanalytics.op.europa.eu/containers/" + id + ".js" + qPString, scripts.parentNode.insertBefore(tags, scripts);
+      !function (a, n, i) {a[n] = a[n] || {}; for (var c = 0; c < i.length; c++)!function (i) {a[n][i] = a[n][i] || {}, a[n][i].api = a[n][i].api || function () {var a = [].slice.call(arguments, 0); "string" == typeof a[0] && window[dataLayerName].push({event: n + "." + i + ":" + a[0], parameters: [].slice.call(arguments, 1)})}}(i[c])}(window, "ppms", ["tm", "cm"]);
+    })(window, document, 'dataLayer', '363c8269-fce7-42d6-88eb-0abc9e22ea96');
+  </script><script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js" crossorigin="anonymous"></script>
+<script defer src="https://europa.eu/webtools/load.js?globan=1110" type="text/javascript"></script>
+<div class="eu-flag">
+    <nav class="navbar-scrollable">
+        <div class="navbar-brand">
+
+            <div class="eu-emblem" style="display: inline-block;">
+                <!-- flag and logo-->
+                <a href="https://european-union.europa.eu/index_en" target="_blank">
+                    <div class="eu-emblem-std-en"><span></span>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+        <div class="sep-frame">
+            <div class="rect-grey"></div>
+        </div>
+    </nav>
+
+</div>
+
+<div class="eu-tenders">
+    <nav class="navbar">
+        <div class="text-eu-tenders">
+            <a href="https://ted.europa.eu/en/" target="_blank">EU tenders</a>
+        </div>
+        <div id="topbar-nav" class="navbar-menu">
+
+            <div class="text-eu-subtext-text">
+                <a href="https://docs.ted.europa.eu">TED Developer Docs</a>
+            </div>
+            <div class="text-eu-subtext-label">
+                <a href="https://docs.ted.europa.eu">Documentation for TED developers and eSenders</a>
+            </div>
+            <div class="navbar-end">
+                <div class="navbar-item search">
+                    <input id="search-input" type="text" placeholder="Search docs">
+                </div>
+            </div>
+        </div>
+    </nav>
+</div>
+<div class="body">
+<div class="nav-container" data-component="eforms" data-version="2.0">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">eForms SDK</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../eforms-common/FAQ/index.html">Frequently Asked Questions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../eforms-common/preview/index.html">Preview Environment</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../eforms-common/roadmap/index.html">SDK Roadmap</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../eforms-common/active-versions/index.html">Active SDK Versions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../eforms-common/versioning/index.html">SDK Versioning</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>General Reference</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../schema/index.html">eForms Specification</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/introduction.html">Introduction</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/documents-forms-and-notices.html">Documents, forms &amp; notices</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/notice-content.html">Notice content</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Elements</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../schema/schemas.html">Schemas</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../schema/notices-xml-structure.html">Notices XML structure</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../schema/notice-information.html">Notice information</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../schema/procedure-lot-part-information.html">Procedure, Group of Lots, Lot &amp; Part related information</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../schema/competition-results.html">Competition Results</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../schema/parties.html">Parties</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/change-notice.html">Change notice</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/contract-modification-notice.html">Contract Modification Notice</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/withheld-publication.html">Withheld publication of information</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/codelists-and-fields.html">Codelists and Fields</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/identifiers.html">Identifiers</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/acronyms-and-abbreviations.html">Acronyms &amp; abbreviations</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/terms-and-definitions.html">Terms &amp; definitions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/other-resources.html">Other Resources</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../reference/index.html">Metadata Reference</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../reference/business-terms/index.html">Business Terms</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../reference/business-rules/index.html">Business Rules</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../reference/code-lists/index.html">Codelists</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>SDK Contents</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../fields/index.html">Field metadata</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../fields/xml-structure.html">XML Structure</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../codelists/index.html">Codelists</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../notice-types/index.html">Notice Types</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../viewer-templates/index.html">View Templates</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../translations/index.html">Translations</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../schemas/index.html">XML Schemas</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../schematrons/index.html">Schematron</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../efx/efx-grammar.html">EFX grammar</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>EFX</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../efx/index.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../efx/language-reference/index.html">Language Reference</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Foundations</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/foundations/lexical-structure.html">Lexical structure</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/foundations/notice-data.html">Notice data</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/foundations/context.html">Context</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/foundations/data-types.html">Data types</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/foundations/typing.html">Typing</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Expressions</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/expressions/expression-forms.html">Expression forms</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/expressions/literals.html">Literals</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/expressions/references.html">References</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/expressions/variables.html">Variables</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/expressions/operators.html">Operators</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/expressions/conditional.html">Conditional expression</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/expressions/sequences.html">Sequences and iteration</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/expressions/function-calls.html">Function calls</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/expressions/regular-expressions.html">Regular expressions</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../efx/language-reference/functions/index.html">Built-in functions</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/functions/conversion.html">Conversion functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/functions/text.html">Text functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/functions/numeric.html">Numeric functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/functions/indicator.html">Indicator functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/functions/date-time-duration.html">Date, time and duration functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/functions/sequence.html">Sequence functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/functions/template-only.html">Template-only functions</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Templates</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/templates/template-file.html">Template files</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/templates/declarations.html">Declarations</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/templates/sections.html">Sections</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/templates/template-lines.html">Template lines</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/templates/content.html">Template content</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Rules</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/rules/rules-file.html">Rules files</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/rules/declarations.html">Declarations</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/rules/validation-stages.html">Validation stages</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/rules/rule-sets.html">Rule-sets</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/rules/rule-clauses.html">Rules and rule clauses</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Appendices</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/appendices/operator-precedence.html">Operator precedence</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/appendices/type-conversions.html">Type conversions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/appendices/syntax-summary.html">Syntax summary</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/appendices/keywords.html">Keywords</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/appendices/changes-from-efx-1.html">Changes from EFX-1</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/appendices/glossary.html">Glossary</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/appendices/index-of-terms.html">Index</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Developer Guide</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="index.html">Start Here</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="1">
+    <a class="nav-link" href="understanding-the-sdk.html">Understanding the SDK</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="sdk-glossary.html">SDK glossary</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Working with the SDK</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="notice-forms.html">Create the forms</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="xml-generation.html">Generate XML</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="visualisation.html">Visualise notices</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="validation.html">Validate notices</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="implementing-eforms-without-the-sdk.html">Working without the SDK</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Java Libraries</strong></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../efx-toolkit/index.html">EFX Toolkit</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../efx-toolkit/getting-started.html">Getting started</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../efx-toolkit/which-translator.html">Choosing a translator</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Implementation guide</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx-toolkit/expression-model.html">The expression and markup model</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx-toolkit/implementing-script-generator.html">Implementing ScriptGenerator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx-toolkit/implementing-markup-generator.html">Implementing MarkupGenerator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx-toolkit/implementing-validator-generator.html">Implementing ValidatorGenerator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx-toolkit/using-symbol-resolver.html">Using the symbol resolver</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx-toolkit/wiring-and-running.html">Assembling and running a translator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx-toolkit/testing.html">Testing a translator</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../efx-toolkit/working-with-types.html">Working with EFX types</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Architecture</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx-toolkit/type-resolution.html">Type system internals</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx-toolkit/call-stack-architecture.html">Call stack architecture</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx-toolkit/symbol-resolver.html">Symbol resolver architecture</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../eforms-common/eforms-core/index.html">eForms Core Library</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Sample Applications</strong></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../eforms-common/notice-viewer/index.html">Notice Viewer (Java)</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../eforms-common/notice-editor/index.html">Notice Editor (Java)</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+      <div class="context">
+          <span class="title">eForms SDK</span>
+          <span class="version">2.0.0-alpha</span>
+      </div>
+  <ul class="components">
+      <li class="component is-current">
+        <a class="title" href="../../latest/index.html">eForms SDK</a>
+        <ul class="versions">
+            <li class="version is-current">
+              <a href="../index.html">2.0.0-alpha</a>
+            </li>
+            <li class="version is-latest">
+              <a href="../../latest/index.html">1.16</a>
+            </li>
+            <li class="version">
+              <a href="../../1.15/index.html">1.15</a>
+            </li>
+            <li class="version">
+              <a href="../../1.14/index.html">1.14</a>
+            </li>
+            <li class="version">
+              <a href="../../1.13/index.html">1.13</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../EPO/latest/index.html">eProcurement Ontology</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../EPO/latest/index.html">5.2.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/5.1/index.html">5.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/5/index.html">5.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/4.2/index.html">4.2.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/4.1/index.html">4.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/4/index.html">4.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/3.1/index.html">3.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/3.0.1/index.html">3.0.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/2.0.1/index.html">2.0.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/2.0.0/index.html">2.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/1.0.0/index.html">1.0.0</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../ESPD-EDM/latest/index.html">ESPD EDM</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../ESPD-EDM/latest/index.html">4.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../ESPD-EDM/4.0.0/index.html">4.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../ESPD-EDM/3.3.0/index.html">3.3.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../ESPD-EDM/3.2.0/index.html">3.2.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../ESPD-EDM/3.1.0/index.html">3.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../ESPD-EDM/3.0.1/index.html">3.0.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../ESPD-EDM/2.1.1/index.html">2.1.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../ESPD-EDM/2.0.2/index.html">2.0.2</a>
+            </li>
+            <li class="version">
+              <a href="../../../ESPD-EDM/1.0.2/index.html">1.0.2</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../M2O/latest/index.html">Model2Owl Documentation</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../M2O/latest/index.html">3.1.0</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../api/latest/index.html">TED API</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../api/latest/index.html">3.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../api/2.0/index.html">2.0</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../ODS/latest/index.html">TED Open Data</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../ODS/latest/index.html">1.0</a>
+            </li>
+        </ul>
+      </li>
+  </ul>
+</div>    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../../../home/index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">eForms SDK</a></li>
+    <li><a href="understanding-the-sdk.html">Understanding the SDK</a></li>
+  </ul>
+</nav>
+<div class="page-versions">
+  <button class="version-menu-toggle" title="Show other versions of page">2.0.0-alpha</button>
+  <div class="version-menu">
+    <a class="version is-current" href="understanding-the-sdk.html">2.0.0-alpha</a>
+    <a class="version" href="../../latest/guide/understanding-the-sdk.html">1.16</a>
+    <a class="version" href="../../1.15/guide/understanding-the-sdk.html">1.15</a>
+    <a class="version" href="../../1.14/guide/understanding-the-sdk.html">1.14</a>
+    <a class="version" href="../../1.13/guide/understanding-the-sdk.html">1.13</a>
+  </div>
+</div>
+</div>
+  <div class="content">
+    <aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+    <article class="doc">
+<h1 class="page">Understanding the eForms SDK</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>The eForms regulation requires the creation, and the submission for publication, of several types of public
+procurement notices. A developer of eForms applications needs to create applications that:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>let a user <strong>fill in</strong> the right form for the type of notice that they want to publish;</p>
+</li>
+<li>
+<p><strong>validate</strong> the data that the user enters, to make sure that it complies with the eForms business rules;</p>
+</li>
+<li>
+<p><strong>save</strong> the data of the notice in the eForms UBL/XML format;</p>
+</li>
+<li>
+<p><strong>submit</strong> the XML for publication through an API.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>A developer of eForms applications may also want their application to:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>search for</strong> and retrieve notices;</p>
+</li>
+<li>
+<p><strong>visualise</strong> published notices or draft notices.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_purpose_of_the_eforms_sdk"><a class="anchor" href="#_the_purpose_of_the_eforms_sdk"></a>The purpose of the eForms SDK</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The eForms SDK models the eForms specification in a formal way, so that the Publications Office can manage change
+and limit its impact.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+The information systems of the Publications Office, together with the eForms applications of eSenders, form a
+large network for the notification of public procurement. This network needs to work as one, and to follow the
+changes of the legal and business environment. To limit the impact of change on this network, the idea is that the
+network applies changes, as far as possible, by updating metadata rather than by changing programs.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>The Publications Office shares the eForms SDK publicly, so that the community of developers can benefit from the work
+that it does for its own implementation of eForms.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+As an application developer, you can choose to analyse the latest regulation and eForms schemas yourself,
+and to program the business rules and notice forms. You can then model the eForms specification in your application
+in the way that best fits your purposes and your business environment. This is a valid approach. However, a
+"traditional application" takes several times the effort to create and maintain that an "application driven by
+metadata" takes. As long as you create and submit valid notices, and follow the changes of the business environment,
+any solution that you choose for the implementation of eForms is valid.<br>
+<br>
+If you decide to implement eForms without the eForms SDK, see
+<a href="implementing-eforms-without-the-sdk.html" class="xref page">Implementing eForms without using the eForms SDK</a>.
+</td>
+</tr>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_from_the_eforms_regulation_to_a_technical_specification"><a class="anchor" href="#_from_the_eforms_regulation_to_a_technical_specification"></a>From the eForms regulation to a technical specification</h3>
+<div class="paragraph">
+<p>The eForms regulation is a legal document, not a technical specification. However, the regulation and its annexes
+define some high-level technical requirements for the data that eForms notices collect and publish. For example,
+they define business terms and give each of them a data type. They also define business requirements, for example
+whether these business terms are mandatory, optional or even forbidden in certain cases.</p>
+</div>
+<div class="paragraph">
+<p>When the Publications Office implemented the regulation in an information system, it had to resolve some points that
+the regulation itself leaves open. One of the aims of the eForms SDK is to settle these points in a formal way.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_the_impact_of_ublxml"><a class="anchor" href="#_the_impact_of_ublxml"></a>The impact of UBL/XML</h3>
+<div class="paragraph">
+<p>The choice of UBL as the basis for the implementation of the eForms regulation also limits the choices of
+implementation. For example, some business terms of the regulation had to be added as extensions to UBL, while UBL
+already defined others, which could be reused. One of the aims of the eForms SDK is to add a layer of abstraction on
+top of both the eForms regulation and the UBL specification. This layer brings these two separate standards together
+into one implementation that leaves no room for different readings.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_business_terms_and_fields_the_xml_structure_in_code"><a class="anchor" href="#_business_terms_and_fields_the_xml_structure_in_code"></a>Business terms and <strong><em>fields</em></strong>: the XML structure in code</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The business terms of the regulation are high-level concepts, which classify kinds of information. However, the same
+business term can behave very differently depending on where it is used. To resolve this, the eForms SDK introduces
+the concept of a <strong><em>field</em></strong>. A business term is represented by different <strong><em>fields</em></strong> in different contexts.</p>
+</div>
+<div class="paragraph">
+<p>Unlike a business term, a <strong><em>field</em></strong> always stands for one specific place in the XML file of the notice, so it has an
+XPath. So a <strong><em>field</em></strong> can also have business rules: the validation can find its value and check it.</p>
+</div>
+<div class="paragraph">
+<p>With the <strong><em>fields</em></strong> of the SDK, you can create an application that does not depend on the specific XPath of each
+<strong><em>field</em></strong>.</p>
+</div>
+<div class="sect2">
+<h3 id="_repeatability_fields_and_nodes"><a class="anchor" href="#_repeatability_fields_and_nodes"></a>Repeatability, <strong><em>fields</em></strong> and <strong><em>nodes</em></strong></h3>
+<div class="paragraph">
+<p><strong><em>Fields</em></strong> correspond to business terms, so they contain the data that the user enters. In XML terms, <strong><em>fields</em></strong>
+point to the end elements of the XML hierarchy, the elements that have no child elements.</p>
+</div>
+<div class="paragraph">
+<p>The eForms regulation defines some business terms as repeatable. However, the XML specification, which is based on
+UBL, does not let some of the XML elements that correspond to <strong><em>fields</em></strong> repeat. In these cases, an XML element that
+contains them repeats instead. So <strong><em>fields</em></strong> alone are not enough to build the whole XML structure. This is why the
+SDK also introduces the concept of a <strong><em>node</em></strong>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_the_conceptual_model"><a class="anchor" href="#_the_conceptual_model"></a>The conceptual model</h3>
+<div class="paragraph">
+<p>The eForms SDK needs to bring together the high-level requirements of the eForms regulation and the low-level limits
+of UBL. It does so in a conceptual model. With this model, an application can build the physical structure of the
+notice data in an XML file, while it stays at the conceptual level of the business domain.</p>
+</div>
+<div class="paragraph">
+<p>In this model, an eForms notice is a hierarchy of <strong><em>nodes</em></strong> and <strong><em>fields</em></strong>. Each <strong><em>field</em></strong> has a parent <strong><em>node</em></strong>.
+All <strong><em>nodes</em></strong>, except the root <strong><em>node</em></strong>, also have a parent <strong><em>node</em></strong>. The place of each <strong><em>field</em></strong> and <strong><em>node</em></strong> is
+defined <strong>relative to its parent</strong>, with XPath, because notices are stored in XML. A <strong><em>node</em></strong> can be repeatable, which
+means that it can occur more than once in its parent <strong><em>node</em></strong>. A <strong><em>field</em></strong> can also be repeatable. With the
+conceptual model, you can build the XML file of a notice without considering which specific fields it contains, or
+which rules apply to them.</p>
+</div>
+<div class="paragraph">
+<p>You find the <strong>conceptual model</strong> in the file <code>fields.json</code>, in the folder <code>fields</code> of the eForms SDK (see
+<a href="../../latest/fields/index.html" class="xref page">Field metadata</a>).</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="dlist">
+<dl>
+<dt class="hdlist1">What is the benefit of the conceptual model?</dt>
+<dd>
+<p>The conceptual model is the central part that makes applications
+driven by metadata possible: applications that do not depend on business terms, eForms schemas, notice forms or
+business rules. So these applications can follow future changes of the eForms specification without being modified.
+Because all changes come through the SDK, as metadata, rather than as changes to programs, their impact is as small
+as possible.</p>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_notice_types_putting_a_form_on_the_screen"><a class="anchor" href="#_notice_types_putting_a_form_on_the_screen"></a>Notice types: putting a form on the screen</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The first aim of an eForms application that creates and submits notices is to collect the data of the notice from
+the user. The eForms regulation defines several types of notice, which serve different purposes.</p>
+</div>
+<div class="paragraph">
+<p>To collect the data, the application needs to show the user the right form. So that an application can create a
+notice form from metadata, the eForms SDK introduces the concept of the <strong><em>notice type definition</em></strong>. The SDK contains
+one <strong><em>notice type definition</em></strong> file, in JSON format, for each type of notice.</p>
+</div>
+<div class="paragraph">
+<p>A <strong><em>notice type definition</em></strong> is a set of <strong><em>input fields</em></strong>, organised in a hierarchy of <strong><em>display groups</em></strong>. This gives
+the notice a <strong>visual structure</strong>. The visual structure cannot be the same as the physical structure that stores the
+data in an XML file. The visual structure must follow how the user who fills in the form sees a notice, not how an
+XML file stores data.</p>
+</div>
+<div class="paragraph">
+<p>You find the <strong><em>notice type definitions</em></strong>, in JSON format, in the folder <code>notice-types</code> of the eForms SDK. An index
+file, <code>notice-types/notice-types.json</code>, gives metadata about each <strong><em>notice type</em></strong> (see
+<a href="../../latest/notice-types/index.html" class="xref page">Notice Types</a>).</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Why create the forms from metadata?</dt>
+<dd>
+<p>Forms programmed by hand would have to change each time that the
+specification changes. When applications create the forms from metadata, the forms can change without any change to
+the applications. Because all changes come through the SDK, as metadata, rather than as changes to programs, their
+impact is as small as possible.</p>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_business_rules_validating_notices"><a class="anchor" href="#_business_rules_validating_notices"></a>Business rules: validating notices</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>One of the main aims of the eForms regulation was to lay the basis for better use of data, and for better quality of
+data, in the notification of public procurement. Checks of the quality of data, through validation, have become a
+central part of the implementation of eForms by the Publications Office.</p>
+</div>
+<div class="paragraph">
+<p>To this end, the TED Central Validation Service maintains and applies a complete set of business rules, which all
+submitted notices must meet. It applies these rules to the XML files with the Schematron validation engine.</p>
+</div>
+<div class="sect2">
+<h3 id="_types_of_business_rules"><a class="anchor" href="#_types_of_business_rules"></a>Types of business rules</h3>
+<div class="paragraph">
+<p>There are several types of business rules:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Some business rules check how XML notices are made up. For example, they check whether a particular <strong><em>field</em></strong> is
+allowed in a particular <strong><em>notice type</em></strong>.</p>
+</li>
+<li>
+<p>Other business rules check that the user has filled in all mandatory <strong><em>fields</em></strong>.</p>
+</li>
+<li>
+<p>Business rules can also limit the values submitted. For example, some business rules check the form of the values
+of text <strong><em>fields</em></strong>, with patterns, or the range of the values of numeric <strong><em>fields</em></strong>.</p>
+</li>
+<li>
+<p>Business rules also limit the possible values of one <strong><em>field</em></strong> according to the value entered in another
+<strong><em>field</em></strong>. These rules are called "co-constraints". Co-constraints can depend on the values of other <strong><em>fields</em></strong> of
+the same notice, but they can also look up values submitted in other notices.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_business_rules_in_the_sdk"><a class="anchor" href="#_business_rules_in_the_sdk"></a>Business rules in the SDK</h3>
+<div class="paragraph">
+<p>The eForms SDK defines in a formal way what a business rule is, how it is written and what it can do:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Each business rule applies to a <strong><em>field</em></strong>: the <strong><em>field</em></strong> that the rule validates.</p>
+</li>
+<li>
+<p>Each business rule applies to specific <strong><em>notice types</em></strong>.</p>
+</li>
+<li>
+<p>Each business rule has a precondition. The rule applies only when the precondition is <code>true</code>.</p>
+</li>
+<li>
+<p>Each business rule has a test. This test is a logical operation that decides whether the notice meets the rule.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The validation applies a business rule by evaluating its test. It evaluates the test only:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>for the occurrences of the <strong><em>field</em></strong> to which the rule applies;</p>
+</li>
+<li>
+<p>in the <strong><em>notice types</em></strong> to which the rule applies;</p>
+</li>
+<li>
+<p>when the precondition is <code>true</code>.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_validation_environments"><a class="anchor" href="#_validation_environments"></a>Validation environments</h3>
+<div class="paragraph">
+<p>The Central Validation Service (TED CVS) applies all business rules to the XML of notices. TED CVS uses the
+Schematron validation engine, so for this environment all business rules are written as Schematron rules.</p>
+</div>
+<div class="paragraph">
+<p>However, the TED Central Validation Service is not the only environment in which business rules need to run.</p>
+</div>
+<div class="paragraph">
+<p>Many business rules can also guide the user while they fill in their notice. For example, a business rule that
+checks, while the user fills in the form, whether the user has given a mandatory value makes the form easier to use.
+In the same way, if the form evaluates co-constraints while the user fills it in, the user better understands what
+information they must give, according to the values that they are entering.</p>
+</div>
+<div class="paragraph">
+<p>So the eForms SDK recognises two separate validation environments:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>the environment of a tool for filling in forms;</p>
+</li>
+<li>
+<p>the environment of a service that validates XML.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>In the environment of a tool for filling in forms, validation happens while the user is still filling in the notice
+form. So the validation does not yet have a complete XML file of the notice. In such an environment, the validation
+can evaluate only the business rules that do not need a complete notice. The eForms SDK shares these rules as
+constraints attached to each <strong><em>field</em></strong>, in <code>fields/fields.json</code>.</p>
+</div>
+<div class="paragraph">
+<p>In the environment of a validation service, the validation checks a complete XML file of a notice, and can apply all
+business rules. In this case, the validation always works on XML, so the SDK assumes that it is based on XSLT, either
+directly or through a validation engine such as Schematron.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_formal_expression_of_business_rules"><a class="anchor" href="#_formal_expression_of_business_rules"></a>Formal expression of business rules</h3>
+<div class="paragraph">
+<p>The eForms SDK needs to make each business rule available to different validation environments. For this, each
+business rule needs a formal form that can move from one environment to another. For this formal form, the eForms
+SDK introduces a language made for the domain of eForms, called "eForms Expression Language" (EFX).</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="dlist">
+<dl>
+<dt class="hdlist1">What is the benefit of writing business rules formally?</dt>
+<dd>
+<p>Business rules are first written in plain English. However, for a validation engine to run them, they need to be
+written in the language of that validation engine. Writing the business rules in EFX has these benefits:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>It leaves no room for different readings.</p>
+</li>
+<li>
+<p>The rules can be checked, through syntax checking and type checking.</p>
+</li>
+<li>
+<p>The rules are written only once, but can be reused in any environment.</p>
+</li>
+<li>
+<p>You can reuse the rules too.</p>
+</li>
+</ul>
+</div>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_validation_with_schematron"><a class="anchor" href="#_validation_with_schematron"></a>Validation with Schematron</h3>
+<div class="paragraph">
+<p>As described above, the TED Central Validation Service uses Schematron to validate the submitted XML files of
+notices. The folder <code>/schematrons</code> of the SDK gives you all the Schematron validation rules that TED CVS uses.</p>
+</div>
+<div class="paragraph">
+<p>Schematron rules use an XSLT transformation to produce the validation reports that TED CVS returns. Each rule
+applies to a specific <strong><em>context</em></strong>, defined in XPath, and contains <strong><em>assertions</em></strong> that test whether specific
+conditions are met. These conditions (<strong><em>tests</em></strong>) are also written in XPath.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+The Publications Office does not maintain the XPath expressions of the Schematron files in XPath. It maintains
+them in EFX, and translates them into XPath automatically each time that it generates a new version of the SDK.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_efx_grammar"><a class="anchor" href="#_the_efx_grammar"></a>The EFX grammar</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>As the previous section explains, EFX exists so that the business rules are written in only one language, and can
+still be translated into any other language that each application of the TED network needs.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>To define a new language, you must define its rules of spelling and of syntax in a precise way, so that a processor
+for the new language can be built. A language processor is a part of an application that reads an expression, or a
+program, written in that language. It either runs it directly, or translates it into another language, which another
+processor can run.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>To make it simpler to build a parser for EFX, so that anyone can build their own EFX processor, the Publications
+Office defined EFX with ANTLR 4, a widely used parser generator. ANTLR 4 takes the grammar of a language as input,
+and generates a parser for that language, ready for use on several development platforms, such as Java and .NET.
+Developers can then extend the generated parser to process EFX expressions, that is, to run them or to translate
+them into another language that fits their systems.</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="dlist">
+<dl>
+<dt class="hdlist1">What is a parser?</dt>
+<dd>
+<p><strong><em>Parsing</em></strong> is the task of breaking down a text written in a computer language and recognising its instructions. It
+is the core activity of every language processor. A parser is the program that does it.</p>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>The eForms SDK includes the EFX grammar, so that applications always read EFX expressions with the right version of
+the grammar.</p>
+</div>
+<div class="paragraph">
+<p>Several resources of the SDK depend on the syntax of EFX:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>EFX expressions express the constraints, in <code>fields/fields.json</code>.</p>
+</li>
+<li>
+<p>EFX templates define the templates for the visualisation of notices, in the folder <code>view-templates</code>.</p>
+</li>
+<li>
+<p>The Schematron rules, in the folder <code>schematrons</code>, are also generated by translating EFX expressions into XPath.</p>
+</li>
+</ul>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Why create EFX instead of using an existing language?</dt>
+<dd>
+<p>The Publications Office considered existing expression languages, such as SpEL. However, these languages were too
+general, and would have left some business rules open to different readings. With an existing language that is not
+made for the domain, the Publications Office would have had to add conventions and meanings that the language itself
+does not cover. So a language made for the domain was the best choice. It is as open, and as easy to move between
+environments, as any existing expression language. It also gives more control over what each part of the language
+means, and can be adapted to the needs of eForms.</p>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+Changes to the EFX grammar that would make existing expressions invalid come <strong>only</strong> with a new <strong>major
+version</strong> of the SDK. So every EFX expression that is valid in one minor version or patch of the eForms SDK stays
+valid in the later minor versions and patches of the same major version.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>To learn more about EFX, see <a href="../../latest/efx/index.html" class="xref page">eForms Expression Language (EFX)</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_view_templates"><a class="anchor" href="#_view_templates"></a>View templates</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The obvious way to present an XML notice in a form that people can read and share is a style language built for XML.
+The eXtensible Stylesheet Language (<strong>XSL</strong>) was designed for this purpose. It has been the common standard since the
+W3C introduced it in 1999.</p>
+</div>
+<div class="paragraph">
+<p>An XSL transformation (XSLT) would usually be enough to visualise an XML file of a notice in almost any format.
+However, a solution based only on XSLT would cause a problem in a network such as TED. TED is a network of
+information systems, made of many applications that different organisations build separately, with different
+business and operational environments, in all the Member States of the EU. The problem with XSLT is that it mixes
+"style", "form" and "logic" into one transformation. This does not suit the TED network, because all visualisations
+in all Member States would then be either identical or not reusable.</p>
+</div>
+<div class="paragraph">
+<p>So the network needs a way to separate these three parts of a transformation (style, form and logic). Applications
+and Member States can then share and reuse a common "logic", and still adapt the "form" and "style". Templates make
+this separation possible.</p>
+</div>
+<div class="paragraph">
+<p>EFX already covered the need to find and read the values of <strong><em>fields</em></strong> in an XML file, and to compute with them. So
+the Publications Office could take the "logic" out of the transformation, and put it entirely in an EFX template.
+An EFX template makes a few basic assumptions about "form", and gives the information needed to visualise an XML
+file of a notice. Applications can reuse this information, and still adapt the presentation freely.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+The assumption that EFX templates make about "form" is that a visualised notice is a text document with a
+hierarchical structure. This structure comes from the need to arrange the information in the sections of the notice,
+and to group related information under different levels of headings. EFX templates set no limits on how these parts
+look or behave in different applications.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>So an EFX template is a series of <strong><em>template lines</em></strong>, which you can nest with indentation. Each line holds all the
+logic of the visualisation, with two pieces of information:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>"where to go" in the XML document. This is called the <strong><em>context</em></strong>. Any XML processor, including XSLT, needs it to
+keep a current position in the XML document.</p>
+</li>
+<li>
+<p>"what to display" on the screen. This is a combination of EFX expressions, references to labels (from
+<code>/translations</code>) and fixed text.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>For more information on EFX view templates, see <a href="../../latest/viewer-templates/index.html" class="xref page">Notice View Templates</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_translations"><a class="anchor" href="#_translations"></a>Translations</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>While it implemented eForms, the Publications Office defined, collected and organised in the eForms SDK all the kinds
+of parts that make up the eForms specification: the parts of the conceptual and visual models, the formal business
+rules, and so on. It also needed clear labels for these parts in all the official languages of the EU.</p>
+</div>
+<div class="paragraph">
+<p>So the aim was to find all the terms that needed a label, and to define the kinds of labels that each kind of term
+needed. The Publications Office then organised and managed this information centrally, so that all eForms
+applications can share it.</p>
+</div>
+<div class="paragraph">
+<p>The result of this work became the content of the folder <code>/translations</code> of the eForms SDK. The translations are
+organised in a simple way:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Every kind of part of the eForms SDK has labels. These kinds of parts are called <strong><em>asset types</em></strong>.</p>
+</li>
+<li>
+<p>Every asset type has one or more labels, from a fixed set of labels called <strong><em>label types</em></strong>. Every <strong><em>asset type</em></strong>
+has a <strong><em>name</em></strong>, a <strong><em>description</em></strong> and a <strong><em>hint</em></strong> label. Some additional label types cover special cases.</p>
+</li>
+<li>
+<p>Each label has an identifier. These identifiers are designed so that a developer can work out the identifier of any
+label that they need.<br></p>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>For example, to find the description of a specific <strong><em>field</em></strong>, you build the label identifier from the <strong><em>asset
+type</em></strong>, the <strong><em>label type</em></strong> and the <strong><em>asset identifier</em></strong>. For the description of a field, the <strong><em>asset type</em></strong> is
+<code>field</code>, the <strong><em>label type</em></strong> is <code>description</code>, and the <strong><em>asset identifier</em></strong> is the identifier of the <strong><em>field</em></strong>.</p>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p>Each label has a text translated into all the official languages of the EU. With the label identifier and the
+language identifier, you can find and reuse any label of the eForms SDK.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>To find out more about the translations of procurement labels, see
+<a href="../../latest/translations/index.html" class="xref page">Procurement labels and translations</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_examples"><a class="anchor" href="#_examples"></a>Examples</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Example notices, often used as test data, are very helpful during development. During its own implementation, the
+Publications Office found it difficult to obtain them. The folder <code>/examples</code> of the SDK shares examples of XML files
+of eForms notices, which the Publications Office also uses in its tests. The Publications Office adds more examples
+to the SDK as it creates more XML files of notices.</p>
+</div>
+<div class="paragraph">
+<p>The folder <code>/examples/notices</code> also contains some XML files of notices that are invalid on purpose, and fail
+validation by the Central Validation Service (TED CVS). These examples show errors, and come with the matching TED CVS
+validation reports, in the folder <code>/examples/reports</code>.</p>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+If you have other examples that you think others can benefit from, you are welcome to share them, so that the
+Publications Office can distribute them in future releases of the SDK. Submit them for review and inclusion in the
+SDK through GitHub pull requests.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_eforms_sdk_versions"><a class="anchor" href="#_eforms_sdk_versions"></a>eForms SDK versions</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The way in which the eForms SDK numbers its versions is at the core of the management, maintenance and evolution of
+the eForms specification. It is so important because it gives a framework both to channel change and to manage it.</p>
+</div>
+<div class="paragraph">
+<p>The basic idea of the version numbers of the SDK is that all changes fall into one of the following three
+categories:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Changes that require adaptations in applications driven by metadata.</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Shown by a change of the <strong><em>major</em></strong> version number of the SDK.</p>
+</li>
+<li>
+<p>Impact: all applications.</p>
+</li>
+<li>
+<p>Handling: a new version of your application adds support for the new SDK.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Changes that affect the results of notice validation.</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Shown by a change of the <strong><em>minor</em></strong> version number of the SDK.</p>
+</li>
+<li>
+<p>Impact: none for applications driven by metadata.</p>
+</li>
+<li>
+<p>Handling: added as a new, separate version to the SDK versions available to the application.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>All other changes.</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Shown by a change of the <strong><em>revision</em></strong> (<em>patch</em>) number of the SDK.</p>
+</li>
+<li>
+<p>Impact: none for applications driven by metadata.</p>
+</li>
+<li>
+<p>Handling: replaces the previous revision.</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+Make sure that you read the page <a href="../../../eforms-common/versioning/index.html" class="xref page"><strong>eForms SDK Versioning</strong></a> to understand how
+the versions of the SDK work.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_how_the_publications_office_builds_and_maintains_the_sdk"><a class="anchor" href="#_how_the_publications_office_builds_and_maintains_the_sdk"></a>How the Publications Office builds and maintains the SDK</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The Publications Office does not maintain the eForms metadata of the SDK in the text formats in which it distributes
+them. It stores, organises and maintains all eForms metadata in a relational database. A web application, "eForms
+Metadata Management", serves to maintain the metadata and prepare future releases.</p>
+</div>
+<div class="paragraph">
+<p>When a new release of the SDK is ready, a dedicated application reads the metadata from the eForms metadata
+database, converts it into the text formats of the SDK, and packages it for distribution. The release process is not
+fully automatic, but it is well organised: people check it, but do not change the data by hand.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+The file formats of the eForms metadata come from the practical needs of the applications of the Publications
+Office. Today, JSON and XML are the main file formats of the SDK. If you need other file formats, such as YAML, or
+have suggestions for improvements, please share them in the
+<a href="https://github.com/OP-TED/eForms-SDK/discussions/categories/ideas">eForms SDK Discussions</a> on GitHub.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+</article>
+    <div id="widgetContainer">
+      <article class="widget">
+<div class="widget-title">
+    <p>Access other sites in the TED family</p>
+  </div>
+  <div class="links">
+    <a href="https://enotices2.ted.europa.eu/" target="_blank">eNotices2</a>
+    <a href="https://developer.ted.europa.eu/" target="_blank">TED Developer Portal</a>
+    <a href="https://ted.europa.eu/" target="_blank">TED Website</a>
+  </div>
+</article>
+    </div>
+  </div>
+</main>
+
+<script>
+  // Get the current URL
+  var url = window.location.href;
+
+  // Check if the URL ends with 'home/index.html'
+  if (!url.endsWith('/home/index.html')) {
+    // If it doesn't, hide the widget
+    document.getElementById('widgetContainer').style.display = 'none';
+  }
+</script></div>
+<script src="../../../_/js/site.js"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script src="../../../_/js/vendor/docsearch-2.6.3.js"></script>
+<script src="../../../_/js/vendor/search-algolia.js" id="search-script" data-api-key="7bd6f4bbe2cb3188cd99f1625cb00f75" data-api-id="BE8MR7O2G7" data-index-name="ted-docs-idx"></script>
+<!-- Cookie Consent Kit -->
+  <script type="application/json">
+    {
+      "utility" : "cck",
+      "url": {
+        "en": "https://ted.europa.eu/en/cookie-choice",
+        "fr": "https://ted.europa.eu/fr/cookie-choice"
+      },
+      "appendix": {
+        "en": "We use cookies to improve your experience and analyze our traffic.",
+        "fr": "Nous utilisons des cookies pour améliorer votre expérience et analyser notre trafic."
+      },
+      "target": true
+    }
+    </script>
+    
+  <!-- Cookie Consent Kit -->
+  <script>
+    window.addEventListener("cck_all_accepted", function () {
+      var consentAccepted = {consents: {analytics: {status: 1}}};
+      ppms.cm.api('setComplianceSettings', consentAccepted, function (new_consent) { });
+    });
+    window.addEventListener("cck_technical_accepted", function () {
+      var consentRejected = {consents: {analytics: {status: 0}}};
+      ppms.cm.api('setComplianceSettings', consentRejected, function (new_consent) { });
+    });
+  </script>
+<div class="footer">
+    <div class="three-columns">
+
+        <div class="col-md-12 col-lg-4">
+            <div class="ls-footer-logo-DD"><a href="https://docs.ted.europa.eu/home/index.html"><img
+                        alt="TED Developer Docs" class="ls-op" src="../../../_/img/ted-logo-footer2.png"
+                        height="48" /></a></div>
+            <span class="ted-footer__title ted-footer__title--main"></span>
+            <div class="ted-footer__rich-text">
+                <p>This website is managed by:
+                    <u>
+                        <a href="https://op.europa.eu/en/home" target="_blank">Publications Office of the European
+                            Union</a>
+                    </u>
+                </p>
+
+            </div>
+        </div>
+
+        <div class="col-md-12 col-lg-4">
+
+            <h3 class="ted-footer__title">Need Help?</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/en/help-page">Help</a></li>
+                <li class="li-footer"><a href="https://ted.europa.eu/en/contact">Contact the TED Helpdesk</a></li>
+            </ul>
+
+            <h3 class="ted-footer__title">Follow us</h3>
+            <ul class="ul-footer">
+                <li class="li-footer">
+                    <a href="https://x.com/EUPublications"> <img src="../../../_/img/twitter.svg"
+                            class="icon-footer" /><span>X/Twitter</span></a>
+                    <a href="https://www.youtube.com/playlist?list=PLT5rARDev_rkQdFimoHlpv2Och1H0uBLs"><img
+                            src="../../../_/img/youtube.svg" class="icon-footer-2nd" /><span>YouTube</span></a>
+                </li>
+            </ul>
+
+            <h3 class="ted-footer__title">Legal</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/en/legal-notice" target="_blank">Legal Notice</a>
+                </li>
+                <li class="li-footer"><a href="https://ted.europa.eu/en/cookie-choice" target="_blank">Cookies</a>
+                </li>
+                <li class="li-footer"><a
+                        href="https://ted.europa.eu/en/accessibility"
+                        target="_blank">Accessibility</a>
+                </li>
+            </ul>
+
+        </div>
+
+        <div class="col-md-12 col-lg-4">
+
+            <h3 class="ted-footer__title">About us</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/">About TED</a></li>
+            </ul>
+
+            <h3 class="ted-footer__title">Other services</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/TED/main/HomePage.do">EU tenders</a></li>
+                <li class="li-footer"><a href="https://data.europa.eu/en">European data</a></li>
+                <li class="li-footer"><a href="https://op.europa.eu/en/web/eu-vocabularies">EU vocabularies</a></li>
+                <li class="li-footer"><a href="https://cordis.europa.eu/">EU research results</a></li>
+                <li class="li-footer"><a href="https://op.europa.eu/en/web/who-is-who">EU Whoiswho</a></li>
+                <li class="li-footer"><a href="https://op.europa.eu/en/web/librarians-corner">EU publications</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="three-columns">
+        <div class="col-md-12 col-lg-4">
+            <!--<h2 class="sr-only" id="section-title-op">Publications Office of the European Union</h2> -->
+
+            <div class="ls-footer-logo"><a aria-labelledby="section-title-op" href="/"><img alt="European Union"
+                        class="ls-op" /></a></div>
+            <span class="ted-footer__title ted-footer__title--main"></span>
+           
+            <div class="ted-footer__rich-text">
+                <p class="byline-footer">Discover more on <a class="ls-underline" href="https://europa.eu/en/home"><span
+                            style="word-break: keep-all; white-space: nowrap; text-decoration: underline!important">europa.eu</span></a>
+                </p>
+
+            </div>
+        </div>
+        <div class="col-md-12 col-lg-4">
+            <h3 class="ted-footer__title">Contact the EU</h3>
+
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="tel:0080067891011">Call us 00 800 6 7 8 9 10 11</a></li>
+                <li class="li-footer"><a href="https://european-union.europa.eu/contact-eu/call-us_en">Use other
+                        Telephone options</a></li>
+                <li class="li-footer"><a href="https://european-union.europa.eu/contact-eu/write-us_en">Write to us via
+                        our contact forms</a></li>
+                <li class="li-footer"><a href="https://european-union.europa.eu/contact-eu/meet-us_en">Meet us at one of
+                        the EU centres</a></li>
+
+            </ul>
+
+        </div>
+        <div class="col-md-12 col-lg-4">
+             <h3 class="ted-footer__title">Social Media</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a
+                        href="https://european-union.europa.eu/contact-eu/social-media-channels_en#/search"><i
+                            aria-hidden="true" class="gs-icon-twitter"></i>Search of EU social media channels</a></li>
+
+            </ul>
+            <h3 class="ted-footer__title">EU institutions and bodies</h3>
+
+            <ul class="ul-footer">
+                <li class="li-footer institutions"><a href="https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies/search-all-eu-institutions-and-bodies_en">Search all EU institutions and bodies</a></li>
+               
+            </ul>
+        </div>
+    </div>
+</div>  </body>
+</html>

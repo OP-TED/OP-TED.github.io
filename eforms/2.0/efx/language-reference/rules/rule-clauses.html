@@ -1,0 +1,2155 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Rules and rule clauses :: TED Developer Docs</title>
+    <meta name="generator" content="Antora 3.1.7">
+    <link rel="stylesheet" href="../../../../../_/css/site.css">
+    <link rel="stylesheet" href="../../../../../_/css/custom.css">
+    <link rel="stylesheet" href="../../../../../_/css/vendor/docsearch-2.6.3.css">
+        <link rel="apple-touch-icon" sizes="180x180" href="../../../../../_/img/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../../../../_/img/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../../../../_/img/icons/favicon-16x16.png">
+    <link rel="mask-icon" href="../../../../../_/img/icons/safari-pinned-tab.svg" color="#5bbad5">
+    <link rel="shortcut icon" href="../../../../../_/img/icons/favicon.ico">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="msapplication-config" content="../../../../../_/img/icons/browserconfig.xml">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="stylesheet" href="../../../../../_/css/custom.css">
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <meta content="IE=edge" http-equiv="X-UA-Compatible" />
+<meta name="google-site-verification" content="google8bce9cd167a02a39.html" />
+<script>var uiRootPath = '../../../../../_'</script>
+<script defer src="https://webtools.europa.eu/load.js" type="text/javascript"></script>  </head>
+  <body class="article">
+ <!-- Piwik PRO Tracking Code -->
+ <!-- followed the istructions bellow -->
+<!-- citnet.tech.ec.europa.eu/CITnet/jira/secure/attachment/3485014/OP_PiwikPRO_TED-docs-installation-CCK-web-analytics_v1.txt -->
+  <script type="text/javascript">
+    (function (window, document, dataLayerName, id) {
+      window[dataLayerName] = window[dataLayerName] || [], window[dataLayerName].push({start: (new Date).getTime(), event: "stg.start"});
+      var scripts = document.getElementsByTagName('script')[0], tags = document.createElement('script');
+      function stgCreateCookie(a, b, c) {var d = ""; if (c) {var e = new Date; e.setTime(e.getTime() + 24 * c * 60 * 60 * 1e3), d = "; expires=" + e.toUTCString(); f = "; SameSite=Strict"} document.cookie = a + "=" + b + d + f + "; path=/"}
+      var isStgDebug = (window.location.href.match("stg_debug") || document.cookie.match("stg_debug")) && !window.location.href.match("stg_disable_debug"); stgCreateCookie("stg_debug", isStgDebug ? 1 : "", isStgDebug ? 14 : -1);
+      var qP = []; dataLayerName !== "dataLayer" && qP.push("data_layer_name=" + dataLayerName), isStgDebug && qP.push("stg_debug"); var qPString = qP.length > 0 ? ("?" + qP.join("&")) : "";
+      tags.async = !0, tags.src = "https://analytics.webanalytics.op.europa.eu/containers/" + id + ".js" + qPString, scripts.parentNode.insertBefore(tags, scripts);
+      !function (a, n, i) {a[n] = a[n] || {}; for (var c = 0; c < i.length; c++)!function (i) {a[n][i] = a[n][i] || {}, a[n][i].api = a[n][i].api || function () {var a = [].slice.call(arguments, 0); "string" == typeof a[0] && window[dataLayerName].push({event: n + "." + i + ":" + a[0], parameters: [].slice.call(arguments, 1)})}}(i[c])}(window, "ppms", ["tm", "cm"]);
+    })(window, document, 'dataLayer', '363c8269-fce7-42d6-88eb-0abc9e22ea96');
+  </script><script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js" crossorigin="anonymous"></script>
+<script defer src="https://europa.eu/webtools/load.js?globan=1110" type="text/javascript"></script>
+<div class="eu-flag">
+    <nav class="navbar-scrollable">
+        <div class="navbar-brand">
+
+            <div class="eu-emblem" style="display: inline-block;">
+                <!-- flag and logo-->
+                <a href="https://european-union.europa.eu/index_en" target="_blank">
+                    <div class="eu-emblem-std-en"><span></span>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+        <div class="sep-frame">
+            <div class="rect-grey"></div>
+        </div>
+    </nav>
+
+</div>
+
+<div class="eu-tenders">
+    <nav class="navbar">
+        <div class="text-eu-tenders">
+            <a href="https://ted.europa.eu/en/" target="_blank">EU tenders</a>
+        </div>
+        <div id="topbar-nav" class="navbar-menu">
+
+            <div class="text-eu-subtext-text">
+                <a href="https://docs.ted.europa.eu">TED Developer Docs</a>
+            </div>
+            <div class="text-eu-subtext-label">
+                <a href="https://docs.ted.europa.eu">Documentation for TED developers and eSenders</a>
+            </div>
+            <div class="navbar-end">
+                <div class="navbar-item search">
+                    <input id="search-input" type="text" placeholder="Search docs">
+                </div>
+            </div>
+        </div>
+    </nav>
+</div>
+<div class="body">
+<div class="nav-container" data-component="eforms" data-version="2.0">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../../../index.html">eForms SDK</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/FAQ/index.html">Frequently Asked Questions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/preview/index.html">Preview Environment</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/roadmap/index.html">SDK Roadmap</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/active-versions/index.html">Active SDK Versions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/versioning/index.html">SDK Versioning</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>General Reference</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../../schema/index.html">eForms Specification</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/introduction.html">Introduction</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/documents-forms-and-notices.html">Documents, forms &amp; notices</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/notice-content.html">Notice content</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Elements</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../schema/schemas.html">Schemas</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../schema/notices-xml-structure.html">Notices XML structure</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../schema/notice-information.html">Notice information</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../schema/procedure-lot-part-information.html">Procedure, Group of Lots, Lot &amp; Part related information</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../schema/competition-results.html">Competition Results</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../schema/parties.html">Parties</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/change-notice.html">Change notice</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/contract-modification-notice.html">Contract Modification Notice</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/withheld-publication.html">Withheld publication of information</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/codelists-and-fields.html">Codelists and Fields</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/identifiers.html">Identifiers</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/acronyms-and-abbreviations.html">Acronyms &amp; abbreviations</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/terms-and-definitions.html">Terms &amp; definitions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/other-resources.html">Other Resources</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../../reference/index.html">Metadata Reference</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../reference/business-terms/index.html">Business Terms</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../reference/business-rules/index.html">Business Rules</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../reference/code-lists/index.html">Codelists</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>SDK Contents</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../../fields/index.html">Field metadata</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../fields/xml-structure.html">XML Structure</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../codelists/index.html">Codelists</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../notice-types/index.html">Notice Types</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../viewer-templates/index.html">View Templates</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../translations/index.html">Translations</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../schemas/index.html">XML Schemas</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../schematrons/index.html">Schematron</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../efx-grammar.html">EFX grammar</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>EFX</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../index.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../index.html">Language Reference</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Foundations</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../foundations/lexical-structure.html">Lexical structure</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../foundations/notice-data.html">Notice data</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../foundations/context.html">Context</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../foundations/data-types.html">Data types</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../foundations/typing.html">Typing</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Expressions</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../expressions/expression-forms.html">Expression forms</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../expressions/literals.html">Literals</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../expressions/references.html">References</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../expressions/variables.html">Variables</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../expressions/operators.html">Operators</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../expressions/conditional.html">Conditional expression</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../expressions/sequences.html">Sequences and iteration</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../expressions/function-calls.html">Function calls</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../expressions/regular-expressions.html">Regular expressions</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../functions/index.html">Built-in functions</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/conversion.html">Conversion functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/text.html">Text functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/numeric.html">Numeric functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/indicator.html">Indicator functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/date-time-duration.html">Date, time and duration functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/sequence.html">Sequence functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/template-only.html">Template-only functions</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Templates</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../templates/template-file.html">Template files</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../templates/declarations.html">Declarations</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../templates/sections.html">Sections</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../templates/template-lines.html">Template lines</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../templates/content.html">Template content</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Rules</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="rules-file.html">Rules files</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="declarations.html">Declarations</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="validation-stages.html">Validation stages</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="rule-sets.html">Rule-sets</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="3">
+    <a class="nav-link" href="rule-clauses.html">Rules and rule clauses</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Appendices</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../appendices/operator-precedence.html">Operator precedence</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../appendices/type-conversions.html">Type conversions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../appendices/syntax-summary.html">Syntax summary</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../appendices/keywords.html">Keywords</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../appendices/changes-from-efx-1.html">Changes from EFX-1</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../appendices/glossary.html">Glossary</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../appendices/index-of-terms.html">Index</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Developer Guide</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../guide/index.html">Start Here</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../guide/understanding-the-sdk.html">Understanding the SDK</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../guide/sdk-glossary.html">SDK glossary</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Working with the SDK</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../guide/notice-forms.html">Create the forms</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../guide/xml-generation.html">Generate XML</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../guide/visualisation.html">Visualise notices</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../guide/validation.html">Validate notices</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../guide/implementing-eforms-without-the-sdk.html">Working without the SDK</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Java Libraries</strong></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../../efx-toolkit/index.html">EFX Toolkit</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../efx-toolkit/getting-started.html">Getting started</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../efx-toolkit/which-translator.html">Choosing a translator</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Implementation guide</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/expression-model.html">The expression and markup model</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/implementing-script-generator.html">Implementing ScriptGenerator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/implementing-markup-generator.html">Implementing MarkupGenerator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/implementing-validator-generator.html">Implementing ValidatorGenerator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/using-symbol-resolver.html">Using the symbol resolver</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/wiring-and-running.html">Assembling and running a translator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/testing.html">Testing a translator</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../efx-toolkit/working-with-types.html">Working with EFX types</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Architecture</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/type-resolution.html">Type system internals</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/call-stack-architecture.html">Call stack architecture</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/symbol-resolver.html">Symbol resolver architecture</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/eforms-core/index.html">eForms Core Library</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Sample Applications</strong></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/notice-viewer/index.html">Notice Viewer (Java)</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/notice-editor/index.html">Notice Editor (Java)</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+      <div class="context">
+          <span class="title">eForms SDK</span>
+          <span class="version">2.0.0-alpha</span>
+      </div>
+  <ul class="components">
+      <li class="component is-current">
+        <a class="title" href="../../../../latest/index.html">eForms SDK</a>
+        <ul class="versions">
+            <li class="version is-current">
+              <a href="../../../index.html">2.0.0-alpha</a>
+            </li>
+            <li class="version is-latest">
+              <a href="../../../../latest/index.html">1.16</a>
+            </li>
+            <li class="version">
+              <a href="../../../../1.15/index.html">1.15</a>
+            </li>
+            <li class="version">
+              <a href="../../../../1.14/index.html">1.14</a>
+            </li>
+            <li class="version">
+              <a href="../../../../1.13/index.html">1.13</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../../../EPO/latest/index.html">eProcurement Ontology</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../../../EPO/latest/index.html">5.2.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/5.1/index.html">5.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/5/index.html">5.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/4.2/index.html">4.2.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/4.1/index.html">4.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/4/index.html">4.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/3.1/index.html">3.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/3.0.1/index.html">3.0.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/2.0.1/index.html">2.0.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/2.0.0/index.html">2.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/1.0.0/index.html">1.0.0</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../../../ESPD-EDM/latest/index.html">ESPD EDM</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../../../ESPD-EDM/latest/index.html">4.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/4.0.0/index.html">4.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/3.3.0/index.html">3.3.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/3.2.0/index.html">3.2.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/3.1.0/index.html">3.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/3.0.1/index.html">3.0.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/2.1.1/index.html">2.1.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/2.0.2/index.html">2.0.2</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/1.0.2/index.html">1.0.2</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../../../M2O/latest/index.html">Model2Owl Documentation</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../../../M2O/latest/index.html">3.1.0</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../../../api/latest/index.html">TED API</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../../../api/latest/index.html">3.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../api/2.0/index.html">2.0</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../../../ODS/latest/index.html">TED Open Data</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../../../ODS/latest/index.html">1.0</a>
+            </li>
+        </ul>
+      </li>
+  </ul>
+</div>    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../../../../../home/index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../../../index.html">eForms SDK</a></li>
+    <li><a href="../index.html">Language Reference</a></li>
+    <li>Rules</li>
+    <li><a href="rule-clauses.html">Rules and rule clauses</a></li>
+  </ul>
+</nav>
+<div class="page-versions">
+  <button class="version-menu-toggle" title="Show other versions of page">2.0.0-alpha</button>
+  <div class="version-menu">
+    <a class="version is-current" href="rule-clauses.html">2.0.0-alpha</a>
+    <a class="version is-missing" href="../../../../latest/index.html">1.16</a>
+    <a class="version is-missing" href="../../../../1.15/index.html">1.15</a>
+    <a class="version is-missing" href="../../../../1.14/index.html">1.14</a>
+    <a class="version is-missing" href="../../../../1.13/index.html">1.13</a>
+  </div>
+</div>
+</div>
+  <div class="content">
+    <aside class="toc sidebar" data-title="Contents" data-levels="1">
+  <div class="toc-menu"></div>
+</aside>
+    <article class="doc">
+<h1 class="page">Rules and rule clauses</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>A rule checks one condition on the notice, in the context of its rule-set. It is made of clauses that always come
+in the same order: an optional <code>WHEN</code> clause, an <code>ASSERT</code> or <code>REPORT</code> clause, the <code>AS</code>, <code>FOR</code> and <code>IN</code> clauses, and
+an optional <code>SCOPE</code> clause. The last rule of a rule-set can start with <code>OTHERWISE</code> instead of <code>WHEN</code>. This page
+describes the rule as a whole, and then each of its clauses.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="rul-rule"><a class="anchor" href="#rul-rule"></a>Rule</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A rule states a condition that the notice must meet, or a situation that the validation must report. It also gives
+the information needed to report a problem: its severity, the identifier of the rule, the field or node concerned,
+and the notice subtypes to which the rule applies.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>&lt;test&gt; AS &lt;severity&gt; &lt;rule-identifier&gt; FOR &lt;target&gt; IN &lt;notice-subtypes&gt;;
+&lt;test&gt; AS &lt;severity&gt; &lt;rule-identifier&gt; FOR &lt;target&gt; IN &lt;notice-subtypes&gt; SCOPE &lt;scope&gt;;</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;test&gt;</dt>
+<dd>
+<p>what the rule checks, in one of the following forms:</p>
+<div class="ulist">
+<ul>
+<li>
+<p><code>ASSERT &lt;condition&gt;</code> or <code>REPORT &lt;condition&gt;</code> (see
+<a href="#rul-assert-clause"><code>ASSERT</code> clause</a> and
+<a href="#rul-report-clause"><code>REPORT</code> clause</a>);</p>
+</li>
+<li>
+<p><code>WHEN &lt;precondition&gt; ASSERT &lt;condition&gt;</code> or <code>WHEN &lt;precondition&gt; REPORT &lt;condition&gt;</code> (see
+<a href="#rul-when-clause"><code>WHEN</code> clause</a>);</p>
+</li>
+<li>
+<p><code>OTHERWISE ASSERT &lt;condition&gt;</code> or <code>OTHERWISE REPORT &lt;condition&gt;</code>, for the last rule of a rule-set (see
+<a href="#rul-otherwise-clause"><code>OTHERWISE</code> clause</a>).</p>
+</li>
+</ul>
+</div>
+</dd>
+<dt class="hdlist1">&lt;severity&gt;, &lt;rule-identifier&gt;</dt>
+<dd>
+<p>the severity of the findings and the identifier of the rule (see
+<a href="#rul-as-clause"><code>AS</code> clause</a>).</p>
+</dd>
+<dt class="hdlist1">&lt;target&gt;</dt>
+<dd>
+<p>the field or node that the rule validates (see
+<a href="#rul-for-clause"><code>FOR</code> clause</a>).</p>
+</dd>
+<dt class="hdlist1">&lt;notice-subtypes&gt;</dt>
+<dd>
+<p>the notice subtypes to which the rule applies (see
+<a href="#rul-in-clause"><code>IN</code> clause</a>).</p>
+</dd>
+<dt class="hdlist1">&lt;scope&gt;</dt>
+<dd>
+<p>optional. The kind of validation to which the rule is limited, and a flag (see
+<a href="#rul-scope-clause"><code>SCOPE</code> clause</a>).</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>The validation evaluates a rule for each occurrence that the context of its rule-set matches, in the notices whose
+subtype is listed in its <code>IN</code> clause. When a rule finds a problem, the validation records a <em>finding</em>. A finding is
+an entry of the validation report. It gives the identifier of the rule, its severity, its message, its target, and
+the place in the notice where the validation found the problem.</p>
+</div>
+<div class="paragraph">
+<p>Whether a rule finds a problem depends on its test:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>With <code>ASSERT</code>, the condition must be true. The validation records a finding when it is false.</p>
+</li>
+<li>
+<p>With <code>REPORT</code>, the validation records a finding when the condition is true.</p>
+</li>
+<li>
+<p>With a <code>WHEN</code> clause, the rule applies only to the occurrences for which the precondition is true.</p>
+</li>
+<li>
+<p>With <code>OTHERWISE</code>, the rule applies only to the occurrences for which none of the preconditions of the rule-set is
+true.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The message of a finding is the label <code>rule|text|&lt;rule-identifier&gt;</code> (see
+<a href="#rul-as-clause"><code>AS</code> clause</a>).</p>
+</div>
+<div class="paragraph">
+<p>The clauses of a rule must come in the order shown. The rule ends with a semicolon, after its <code>IN</code> clause or its
+<code>SCOPE</code> clause. You can choose line breaks and indentation between the clauses freely, and write a comment after any
+clause. The SDK writes each clause on a line of its own.</p>
+</div>
+<div class="paragraph">
+<p><strong>Restrictions</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>You must write the <code>AS</code>, <code>FOR</code> and <code>IN</code> clauses, and the semicolon that ends the rule.</p>
+</li>
+<li>
+<p>The condition and the precondition must be expressions of type indicator.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-Root
+  ASSERT BT-00-EndDate &gt;= BT-00-StartDate
+    AS ERROR R-W1D-J2Y
+    FOR BT-00-EndDate
+    IN *;
+  WHEN BT-00-Indicator == TRUE
+    ASSERT BT-00-Number is present
+      AS ERROR R-M3C-U8N
+      FOR BT-00-Number
+      IN 1-5, E1
+      SCOPE @POST;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The first rule requires, in every notice, that the end date is not earlier than the start date. The second rule uses
+all the optional clauses. It requires a number when the indicator is true, in the notices of subtypes 1 to 5 and E1,
+and only in the validation of the complete notice.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-Root ASSERT BT-00-EndDate &gt;= BT-00-StartDate AS ERROR R-W1D-J2Y FOR BT-00-EndDate IN *;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The first rule of the previous example, written on one line.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="EFX-1"></i>
+</td>
+<td class="content">
+EFX-1 had no rules. The SDK provided the validation rules as Schematron files. The field metadata contained
+constraints, which combined an EFX-1 condition and an EFX-1 assertion with a severity, a message and a list of notice
+subtypes.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="rule-sets.html#rul-rule-set" class="xref page">Rule-set</a>,
+<a href="rule-sets.html#rul-with-clause" class="xref page"><code>WITH</code> clause</a>,
+<a href="rules-file.html#rul-rules-file" class="xref page">Rules file</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="rul-when-clause"><a class="anchor" href="#rul-when-clause"></a><code>WHEN</code> clause</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The <code>WHEN</code> clause makes a rule conditional: the rule applies only to the occurrences for which the precondition of
+the <code>WHEN</code> clause is true.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>WHEN &lt;precondition&gt; ASSERT &lt;condition&gt; &lt;other-clauses&gt;
+WHEN &lt;precondition&gt; REPORT &lt;condition&gt; &lt;other-clauses&gt;</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;precondition&gt;</dt>
+<dd>
+<p>an expression of type indicator.</p>
+</dd>
+<dt class="hdlist1">&lt;condition&gt;</dt>
+<dd>
+<p>the condition of the <code>ASSERT</code> or <code>REPORT</code> clause.</p>
+</dd>
+<dt class="hdlist1">&lt;other-clauses&gt;</dt>
+<dd>
+<p>the <code>AS</code>, <code>FOR</code> and <code>IN</code> clauses, optionally the <code>SCOPE</code> clause, and the semicolon that ends the
+rule (see <a href="#rul-rule">Rule</a>).</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>For each occurrence that the context matches, the validation evaluates the precondition first. When it is true,
+the validation checks the rule as if it had no <code>WHEN</code> clause. When it is false, the rule does not apply to the
+occurrence and records no finding, whatever the value of its condition.</p>
+</div>
+<div class="paragraph">
+<p>A <code>WHEN</code> clause belongs only to the rule that it starts. The conditional rules of a rule-set do not depend on each
+other. The validation evaluates each precondition on its own, and several conditional rules can apply to the same
+occurrence. They do not form a chain of alternatives. For a rule that applies when none of the preconditions is
+true, use <code>OTHERWISE</code> (see <a href="#rul-otherwise-clause"><code>OTHERWISE</code> clause</a>).</p>
+</div>
+<div class="paragraph">
+<p>The <code>IN</code> clause of a rule, not a precondition, gives the notice subtypes to which the rule applies (see
+<a href="#rul-in-clause"><code>IN</code> clause</a>).</p>
+</div>
+<div class="paragraph">
+<p><strong>Restrictions</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The precondition must be a single value of type indicator (see
+<a href="../foundations/typing.html#type-type-checking" class="xref page">Type checking</a>).</p>
+</li>
+<li>
+<p>A rule has at most one <code>WHEN</code> clause. To combine several conditions, use the logical operators (see
+<a href="../expressions/operators.html#expr-logical-operators" class="xref page">Logical operators</a>).</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-Root
+  WHEN BT-00-Indicator == TRUE
+    ASSERT BT-00-Number is present
+      AS ERROR R-S9L-R5K
+      FOR BT-00-Number
+      IN *;
+  WHEN BT-00-Indicator == FALSE
+    ASSERT BT-00-Number is not present
+      AS ERROR R-V4T-O7J
+      FOR BT-00-Number
+      IN *;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Two conditional rules: the number is required when the indicator is true, and forbidden when it is false.</p>
+</div>
+<div class="listingblock">
+<div class="title">From the SDK (<code>validation/stage-4m.efx</code>)</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-LotTender
+  WHEN OPT-321-Tender in $global-ten-clos-nw
+  ASSERT BT-193-Tender is not present
+    AS ERROR R-UX9-G3Z
+    FOR BT-193-Tender
+    IN 29-37,E4,E5;
+  WHEN not(OPT-321-Tender in $global-ten-clos-nw)
+  ASSERT BT-193-Tender is present
+    AS ERROR R-RXE-7FY
+    FOR BT-193-Tender
+    IN 30;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Two conditional rules whose preconditions use a stage variable. The SDK writes the <code>WHEN</code> clause on its own line,
+with the same indentation as the <code>ASSERT</code> clause.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="EFX-1"></i>
+</td>
+<td class="content">
+In EFX-1, the constraints of the field metadata could have a condition, written as a separate EFX-1 expression.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="#rul-otherwise-clause"><code>OTHERWISE</code> clause</a>,
+<a href="#rul-rule">Rule</a>,
+<a href="../templates/template-lines.html#tpl-conditional-display" class="xref page">Conditional display</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="rul-assert-clause"><a class="anchor" href="#rul-assert-clause"></a><code>ASSERT</code> clause</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The <code>ASSERT</code> clause states a condition that the notice must meet. The rule records a finding when the condition is
+false.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>ASSERT &lt;condition&gt;
+ASSERT &lt;semantic-assertion&gt;</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;condition&gt;</dt>
+<dd>
+<p>an expression of type indicator, which is true when the notice meets the rule.</p>
+</dd>
+<dt class="hdlist1">&lt;semantic-assertion&gt;</dt>
+<dd>
+<p>instead of a condition, a statement about the <code>FOR</code> target of the rule, such as
+<code>IS NOT EMPTY</code> (see
+<a href="#rul-semantic-assertion">Semantic assertion</a>).</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>For each occurrence to which the rule applies, the validation evaluates the condition in the context of that
+occurrence. When the condition is true, the notice meets the rule, and the validation records nothing. When it is
+false, the rule records a finding with the severity, identifier and target given by its other clauses.</p>
+</div>
+<div class="paragraph">
+<p>The condition can be any expression of type indicator: a comparison, a presence condition, a function call, a logical
+combination of these, and so on (see
+<a href="../expressions/operators.html#expr-comparison-operators" class="xref page">Comparison operators</a> and
+<a href="../expressions/operators.html#expr-presence" class="xref page">Presence</a>). It can call dynamic functions (see
+<a href="declarations.html#rul-dynamic-function-declaration" class="xref page">Dynamic function declaration</a>).</p>
+</div>
+<div class="paragraph">
+<p><strong>Restrictions</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The condition must be a single value of type indicator.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-Root
+  ASSERT BT-00-Text is present
+    AS ERROR R-K7P-M2Q
+    FOR BT-00-Text
+    IN *;
+  ASSERT BT-00-EndDate &gt;= BT-00-StartDate
+    AS ERROR R-W1D-J2Y
+    FOR BT-00-EndDate
+    IN *;
+  ASSERT BT-13-Text has no duplicates
+    AS WARNING R-E3F-L2G
+    FOR BT-13-Text
+    IN *;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Three rules: a field must be present, the end date must not be earlier than the start date, and the values of a
+repeatable field must all be different.</p>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="#rul-report-clause"><code>REPORT</code> clause</a>,
+<a href="#rul-rule">Rule</a>,
+<a href="../foundations/data-types.html#type-indicator" class="xref page">Indicator</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="rul-semantic-assertion"><a class="anchor" href="#rul-semantic-assertion"></a>Semantic assertion</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A semantic assertion states, in a few fixed words, what the rule requires of the field or node that it validates,
+such as "it is mandatory" or "its value has at most 100 characters". You write it after <code>ASSERT</code>, in the place of a
+condition.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>ASSERT IS NOT EMPTY
+ASSERT IS NOT PRESENT
+ASSERT NOT REPEATED
+ASSERT NOT MODIFIED VIA &lt;condition&gt;
+ASSERT NOT ADDED VIA &lt;condition&gt;
+ASSERT NOT REMOVED VIA &lt;condition&gt;
+ASSERT OCCURS &lt;comparison-operator&gt; &lt;integer&gt;
+ASSERT OCCURS BETWEEN &lt;integer&gt; AND &lt;integer&gt;
+ASSERT LENGTH &lt;comparison-operator&gt; &lt;integer&gt;
+ASSERT LENGTH BETWEEN &lt;integer&gt; AND &lt;integer&gt;
+ASSERT VALUE &lt;comparison-operator&gt; &lt;number&gt;
+ASSERT VALUE BETWEEN &lt;number&gt; AND &lt;number&gt;
+ASSERT IN [...&lt;codelist-identifier&gt;]
+ASSERT LIKE '&lt;pattern&gt;'</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;comparison-operator&gt;</dt>
+<dd>
+<p><code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code> or <code>&gt;=</code> (see
+<a href="../expressions/operators.html#expr-comparison-operators" class="xref page">Comparison operators</a>).</p>
+</dd>
+<dt class="hdlist1">&lt;integer&gt;</dt>
+<dd>
+<p>a whole number written with digits, such as <code>2</code> or <code>100</code>.</p>
+</dd>
+<dt class="hdlist1">&lt;number&gt;</dt>
+<dd>
+<p>a number literal, such as <code>0</code>, <code>-5</code> or <code>9999.99</code> (see
+<a href="../expressions/literals.html#expr-number-literal" class="xref page">Number literal</a>).</p>
+</dd>
+<dt class="hdlist1">&lt;codelist-identifier&gt;</dt>
+<dd>
+<p>the identifier of a codelist (see
+<a href="../expressions/references.html#expr-codelist-reference" class="xref page">Codelist reference</a>).</p>
+</dd>
+<dt class="hdlist1">&lt;pattern&gt;</dt>
+<dd>
+<p>a regular expression (see
+<a href="../expressions/regular-expressions.html" class="xref page">Regular expressions</a>).</p>
+</dd>
+<dt class="hdlist1">&lt;condition&gt;</dt>
+<dd>
+<p>an expression of type indicator: the check that the validation runs.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p><strong>Why semantic assertions exist.</strong> The condition of an ordinary <code>ASSERT</code> is an expression that the validation
+evaluates on its own. It can refer to any fields, and it does not have to concern the <code>FOR</code> target of the rule, which
+only shows where to report a finding. <code>ASSERT BT-00-EndDate &gt;= BT-00-StartDate … FOR BT-00-EndDate</code> is true or
+false, but it does not state what the rule requires of the end date. So an application in which a user fills in a
+notice, such as a form in a browser, cannot tell what the condition means for the field that it displays.</p>
+</div>
+<div class="paragraph">
+<p>A semantic assertion, on the other hand, always concerns the target itself. It states the value of one property of
+the form field in which the user enters the target, such as "mandatory", "forbidden", "at most 100 characters" or
+"one of the codes of this codelist". When the rule has a <code>WHEN</code> clause, that value depends on its condition. For
+example, <code>WHEN BT-00-Indicator == TRUE ASSERT IS NOT EMPTY … FOR BT-00-Text</code> tells the application that the form
+field of <code>BT-00-Text</code> is mandatory whenever the indicator is true.</p>
+</div>
+<div class="paragraph">
+<p>The application can then set up its form fields, and adapt them as the user fills in the form. It marks the field as
+mandatory, limits the number of characters that the user can type, or offers only the codes of the codelist. In this
+way, the application prevents mistakes while the user enters the data, instead of reporting them after the user
+submits the notice.</p>
+</div>
+<div class="paragraph">
+<p>The validation checks a semantic assertion as it checks any other rule, so a notice that does not meet it still
+receives a finding. You could reach the same validation result with an ordinary condition, such as
+<code>BT-00-Text is present</code> instead of <code>IS NOT EMPTY</code>. What a semantic assertion adds is that the application can prevent
+the mistake before the notice is validated.</p>
+</div>
+<div class="paragraph">
+<p>A semantic assertion applies to the <code>FOR</code> target of its rule, read from the context of the rule (see
+<a href="#rul-for-clause"><code>FOR</code> clause</a>). It names no field or node of its
+own. It means:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Semantic assertion</th>
+<th class="tableblock halign-left valign-top">The target …</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>IS NOT EMPTY</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">is mandatory: it must be in the notice.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>IS NOT PRESENT</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">is forbidden: it must not be in the notice.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>NOT REPEATED</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">appears at most once.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>NOT MODIFIED VIA &lt;condition&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">keeps the value it had in an earlier notice, such as the notice that this one changes.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>NOT ADDED VIA &lt;condition&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">has no occurrence that an earlier notice did not have.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>NOT REMOVED VIA &lt;condition&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">keeps every occurrence that an earlier notice had.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OCCURS …</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">appears a number of times that meets the comparison, or is between the two numbers.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LENGTH …</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">has a value whose number of characters meets the comparison, or is between the two numbers.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>VALUE …</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">has a numeric value that meets the comparison, or is between the two numbers.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>IN [...&lt;codelist-identifier&gt;]</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">has a value that is one of the codes of the codelist. EFX first converts a value that is not a text to text, as the
+function <code>text</code> does.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LIKE '&lt;pattern&gt;'</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">has a value that matches the pattern, as it is written in the notice (also when the field is a number or a date).</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>With <code>BETWEEN</code>, both numbers are included: <code>LENGTH BETWEEN 2 AND 100</code> accepts 2 and 100 characters. The first number
+is the lower limit, and the second the upper limit. When they are equal, <code>BETWEEN</code> requires exactly that number:
+<code>OCCURS BETWEEN 2 AND 2</code> means that the target appears exactly twice.</p>
+</div>
+<div class="paragraph">
+<p><code>NOT MODIFIED</code>, <code>NOT ADDED</code> and <code>NOT REMOVED</code> compare the notice with an earlier one, which the rule cannot read
+directly. So <code>VIA</code> follows them, with the condition that the validation checks. This is usually a call of a dynamic
+function that asks an external service (see
+<a href="declarations.html#rul-dynamic-function-declaration" class="xref page">Dynamic function declaration</a>).
+The application in which the user fills in the notice uses the semantic assertion, and the <code>WHEN</code> clause of the rule,
+to know when the target cannot change. It does not need the condition after <code>VIA</code>. The translator accepts any
+condition of type indicator after <code>VIA</code>, and does not check that the condition calls a dynamic function.</p>
+</div>
+<div class="paragraph">
+<p>You can combine a semantic assertion with a <code>WHEN</code> clause, and write it after <code>OTHERWISE ASSERT</code>. So you write a field
+that is mandatory under a condition and forbidden otherwise as a pair of rules, which the application reads together
+(see the last example).</p>
+</div>
+<div class="paragraph">
+<p>The words of semantic assertions are keywords, which you write in upper case: <code>IS</code>, <code>NOT</code>, <code>EMPTY</code>, <code>PRESENT</code>,
+<code>REPEATED</code>, <code>MODIFIED</code>, <code>ADDED</code>, <code>REMOVED</code>, <code>VIA</code>, <code>OCCURS</code>, <code>LENGTH</code>, <code>VALUE</code>, <code>BETWEEN</code>, <code>AND</code> and <code>LIKE</code>.</p>
+</div>
+<div class="paragraph">
+<p><strong>Restrictions</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>You can write a semantic assertion only after <code>ASSERT</code> or <code>OTHERWISE ASSERT</code>. <code>REPORT IS NOT EMPTY</code> is an error.</p>
+</li>
+<li>
+<p>A semantic assertion is the whole clause: it cannot be combined with an expression, as in
+<code>ASSERT IS NOT EMPTY and BT-00-Number &gt; 0</code>.</p>
+</li>
+<li>
+<p><code>NOT MODIFIED</code>, <code>NOT ADDED</code> and <code>NOT REMOVED</code> must be followed by <code>VIA</code> and a condition.</p>
+</li>
+<li>
+<p>After <code>OCCURS</code> and <code>LENGTH</code>, the numbers are whole numbers: <code>OCCURS &gt;= 1.5</code> is an error. After <code>VALUE</code>, the numbers
+are number literals: <code>VALUE &gt;= 2020-01-01Z</code> is an error.</p>
+</li>
+<li>
+<p>With <code>BETWEEN</code>, the first number cannot be greater than the second. <code>LENGTH BETWEEN 9 AND 2</code> is an error, because
+no value could ever meet it. The translator compares the numbers by their value, however you write them, so
+<code>VALUE BETWEEN 1.0 AND .5</code> is an error too.</p>
+</li>
+<li>
+<p>The target must have a type that the semantic assertion accepts: <code>LENGTH</code> needs a field of type text (also a code,
+a URL or an identifier), and <code>VALUE</code> a field of type number (also an integer, an amount or a measure). <code>VALUE &gt;= 0</code>
+for a text, date or duration field, and <code>LENGTH &lt;= 3</code> for a number field, are errors.</p>
+</li>
+<li>
+<p><code>LENGTH</code>, <code>VALUE</code>, <code>IN</code> and <code>LIKE</code> need a target that has one value in the context of the rule: a node, or a
+repeatable field read from a parent context, is an error, as in <code>WITH ND-Root ASSERT LENGTH &lt;= 3 … FOR
+BT-00-Repeatable-Text</code>. A multilingual field has one value for each language, so it counts as several values.
+Write the rule with the field as its context, as in <code>WITH BT-00-Text-Multilingual ASSERT LENGTH &lt;= 100 …</code>.
+<code>IS NOT EMPTY</code>, <code>IS NOT PRESENT</code>, <code>NOT REPEATED</code> and <code>OCCURS</code> accept any field or node.</p>
+</li>
+<li>
+<p>The pattern of <code>LIKE</code> follows the rules of
+<a href="../expressions/regular-expressions.html" class="xref page">regular expressions in EFX</a>.</p>
+</li>
+<li>
+<p>You write the keywords in upper case: <code>ASSERT is not empty</code> is an error.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-Root
+  ASSERT IS NOT EMPTY AS ERROR R-K7P-M2Q FOR BT-00-Text IN *;
+  ASSERT LENGTH &lt;= 100 AS ERROR R-W1D-J2Y FOR BT-00-Text IN *;
+  ASSERT LIKE '^[0-9]+$' AS WARNING R-E3F-L2G FOR BT-00-Text IN *;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Three rules on the same field: it is mandatory, it has at most 100 characters, and it contains digits only.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-Root
+  ASSERT OCCURS BETWEEN 1 AND 3 AS ERROR R-K7P-M2Q FOR BT-00-Repeatable-Text IN *;
+  ASSERT VALUE BETWEEN 0.5 AND 9999 AS ERROR R-W1D-J2Y FOR BT-00-Number IN *;
+  ASSERT IN [...accessibility] AS ERROR R-E3F-L2G FOR BT-00-Code IN *;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A repeatable field that appears one to three times, a number between 0.5 and 9999, and a code of a codelist.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-Root
+  WHEN BT-00-Indicator == TRUE ASSERT IS NOT EMPTY AS ERROR R-K7P-M2Q FOR BT-00-Text IN *;
+  OTHERWISE ASSERT IS NOT PRESENT AS ERROR R-K7P-M2R FOR BT-00-Text IN *;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A field that is mandatory when the indicator is true, and forbidden otherwise.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">ENDPOINT "default" AT "https://api.example.org/eforms";
+LET dynamic:?is-unchanged(text:$id) CALL API;
+---- STAGE 5 ----
+WITH ND-Root
+  ASSERT NOT MODIFIED VIA ?is-unchanged(BT-00-Text)
+    AS ERROR R-D4K-P9M
+    FOR BT-00-Text
+    IN *;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A field whose value cannot change. The validation checks this with a call to the dynamic function
+<code>?is-unchanged</code>.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="EFX-1"></i>
+</td>
+<td class="content">
+Semantic assertions are new in EFX-2.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="#rul-assert-clause"><code>ASSERT</code> clause</a>,
+<a href="#rul-otherwise-clause"><code>OTHERWISE</code> clause</a>,
+<a href="#rul-for-clause"><code>FOR</code> clause</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="rul-report-clause"><a class="anchor" href="#rul-report-clause"></a><code>REPORT</code> clause</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The <code>REPORT</code> clause states a situation that the validation must report. The rule records a finding when the
+condition is true.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>REPORT &lt;condition&gt;</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;condition&gt;</dt>
+<dd>
+<p>an expression of type indicator, which is true when the situation to report occurs.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>For each occurrence to which the rule applies, the validation evaluates the condition in the context of that
+occurrence. When the condition is true, the rule records a finding with the severity, identifier and target given by
+its other clauses. When it is false, the validation records nothing.</p>
+</div>
+<div class="paragraph">
+<p><code>REPORT</code> is the opposite of <code>ASSERT</code>: a rule <code>REPORT &lt;condition&gt;</code> records the same findings as a rule
+<code>ASSERT not(&lt;condition&gt;)</code>. Choose the form that states the requirement most directly: <code>ASSERT</code> states what must be
+true, and <code>REPORT</code> states what the validation must point out. You often combine <code>REPORT</code> with the severity <code>WARNING</code>
+or <code>INFO</code>, to draw attention to unusual data without making the notice fail validation.</p>
+</div>
+<div class="paragraph">
+<p>With a <code>WHEN</code> clause, a rule <code>WHEN &lt;precondition&gt; REPORT &lt;condition&gt;</code> records a finding when both the precondition and
+the condition are true.</p>
+</div>
+<div class="paragraph">
+<p><strong>Restrictions</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The condition must be a single value of type indicator.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-Root
+  REPORT BT-00-Number &gt; 1000000
+    AS WARNING R-A8Q-H3W
+    FOR BT-00-Number
+    IN *;
+  REPORT BT-00-EndDate &lt; BT-00-StartDate
+    AS ERROR R-P9C-W5Y
+    FOR BT-00-EndDate
+    IN *;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The first rule gives a warning for an unusually large number. The second rule reports an error when the end date is
+earlier than the start date.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-Root
+  WHEN BT-00-Indicator == TRUE
+    REPORT BT-00-Number is not present
+      AS WARNING R-P9C-W5Z
+      FOR BT-00-Number
+      IN *;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A warning when the indicator is true and the number is missing.</p>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="#rul-assert-clause"><code>ASSERT</code> clause</a>,
+<a href="#rul-as-clause"><code>AS</code> clause</a>,
+<a href="../functions/indicator.html#fn-not" class="xref page">not</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="rul-otherwise-clause"><a class="anchor" href="#rul-otherwise-clause"></a><code>OTHERWISE</code> clause</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><code>OTHERWISE</code> starts a fallback rule: the last rule of a rule-set whose other rules all have a <code>WHEN</code> clause. The
+fallback rule applies to the occurrences for which none of the preconditions of the rule-set is true.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>OTHERWISE ASSERT &lt;condition&gt; &lt;other-clauses&gt;
+OTHERWISE ASSERT &lt;semantic-assertion&gt; &lt;other-clauses&gt;
+OTHERWISE REPORT &lt;condition&gt; &lt;other-clauses&gt;</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;condition&gt;</dt>
+<dd>
+<p>the condition of the <code>ASSERT</code> or <code>REPORT</code> clause.</p>
+</dd>
+<dt class="hdlist1">&lt;semantic-assertion&gt;</dt>
+<dd>
+<p>after <code>OTHERWISE ASSERT</code>, a semantic assertion can take the place of the condition (see
+<a href="#rul-semantic-assertion">Semantic assertion</a>).</p>
+</dd>
+<dt class="hdlist1">&lt;other-clauses&gt;</dt>
+<dd>
+<p>the <code>AS</code>, <code>FOR</code> and <code>IN</code> clauses, optionally the <code>SCOPE</code> clause, and the semicolon that ends the
+rule (see <a href="#rul-rule">Rule</a>).</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>For each occurrence that the context matches, the fallback rule applies when the preconditions of all the
+conditional rules of the rule-set are false for that occurrence. The validation then checks it like a rule without a
+<code>WHEN</code> clause. When at least one precondition is true, the fallback rule does not apply.</p>
+</div>
+<div class="paragraph">
+<p>The preconditions of all the conditional rules of the rule-set count. This includes the preconditions of rules whose
+<code>IN</code> clause does not include the subtype of the notice under validation. The fallback rule has its own <code>AS</code>, <code>FOR</code>,
+<code>IN</code> and <code>SCOPE</code> clauses.</p>
+</div>
+<div class="paragraph">
+<p>You can put spaces and line breaks between <code>OTHERWISE</code> and the <code>ASSERT</code> or <code>REPORT</code> keyword that follows it, but not
+a comment. You write these keywords in upper case.</p>
+</div>
+<div class="paragraph">
+<p><strong>Restrictions</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>A fallback rule is allowed only in a rule-set in which every other rule has a <code>WHEN</code> clause.</p>
+</li>
+<li>
+<p>A rule-set has at most one fallback rule, and it is the last rule of the rule-set.</p>
+</li>
+<li>
+<p>No comment can appear between <code>OTHERWISE</code> and the <code>ASSERT</code> or <code>REPORT</code> keyword that follows it.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-Root
+  WHEN BT-00-Code == 'code1'
+    ASSERT BT-00-Number &gt; 0
+      AS ERROR R-G2M-X6D
+      FOR BT-00-Number
+      IN *;
+  WHEN BT-00-Code == 'code2'
+    ASSERT BT-00-Number == 0
+      AS ERROR R-J5B-Y9S
+      FOR BT-00-Number
+      IN *;
+  OTHERWISE ASSERT BT-00-Number is not present
+    AS ERROR R-C1V-Z4H
+    FOR BT-00-Number
+    IN *;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>When the code is <code>code1</code>, the number must be positive. When it is <code>code2</code>, the number must be zero. In all other
+cases, the number must be absent.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-RepeatableNode
+  WHEN BT-00-Number-In-Repeatable-Node &gt; 100
+    ASSERT BT-00-Text-In-Repeatable-Node is present
+      AS ERROR R-T6N-K8R
+      FOR BT-00-Text-In-Repeatable-Node
+      IN 1-5;
+  OTHERWISE
+    ASSERT BT-00-Date-In-Repeatable-Node is present
+      AS WARNING R-E3F-L2G
+      FOR BT-00-Date-In-Repeatable-Node
+      IN *;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>OTHERWISE</code> on a line of its own. In a notice of subtype 9, the validation does not check the conditional rule, but
+its precondition still decides whether the fallback rule applies.</p>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="#rul-when-clause"><code>WHEN</code> clause</a>,
+<a href="rule-sets.html#rul-rule-set" class="xref page">Rule-set</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="rul-as-clause"><a class="anchor" href="#rul-as-clause"></a><code>AS</code> clause</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The <code>AS</code> clause gives the severity of the findings of a rule and the identifier of the rule.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>AS ERROR &lt;rule-identifier&gt;
+AS WARNING &lt;rule-identifier&gt;
+AS INFO &lt;rule-identifier&gt;</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;rule-identifier&gt;</dt>
+<dd>
+<p>the identifier of the rule: an upper-case <code>R</code>, a hyphen, three letters or digits, a hyphen and
+three letters or digits, for example <code>R-K7P-M2Q</code>.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>The severity shows how serious the findings of the rule are:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>ERROR</code>: the notice does not meet a rule that it must meet. A finding with this severity makes the notice fail
+validation.</p>
+</li>
+<li>
+<p><code>WARNING</code>: the finding draws attention to a possible problem. It does not make the notice fail validation.</p>
+</li>
+<li>
+<p><code>INFO</code>: the finding gives information. It does not make the notice fail validation.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The rule identifier names the rule in the findings that it produces. It also selects the message of these
+findings: the message is the text of the label <code>rule|text|&lt;rule-identifier&gt;</code> (see
+<a href="../templates/content.html#tpl-label-block" class="xref page">Label block</a>). For example, the SDK file
+<code>translations/rule_en.xml</code> gives the English text of the label <code>rule|text|R-Y3J-IEW</code>. Each rule should have its
+own identifier, but EFX does not check that no identifier is used twice. The SDK writes the letters of rule
+identifiers in upper case.</p>
+</div>
+<div class="paragraph">
+<p><strong>Restrictions</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The severity is <code>ERROR</code>, <code>WARNING</code> or <code>INFO</code>, in upper case.</p>
+</li>
+<li>
+<p>The rule identifier has exactly the form described above.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-Root
+  ASSERT BT-00-Text is present
+    AS ERROR R-K7P-M2Q
+    FOR BT-00-Text
+    IN *;
+  ASSERT string-length(BT-00-Text) &lt;= 200
+    AS WARNING R-X3F-N8W
+    FOR BT-00-Text
+    IN *;
+  REPORT BT-00-Indicator == FALSE
+    AS INFO R-H9T-V5L
+    FOR BT-00-Indicator
+    IN *;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Three rules with the three severities.</p>
+</div>
+<div class="listingblock">
+<div class="title">From the SDK (<code>validation/stage-4m.efx</code>)</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">    AS ERROR R-ITV-OQC // BR-BT-00720-0052</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The comment records the identifier that the same rule had in SDK 1.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="EFX-1"></i>
+</td>
+<td class="content">
+EFX-1 had no <code>AS</code> clause. In SDK 1, rule identifiers had a different form, for example <code>BR-BT-00720-0052</code>, and
+they were not part of EFX.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="#rul-rule">Rule</a>,
+<a href="declarations.html#rul-dynamic-function-declaration" class="xref page">Dynamic function declaration</a>,
+<a href="../foundations/lexical-structure.html#lex-identifiers" class="xref page">Identifiers</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="rul-for-clause"><a class="anchor" href="#rul-for-clause"></a><code>FOR</code> clause</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The <code>FOR</code> clause names the field or node that a rule validates: the target of the rule.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>FOR &lt;field-identifier&gt;
+FOR &lt;node-identifier&gt;</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;field-identifier&gt;</dt>
+<dd>
+<p>the identifier of a field, for example <code>BT-00-Number</code>.</p>
+</dd>
+<dt class="hdlist1">&lt;node-identifier&gt;</dt>
+<dd>
+<p>the identifier of a node, for example <code>ND-RepeatableNode</code>.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>Each finding of a rule refers to its target. Applications use the target to show the message next to the matching
+input field, or group of fields, of a notice form.</p>
+</div>
+<div class="paragraph">
+<p>The target does not change where the validation evaluates the rule: the context of the rule-set decides that. The
+target is usually the field or node that the condition is about, but it can be any field or node.</p>
+</div>
+<div class="paragraph">
+<p>The target also links each rule to the data that it depends on. For each rule, the translator records the fields and
+nodes to which the rule refers, with its target. A notice editor uses this information to check the rules concerned
+again when a value changes while the user fills in a notice. This information leaves out the rules limited to the
+validation of complete notices (<code>SCOPE @POST</code>).</p>
+</div>
+<div class="paragraph">
+<p>You write the keyword <code>FOR</code> in upper case. In lower case, <code>for</code> is the keyword of iterations (see
+<a href="../expressions/sequences.html#expr-iteration" class="xref page">Iteration</a>).</p>
+</div>
+<div class="paragraph">
+<p><strong>Restrictions</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The target is only a field identifier or a node identifier. It cannot have a predicate, be an absolute reference
+or use a context override.</p>
+</li>
+<li>
+<p>The target must be a field or node defined in the SDK.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-Root
+  ASSERT ND-RepeatableNode is present
+    AS ERROR R-T6N-K8R
+    FOR ND-RepeatableNode
+    IN 1-5;
+  ASSERT BT-13-Text is not present
+    AS ERROR R-E3F-L2G
+    FOR BT-13-Text
+    IN 9-11;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Two rules evaluated in the context of the root of the notice. The findings of the first refer to a node, and those
+of the second to a field.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH BT-13-Text
+  ASSERT string-length(BT-13-Text) &lt;= 100
+    AS ERROR R-B6J-C4R
+    FOR BT-13-Text
+    IN *;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A rule whose target is also its context.</p>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="#rul-rule">Rule</a>,
+<a href="rule-sets.html#rul-with-clause" class="xref page"><code>WITH</code> clause</a>,
+<a href="../foundations/notice-data.html#data-field" class="xref page">Field</a>,
+<a href="../foundations/notice-data.html#data-node" class="xref page">Node</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="rul-in-clause"><a class="anchor" href="#rul-in-clause"></a><code>IN</code> clause</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The <code>IN</code> clause lists the notice subtypes to which a rule applies.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>IN *
+IN ANY
+IN &lt;notice-subtypes&gt;, &lt;notice-subtypes&gt;, …</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;notice-subtypes&gt;</dt>
+<dd>
+<p>a notice subtype identifier, such as <code>16</code>, <code>E1</code> or <code>X01</code>, or a range: two notice subtype
+identifiers joined by a hyphen, such as <code>1-6</code> or <code>E3-E6</code>.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>When the validation checks a notice, it checks a rule only if the subtype of the notice is listed in the <code>IN</code>
+clause of the rule. <code>*</code> and <code>ANY</code> stand for all notice subtypes.</p>
+</div>
+<div class="paragraph">
+<p>A range includes its two ends and all the notice subtypes between them, in the order in which the SDK defines them.
+This order is: first the notice subtypes without a letter prefix, in the order of their numbers, then the notice
+subtypes with a letter prefix, grouped by prefix in alphabetical order. For example: 1 to 40, CEI, E1 to E6, T01,
+T02, X01 and X02. A range covers only notice subtypes that exist: if the SDK has no notice subtype 7, the range <code>5-9</code>
+covers 5, 6, 8 and 9.</p>
+</div>
+<div class="paragraph">
+<p>You write notice subtype identifiers exactly as in the SDK, with the zeros at the start: <code>X01</code>, not <code>X1</code>. You can put
+spaces around the commas and hyphens, and a list can continue over several lines. A range whose ends have different
+prefixes, such as <code>E2-X01</code>, is accepted, and covers all the notice subtypes between its ends. The SDK keeps both ends
+of each range within the same prefix.</p>
+</div>
+<div class="paragraph">
+<p>You write the keyword <code>IN</code> in upper case. In lower case, <code>in</code> is the membership operator (see
+<a href="../expressions/operators.html#expr-membership" class="xref page">Membership</a>). You also write the keyword
+<code>ANY</code> in upper case.</p>
+</div>
+<div class="paragraph">
+<p><strong>Restrictions</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>You must write the <code>IN</code> clause.</p>
+</li>
+<li>
+<p>Each notice subtype identifier must be a notice subtype defined in the SDK.</p>
+</li>
+<li>
+<p>The first end of a range cannot come after the second, in the order described above.</p>
+</li>
+<li>
+<p><code>*</code> and <code>ANY</code> cannot be combined with other notice subtypes.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">IN *</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>All notice subtypes.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">IN 1, 2, E1</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Notice subtypes 1, 2 and E1.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">IN 1-5, 9-11, E1-E2, X01</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Three ranges and one notice subtype.</p>
+</div>
+<div class="listingblock">
+<div class="title">From the SDK (<code>validation/stage-1a.efx</code>)</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">  ASSERT ND-Lot is not present
+    AS ERROR R-TMP-002
+    FOR ND-Lot
+    IN 1-6,E2,X01,X02;
+  ASSERT ND-Lot is present
+    AS ERROR R-TMP-003
+    FOR ND-Lot
+    IN 7-40,E3-E6,T01,T02;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Two rules that apply to complementary groups of notice subtypes.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="EFX-1"></i>
+</td>
+<td class="content">
+EFX-1 had no <code>IN</code> clause. In SDK 1, the field metadata listed the notice subtypes to which each constraint applied.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="#rul-rule">Rule</a>,
+<a href="#rul-when-clause"><code>WHEN</code> clause</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="rul-scope-clause"><a class="anchor" href="#rul-scope-clause"></a><code>SCOPE</code> clause</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The <code>SCOPE</code> clause limits a rule to one kind of validation. It can also add a flag that classifies the rule.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>SCOPE @PRE
+SCOPE @POST
+SCOPE #&lt;flag&gt;
+SCOPE @PRE #&lt;flag&gt;
+SCOPE @POST #&lt;flag&gt;
+SCOPE #&lt;flag&gt; @PRE
+SCOPE #&lt;flag&gt; @POST</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;flag&gt;</dt>
+<dd>
+<p>the name of the flag, for example <code>lawfulness</code> (see
+<a href="../foundations/lexical-structure.html#lex-identifiers" class="xref page">Identifiers</a>).</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>The validation of notices happens in two situations:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>while a user fills in a notice, for example in a notice editor;</p>
+</li>
+<li>
+<p>when the notice is complete, for example after the user submits it for publication.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>By default, the validation checks a rule in both situations. The scope annotations limit a rule to one of them:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>@PRE</code>: the validation checks the rule only while the user fills in the notice, and not when it validates the
+complete notice.</p>
+</li>
+<li>
+<p><code>@POST</code>: the validation checks the rule only when it validates the complete notice, and not while the user fills in
+the notice.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>A flag classifies the rule. It does not change how the validation evaluates the rule. The validation report gives
+the flag with each finding of the rule, so that you can group or filter the findings.</p>
+</div>
+<div class="paragraph">
+<p>The <code>SCOPE</code> clause is optional. When there is one, it is the last clause of the rule. It contains a scope annotation,
+a flag, or both, in either order. You write the keywords <code>SCOPE</code>, <code>@PRE</code> and <code>@POST</code> in upper case.</p>
+</div>
+<div class="paragraph">
+<p><strong>Restrictions</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The <code>SCOPE</code> clause contains at least a scope annotation or a flag.</p>
+</li>
+<li>
+<p>It contains at most one scope annotation (<code>@PRE</code> or <code>@POST</code>) and at most one flag.</p>
+</li>
+<li>
+<p>The flag name starts with a letter or an underscore.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-Root
+  ASSERT BT-00-Text is present
+    AS ERROR R-K7P-M2Q
+    FOR BT-00-Text
+    IN *
+    SCOPE @PRE;
+  ASSERT BT-00-Code in ['code1', 'code2']
+    AS ERROR R-X3F-N8W
+    FOR BT-00-Code
+    IN 1-5
+    SCOPE @POST;
+  ASSERT BT-00-EndDate &gt;= BT-00-StartDate
+    AS ERROR R-W1D-J2Y
+    FOR BT-00-EndDate
+    IN *
+    SCOPE @POST #lawfulness;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The validation checks the first rule only while the user fills in the notice, and the other two only when it
+validates the complete notice. The findings of the third rule carry the flag <code>lawfulness</code>.</p>
+</div>
+<div class="listingblock">
+<div class="title">From the SDK (<code>validation/rules.efx</code>)</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH BT-105-Procedure
+  ASSERT BT-105-Procedure in [...procedure-type-10]
+    AS ERROR R-K2X-XTF
+    FOR BT-105-Procedure
+    IN 10
+    SCOPE @POST;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A rule that the validation checks only when it validates the complete notice.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="EFX-1"></i>
+</td>
+<td class="content">
+The <code>SCOPE</code> clause is new in EFX-2.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="#rul-rule">Rule</a>,
+<a href="#rul-for-clause"><code>FOR</code> clause</a></p>
+</div>
+</div>
+</div>
+</article>
+    <div id="widgetContainer">
+      <article class="widget">
+<div class="widget-title">
+    <p>Access other sites in the TED family</p>
+  </div>
+  <div class="links">
+    <a href="https://enotices2.ted.europa.eu/" target="_blank">eNotices2</a>
+    <a href="https://developer.ted.europa.eu/" target="_blank">TED Developer Portal</a>
+    <a href="https://ted.europa.eu/" target="_blank">TED Website</a>
+  </div>
+</article>
+    </div>
+  </div>
+</main>
+
+<script>
+  // Get the current URL
+  var url = window.location.href;
+
+  // Check if the URL ends with 'home/index.html'
+  if (!url.endsWith('/home/index.html')) {
+    // If it doesn't, hide the widget
+    document.getElementById('widgetContainer').style.display = 'none';
+  }
+</script></div>
+<script src="../../../../../_/js/site.js"></script>
+<script async src="../../../../../_/js/vendor/highlight.js"></script>
+<script src="../../../../../_/js/vendor/docsearch-2.6.3.js"></script>
+<script src="../../../../../_/js/vendor/search-algolia.js" id="search-script" data-api-key="7bd6f4bbe2cb3188cd99f1625cb00f75" data-api-id="BE8MR7O2G7" data-index-name="ted-docs-idx"></script>
+<!-- Cookie Consent Kit -->
+  <script type="application/json">
+    {
+      "utility" : "cck",
+      "url": {
+        "en": "https://ted.europa.eu/en/cookie-choice",
+        "fr": "https://ted.europa.eu/fr/cookie-choice"
+      },
+      "appendix": {
+        "en": "We use cookies to improve your experience and analyze our traffic.",
+        "fr": "Nous utilisons des cookies pour améliorer votre expérience et analyser notre trafic."
+      },
+      "target": true
+    }
+    </script>
+    
+  <!-- Cookie Consent Kit -->
+  <script>
+    window.addEventListener("cck_all_accepted", function () {
+      var consentAccepted = {consents: {analytics: {status: 1}}};
+      ppms.cm.api('setComplianceSettings', consentAccepted, function (new_consent) { });
+    });
+    window.addEventListener("cck_technical_accepted", function () {
+      var consentRejected = {consents: {analytics: {status: 0}}};
+      ppms.cm.api('setComplianceSettings', consentRejected, function (new_consent) { });
+    });
+  </script>
+<div class="footer">
+    <div class="three-columns">
+
+        <div class="col-md-12 col-lg-4">
+            <div class="ls-footer-logo-DD"><a href="https://docs.ted.europa.eu/home/index.html"><img
+                        alt="TED Developer Docs" class="ls-op" src="../../../../../_/img/ted-logo-footer2.png"
+                        height="48" /></a></div>
+            <span class="ted-footer__title ted-footer__title--main"></span>
+            <div class="ted-footer__rich-text">
+                <p>This website is managed by:
+                    <u>
+                        <a href="https://op.europa.eu/en/home" target="_blank">Publications Office of the European
+                            Union</a>
+                    </u>
+                </p>
+
+            </div>
+        </div>
+
+        <div class="col-md-12 col-lg-4">
+
+            <h3 class="ted-footer__title">Need Help?</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/en/help-page">Help</a></li>
+                <li class="li-footer"><a href="https://ted.europa.eu/en/contact">Contact the TED Helpdesk</a></li>
+            </ul>
+
+            <h3 class="ted-footer__title">Follow us</h3>
+            <ul class="ul-footer">
+                <li class="li-footer">
+                    <a href="https://x.com/EUPublications"> <img src="../../../../../_/img/twitter.svg"
+                            class="icon-footer" /><span>X/Twitter</span></a>
+                    <a href="https://www.youtube.com/playlist?list=PLT5rARDev_rkQdFimoHlpv2Och1H0uBLs"><img
+                            src="../../../../../_/img/youtube.svg" class="icon-footer-2nd" /><span>YouTube</span></a>
+                </li>
+            </ul>
+
+            <h3 class="ted-footer__title">Legal</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/en/legal-notice" target="_blank">Legal Notice</a>
+                </li>
+                <li class="li-footer"><a href="https://ted.europa.eu/en/cookie-choice" target="_blank">Cookies</a>
+                </li>
+                <li class="li-footer"><a
+                        href="https://ted.europa.eu/en/accessibility"
+                        target="_blank">Accessibility</a>
+                </li>
+            </ul>
+
+        </div>
+
+        <div class="col-md-12 col-lg-4">
+
+            <h3 class="ted-footer__title">About us</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/">About TED</a></li>
+            </ul>
+
+            <h3 class="ted-footer__title">Other services</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/TED/main/HomePage.do">EU tenders</a></li>
+                <li class="li-footer"><a href="https://data.europa.eu/en">European data</a></li>
+                <li class="li-footer"><a href="https://op.europa.eu/en/web/eu-vocabularies">EU vocabularies</a></li>
+                <li class="li-footer"><a href="https://cordis.europa.eu/">EU research results</a></li>
+                <li class="li-footer"><a href="https://op.europa.eu/en/web/who-is-who">EU Whoiswho</a></li>
+                <li class="li-footer"><a href="https://op.europa.eu/en/web/librarians-corner">EU publications</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="three-columns">
+        <div class="col-md-12 col-lg-4">
+            <!--<h2 class="sr-only" id="section-title-op">Publications Office of the European Union</h2> -->
+
+            <div class="ls-footer-logo"><a aria-labelledby="section-title-op" href="/"><img alt="European Union"
+                        class="ls-op" /></a></div>
+            <span class="ted-footer__title ted-footer__title--main"></span>
+           
+            <div class="ted-footer__rich-text">
+                <p class="byline-footer">Discover more on <a class="ls-underline" href="https://europa.eu/en/home"><span
+                            style="word-break: keep-all; white-space: nowrap; text-decoration: underline!important">europa.eu</span></a>
+                </p>
+
+            </div>
+        </div>
+        <div class="col-md-12 col-lg-4">
+            <h3 class="ted-footer__title">Contact the EU</h3>
+
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="tel:0080067891011">Call us 00 800 6 7 8 9 10 11</a></li>
+                <li class="li-footer"><a href="https://european-union.europa.eu/contact-eu/call-us_en">Use other
+                        Telephone options</a></li>
+                <li class="li-footer"><a href="https://european-union.europa.eu/contact-eu/write-us_en">Write to us via
+                        our contact forms</a></li>
+                <li class="li-footer"><a href="https://european-union.europa.eu/contact-eu/meet-us_en">Meet us at one of
+                        the EU centres</a></li>
+
+            </ul>
+
+        </div>
+        <div class="col-md-12 col-lg-4">
+             <h3 class="ted-footer__title">Social Media</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a
+                        href="https://european-union.europa.eu/contact-eu/social-media-channels_en#/search"><i
+                            aria-hidden="true" class="gs-icon-twitter"></i>Search of EU social media channels</a></li>
+
+            </ul>
+            <h3 class="ted-footer__title">EU institutions and bodies</h3>
+
+            <ul class="ul-footer">
+                <li class="li-footer institutions"><a href="https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies/search-all-eu-institutions-and-bodies_en">Search all EU institutions and bodies</a></li>
+               
+            </ul>
+        </div>
+    </div>
+</div>  </body>
+</html>

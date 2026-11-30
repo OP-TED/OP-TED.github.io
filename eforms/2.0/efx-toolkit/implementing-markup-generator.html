@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Implementing MarkupGenerator :: TED Developer Docs</title>
+    <meta name="generator" content="Antora 3.1.7">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+    <link rel="stylesheet" href="../../../_/css/custom.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/docsearch-2.6.3.css">
+        <link rel="apple-touch-icon" sizes="180x180" href="../../../_/img/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../../_/img/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../../_/img/icons/favicon-16x16.png">
+    <link rel="mask-icon" href="../../../_/img/icons/safari-pinned-tab.svg" color="#5bbad5">
+    <link rel="shortcut icon" href="../../../_/img/icons/favicon.ico">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="msapplication-config" content="../../../_/img/icons/browserconfig.xml">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="stylesheet" href="../../../_/css/custom.css">
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <meta content="IE=edge" http-equiv="X-UA-Compatible" />
+<meta name="google-site-verification" content="google8bce9cd167a02a39.html" />
+<script>var uiRootPath = '../../../_'</script>
+<script defer src="https://webtools.europa.eu/load.js" type="text/javascript"></script>  </head>
+  <body class="article">
+ <!-- Piwik PRO Tracking Code -->
+ <!-- followed the istructions bellow -->
+<!-- citnet.tech.ec.europa.eu/CITnet/jira/secure/attachment/3485014/OP_PiwikPRO_TED-docs-installation-CCK-web-analytics_v1.txt -->
+  <script type="text/javascript">
+    (function (window, document, dataLayerName, id) {
+      window[dataLayerName] = window[dataLayerName] || [], window[dataLayerName].push({start: (new Date).getTime(), event: "stg.start"});
+      var scripts = document.getElementsByTagName('script')[0], tags = document.createElement('script');
+      function stgCreateCookie(a, b, c) {var d = ""; if (c) {var e = new Date; e.setTime(e.getTime() + 24 * c * 60 * 60 * 1e3), d = "; expires=" + e.toUTCString(); f = "; SameSite=Strict"} document.cookie = a + "=" + b + d + f + "; path=/"}
+      var isStgDebug = (window.location.href.match("stg_debug") || document.cookie.match("stg_debug")) && !window.location.href.match("stg_disable_debug"); stgCreateCookie("stg_debug", isStgDebug ? 1 : "", isStgDebug ? 14 : -1);
+      var qP = []; dataLayerName !== "dataLayer" && qP.push("data_layer_name=" + dataLayerName), isStgDebug && qP.push("stg_debug"); var qPString = qP.length > 0 ? ("?" + qP.join("&")) : "";
+      tags.async = !0, tags.src = "https://analytics.webanalytics.op.europa.eu/containers/" + id + ".js" + qPString, scripts.parentNode.insertBefore(tags, scripts);
+      !function (a, n, i) {a[n] = a[n] || {}; for (var c = 0; c < i.length; c++)!function (i) {a[n][i] = a[n][i] || {}, a[n][i].api = a[n][i].api || function () {var a = [].slice.call(arguments, 0); "string" == typeof a[0] && window[dataLayerName].push({event: n + "." + i + ":" + a[0], parameters: [].slice.call(arguments, 1)})}}(i[c])}(window, "ppms", ["tm", "cm"]);
+    })(window, document, 'dataLayer', '363c8269-fce7-42d6-88eb-0abc9e22ea96');
+  </script><script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js" crossorigin="anonymous"></script>
+<script defer src="https://europa.eu/webtools/load.js?globan=1110" type="text/javascript"></script>
+<div class="eu-flag">
+    <nav class="navbar-scrollable">
+        <div class="navbar-brand">
+
+            <div class="eu-emblem" style="display: inline-block;">
+                <!-- flag and logo-->
+                <a href="https://european-union.europa.eu/index_en" target="_blank">
+                    <div class="eu-emblem-std-en"><span></span>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+        <div class="sep-frame">
+            <div class="rect-grey"></div>
+        </div>
+    </nav>
+
+</div>
+
+<div class="eu-tenders">
+    <nav class="navbar">
+        <div class="text-eu-tenders">
+            <a href="https://ted.europa.eu/en/" target="_blank">EU tenders</a>
+        </div>
+        <div id="topbar-nav" class="navbar-menu">
+
+            <div class="text-eu-subtext-text">
+                <a href="https://docs.ted.europa.eu">TED Developer Docs</a>
+            </div>
+            <div class="text-eu-subtext-label">
+                <a href="https://docs.ted.europa.eu">Documentation for TED developers and eSenders</a>
+            </div>
+            <div class="navbar-end">
+                <div class="navbar-item search">
+                    <input id="search-input" type="text" placeholder="Search docs">
+                </div>
+            </div>
+        </div>
+    </nav>
+</div>
+<div class="body">
+<div class="nav-container" data-component="eforms" data-version="2.0">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">eForms SDK</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../eforms-common/FAQ/index.html">Frequently Asked Questions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../eforms-common/preview/index.html">Preview Environment</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../eforms-common/roadmap/index.html">SDK Roadmap</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../eforms-common/active-versions/index.html">Active SDK Versions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../eforms-common/versioning/index.html">SDK Versioning</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>General Reference</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../schema/index.html">eForms Specification</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/introduction.html">Introduction</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/documents-forms-and-notices.html">Documents, forms &amp; notices</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/notice-content.html">Notice content</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Elements</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../schema/schemas.html">Schemas</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../schema/notices-xml-structure.html">Notices XML structure</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../schema/notice-information.html">Notice information</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../schema/procedure-lot-part-information.html">Procedure, Group of Lots, Lot &amp; Part related information</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../schema/competition-results.html">Competition Results</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../schema/parties.html">Parties</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/change-notice.html">Change notice</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/contract-modification-notice.html">Contract Modification Notice</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/withheld-publication.html">Withheld publication of information</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/codelists-and-fields.html">Codelists and Fields</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/identifiers.html">Identifiers</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/acronyms-and-abbreviations.html">Acronyms &amp; abbreviations</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/terms-and-definitions.html">Terms &amp; definitions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../schema/other-resources.html">Other Resources</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../reference/index.html">Metadata Reference</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../reference/business-terms/index.html">Business Terms</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../reference/business-rules/index.html">Business Rules</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../reference/code-lists/index.html">Codelists</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>SDK Contents</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../fields/index.html">Field metadata</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../fields/xml-structure.html">XML Structure</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../codelists/index.html">Codelists</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../notice-types/index.html">Notice Types</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../viewer-templates/index.html">View Templates</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../translations/index.html">Translations</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../schemas/index.html">XML Schemas</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../schematrons/index.html">Schematron</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../efx/efx-grammar.html">EFX grammar</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>EFX</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../efx/index.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../efx/language-reference/index.html">Language Reference</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Foundations</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/foundations/lexical-structure.html">Lexical structure</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/foundations/notice-data.html">Notice data</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/foundations/context.html">Context</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/foundations/data-types.html">Data types</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/foundations/typing.html">Typing</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Expressions</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/expressions/expression-forms.html">Expression forms</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/expressions/literals.html">Literals</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/expressions/references.html">References</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/expressions/variables.html">Variables</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/expressions/operators.html">Operators</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/expressions/conditional.html">Conditional expression</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/expressions/sequences.html">Sequences and iteration</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/expressions/function-calls.html">Function calls</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/expressions/regular-expressions.html">Regular expressions</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../efx/language-reference/functions/index.html">Built-in functions</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/functions/conversion.html">Conversion functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/functions/text.html">Text functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/functions/numeric.html">Numeric functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/functions/indicator.html">Indicator functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/functions/date-time-duration.html">Date, time and duration functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/functions/sequence.html">Sequence functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/functions/template-only.html">Template-only functions</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Templates</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/templates/template-file.html">Template files</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/templates/declarations.html">Declarations</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/templates/sections.html">Sections</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/templates/template-lines.html">Template lines</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/templates/content.html">Template content</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Rules</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/rules/rules-file.html">Rules files</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/rules/declarations.html">Declarations</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/rules/validation-stages.html">Validation stages</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/rules/rule-sets.html">Rule-sets</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/rules/rule-clauses.html">Rules and rule clauses</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Appendices</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/appendices/operator-precedence.html">Operator precedence</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/appendices/type-conversions.html">Type conversions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/appendices/syntax-summary.html">Syntax summary</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/appendices/keywords.html">Keywords</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/appendices/changes-from-efx-1.html">Changes from EFX-1</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/appendices/glossary.html">Glossary</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/appendices/index-of-terms.html">Index</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Developer Guide</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../guide/index.html">Start Here</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../guide/understanding-the-sdk.html">Understanding the SDK</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../guide/sdk-glossary.html">SDK glossary</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Working with the SDK</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guide/notice-forms.html">Create the forms</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guide/xml-generation.html">Generate XML</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guide/visualisation.html">Visualise notices</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guide/validation.html">Validate notices</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../guide/implementing-eforms-without-the-sdk.html">Working without the SDK</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Java Libraries</strong></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="index.html">EFX Toolkit</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="getting-started.html">Getting started</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="which-translator.html">Choosing a translator</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Implementation guide</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="expression-model.html">The expression and markup model</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="implementing-script-generator.html">Implementing ScriptGenerator</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="3">
+    <a class="nav-link" href="implementing-markup-generator.html">Implementing MarkupGenerator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="implementing-validator-generator.html">Implementing ValidatorGenerator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="using-symbol-resolver.html">Using the symbol resolver</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="wiring-and-running.html">Assembling and running a translator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="testing.html">Testing a translator</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="working-with-types.html">Working with EFX types</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Architecture</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="type-resolution.html">Type system internals</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="call-stack-architecture.html">Call stack architecture</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="symbol-resolver.html">Symbol resolver architecture</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../eforms-common/eforms-core/index.html">eForms Core Library</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Sample Applications</strong></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../eforms-common/notice-viewer/index.html">Notice Viewer (Java)</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../eforms-common/notice-editor/index.html">Notice Editor (Java)</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+      <div class="context">
+          <span class="title">eForms SDK</span>
+          <span class="version">2.0.0-alpha</span>
+      </div>
+  <ul class="components">
+      <li class="component is-current">
+        <a class="title" href="../../latest/index.html">eForms SDK</a>
+        <ul class="versions">
+            <li class="version is-current">
+              <a href="../index.html">2.0.0-alpha</a>
+            </li>
+            <li class="version is-latest">
+              <a href="../../latest/index.html">1.16</a>
+            </li>
+            <li class="version">
+              <a href="../../1.15/index.html">1.15</a>
+            </li>
+            <li class="version">
+              <a href="../../1.14/index.html">1.14</a>
+            </li>
+            <li class="version">
+              <a href="../../1.13/index.html">1.13</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../EPO/latest/index.html">eProcurement Ontology</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../EPO/latest/index.html">5.2.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/5.1/index.html">5.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/5/index.html">5.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/4.2/index.html">4.2.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/4.1/index.html">4.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/4/index.html">4.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/3.1/index.html">3.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/3.0.1/index.html">3.0.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/2.0.1/index.html">2.0.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/2.0.0/index.html">2.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/1.0.0/index.html">1.0.0</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../ESPD-EDM/latest/index.html">ESPD EDM</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../ESPD-EDM/latest/index.html">4.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../ESPD-EDM/4.0.0/index.html">4.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../ESPD-EDM/3.3.0/index.html">3.3.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../ESPD-EDM/3.2.0/index.html">3.2.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../ESPD-EDM/3.1.0/index.html">3.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../ESPD-EDM/3.0.1/index.html">3.0.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../ESPD-EDM/2.1.1/index.html">2.1.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../ESPD-EDM/2.0.2/index.html">2.0.2</a>
+            </li>
+            <li class="version">
+              <a href="../../../ESPD-EDM/1.0.2/index.html">1.0.2</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../M2O/latest/index.html">Model2Owl Documentation</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../M2O/latest/index.html">3.1.0</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../api/latest/index.html">TED API</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../api/latest/index.html">3.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../api/2.0/index.html">2.0</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../ODS/latest/index.html">TED Open Data</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../ODS/latest/index.html">1.0</a>
+            </li>
+        </ul>
+      </li>
+  </ul>
+</div>    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../../../home/index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">eForms SDK</a></li>
+    <li><a href="index.html">EFX Toolkit</a></li>
+    <li>Implementation guide</li>
+    <li><a href="implementing-markup-generator.html">Implementing MarkupGenerator</a></li>
+  </ul>
+</nav>
+<div class="page-versions">
+  <button class="version-menu-toggle" title="Show other versions of page">2.0.0-alpha</button>
+  <div class="version-menu">
+    <a class="version is-current" href="implementing-markup-generator.html">2.0.0-alpha</a>
+    <a class="version is-missing" href="../../latest/index.html">1.16</a>
+    <a class="version is-missing" href="../../1.15/index.html">1.15</a>
+    <a class="version is-missing" href="../../1.14/index.html">1.14</a>
+    <a class="version is-missing" href="../../1.13/index.html">1.13</a>
+  </div>
+</div>
+</div>
+  <div class="content">
+    <aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+    <article class="doc">
+<h1 class="page">Implementing MarkupGenerator</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>The interface <code>MarkupGenerator</code> writes the output of a template file in your target markup language. Only the
+<code>EfxTemplateTranslator</code> needs it: the translation of expressions and rules files does not use it.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_overview"><a class="anchor" href="#_overview"></a>Overview</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A template file describes what to display for a notice (see
+<a href="../efx/language-reference/templates/template-file.html" class="xref page">Template file</a>). The template translator reads it, checks it,
+and calls the methods of your <code>MarkupGenerator</code> to write the result in your target language. This can be an XSLT
+stylesheet, a FreeMarker or Thymeleaf template, a JavaScript function, or another format in which an application can
+display a notice.</p>
+</div>
+<div class="paragraph">
+<p>Your markup generator works together with your <code>ScriptGenerator</code>. The script generator translates the expressions of
+the template file, such as <code>BT-00-Number + 1</code>. The markup generator receives these expressions already translated,
+and writes the markup that displays them.</p>
+</div>
+<div class="paragraph">
+<p>The interface has fewer methods than <code>ScriptGenerator</code>, and they fall into two groups:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Render</strong> methods turn one part of EFX into markup: a piece of text, the value of an expression, a label, a
+hyperlink, a declaration, or the call of a fragment.</p>
+</li>
+<li>
+<p><strong>Compose</strong> methods combine markup that other methods have already produced: the definition of a fragment from its
+content and its children, and the whole output file from its sections.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The render and compose methods return a <code>Markup</code>, an object that holds a text in your target language. The method
+<code>escapeSpecialCharacters</code>, which escapes the characters that have a special meaning in your markup language, returns
+a <code>String</code>. You create a <code>Markup</code> with <code>new Markup(String)</code>, and read its text through its <code>script</code> field. <code>Markup.join(Markup)</code> joins two of them, and
+<code>Markup.empty()</code> gives an empty one.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_getting_started"><a class="anchor" href="#_getting_started"></a>Getting started</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Your class implements <code>MarkupGenerator</code> directly. Like the script generator, it receives the <code>TranslatorOptions</code> in
+its constructor, and the toolkit finds it through the annotation <code>@SdkComponent</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">@SdkComponent(versions = {"2"}, componentType = SdkComponentType.MARKUP_GENERATOR, qualifier = "html")
+public class HtmlMarkupGenerator implements MarkupGenerator {
+
+    private final TranslatorOptions translatorOptions;
+
+    public HtmlMarkupGenerator(TranslatorOptions translatorOptions) {
+        this.translatorOptions = translatorOptions;
+    }
+
+    // ... implement all methods
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The toolkit has no markup generator of its own, but other libraries on the classpath can register one, as the
+Notice Viewer does. A qualifier of your own avoids a clash (see
+<a href="wiring-and-running.html#_component_registration" class="xref page">Component registration</a>). For how to put the
+translator together, see <a href="wiring-and-running.html" class="xref page">Assembling and running a translator</a>.</p>
+</div>
+<div class="paragraph">
+<p>Two methods are helpers that the translator calls whenever it needs them:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>getEfxDataTypeEquivalent(Class&lt;? extends EfxDataType&gt;)</code></dt>
+<dd>
+<p>Gives, as a <code>Markup</code>, the name of the type in your target language that matches an EFX data type, such as
+<code>xs:decimal</code> for <code>EfxDataType.Number</code> in XSLT. The translator uses it for the types of variables, parameters and
+arguments.</p>
+</dd>
+<dt class="hdlist1"><code>escapeSpecialCharacters(String)</code></dt>
+<dd>
+<p>Escapes the characters of a fixed text that have a special meaning in your target language, such as <code>&lt;</code> and <code>&amp;</code> in
+XML, so that they appear as written. The translator calls it on every fixed text of a template line before it passes
+the text to <code>renderFreeText</code>.</p>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_how_the_translator_builds_the_output"><a class="anchor" href="#_how_the_translator_builds_the_output"></a>How the translator builds the output</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The translator turns each template line into a <strong>fragment</strong>: a piece of markup with a name, which other markup can
+call. It is the equivalent of an <code>xsl:template</code> in XSLT, or of a function in a programming language. A fragment
+displays the content of its line, and then calls the fragments of the lines nested under it, once for each
+occurrence that their context matches in the notice. A callable template (a <code>--- TEMPLATE ---</code> section) is also a
+fragment, named after the template.</p>
+</div>
+<div class="paragraph">
+<p>The translator names the fragments after their section and their place in it:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>body01</code>, <code>body02</code> … for the lines at the top of the main section, and <code>body0101</code> for the first line nested under
+<code>body01</code>;</p>
+</li>
+<li>
+<p><code>summary01</code>, <code>nav01</code>, <code>header01</code> … in the summary, navigation and header sections.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>A callable template <code>t</code> is the fragment <code>t</code>. Suppose that <code>t</code> has one line at the top, with no context declaration,
+no outline marker and no bullet. Then <code>t</code> is the fragment of that line, and the lines nested under it are <code>t01</code> …
+Otherwise, the fragments of its lines at the top are <code>t01</code>, <code>t02</code> …, and <code>t</code> only calls them. Each fragment has a name
+of its own in the file, so you can use the names as they are.</p>
+</div>
+<div class="paragraph">
+<p>The following template file shows the order of the calls:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">LET text:$title = 'Notice';
+--- TEMPLATE t ---
+LET text:$label;
+DISPLAY ${$label};
+#tag WITH BT-00-Text DISPLAY Text;
+--- MAIN ---
+1 DISPLAY ${$title};
+	WITH BT-00-Text WHEN BT-00-Text == 'a' DISPLAY A OTHERWISE DISPLAY #{name}: $value;
+	WITH ND-SubNode INVOKE t('x');</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The translator calls your methods in this order:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><code>renderVariableDeclaration</code> for <code>$title</code>, and the other declaration methods for the global declarations of the
+file.</p>
+</li>
+<li>
+<p>For each callable template, <code>composeFragmentDefinition</code> for the template and for each of its lines. While it builds
+the content of a line, it calls the render methods for its text, expressions and labels.</p>
+</li>
+<li>
+<p>The translator then processes the main, summary, navigation and header sections, in this order, whatever their
+order in the file. It starts each section with its first line at the top. For a line at the top, it calls <code>renderFragmentInvocation</code> and then <code>renderContextLoop</code>, and the call that results becomes part of
+the section. For that line and for each line nested under it, the translator:</p>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>renders the content of the line;</p>
+</li>
+<li>
+<p>renders the calls of the nested lines with <code>renderFragmentInvocation</code> followed by <code>renderContextLoop</code>, which
+become the children;</p>
+</li>
+<li>
+<p>calls <code>composeFragmentDefinition</code>.</p>
+</li>
+</ol>
+</div>
+</li>
+<li>
+<p><code>composeNoticeHeader</code> puts together the header of the notice from the calls of the lines of the header section.</p>
+</li>
+<li>
+<p><code>composeOutputFile</code> puts together the declarations, the fragments, the sections and the header.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>With the markup generator used in the tests of the toolkit, which writes each call as text, the result is:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>GLOBALS:
+  string:title='Notice'
+TEMPLATES:
+  let t(string:label) -&gt; {
+    call(t01(string:label=$label))
+    for-each(/*/PathNode/TextField).call(t02(string:label=$label)) }
+  let t01(string:label) -&gt; { eval($label) }
+  let t02(string:label) -&gt; { text('Text') }
+  let body01() -&gt; { #1: eval($title)
+    for-each(PathNode/TextField).call(body0101())
+    for-each(SubNode).call(body0102()) }
+  let body0101() -&gt; { choose { when ./normalize-space(text()) = 'a': text('A'),
+    otherwise: caption(label(concat('field', '|', 'name', '|', 'BT-00-Text')))eval(./normalize-space(text())) } }
+  let body0102() -&gt; { call(t(string:label='x') with nestingLevelOffset 1, headingLevelOffset 1 and navIdPrefix '1') }
+MAIN:
+  for-each(/*).call(body01())</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The test generator writes a caption as <code>caption(…)</code>, before its content. The expressions, such as
+<code>./normalize-space(text())</code>, come from the script generator, in this case the XPath script generator. The following
+sections describe each method.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_declarations"><a class="anchor" href="#_declarations"></a>Declarations</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The global declarations of a template file (see
+<a href="../efx/language-reference/templates/declarations.html" class="xref page">Declarations</a>) are rendered once, before the fragments. The
+translator passes the markup that they produce to <code>composeOutputFile</code> as <code>globals</code>.</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>renderVariableDeclaration(String name, TypedExpression initialiser)</code></dt>
+<dd>
+<p>Declares a global variable. The data type of the variable, and whether it is a sequence, are those of the
+initialiser: use <code>initialiser.getDataType()</code>.</p>
+</dd>
+<dt class="hdlist1"><code>renderFunctionDeclaration(String name, Map&lt;String, Class&lt;? extends EfxDataType&gt;&gt; parameters, TypedExpression expression)</code></dt>
+<dd>
+<p>Declares a user-defined function. The parameters come in the order of their declaration, each with its EFX data
+type. The type that the function gives is the data type of the expression.</p>
+</dd>
+<dt class="hdlist1"><code>renderDictionaryDeclaration(String name, PathExpression match, StringExpression key)</code></dt>
+<dd>
+<p>Declares a dictionary: an index of the occurrences that <code>match</code> selects, by the key that <code>key</code> computes from each
+of them.</p>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_content"><a class="anchor" href="#_content"></a>Content</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>These methods render what a template line displays (see
+<a href="../efx/language-reference/templates/content.html" class="xref page">Template content</a>). The translator joins their results, in the
+order of the content, into the content of the line.</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>renderFreeText(String freeText, TranslatorContext translatorContext)</code></dt>
+<dd>
+<p>Renders a fixed text. <code>escapeSpecialCharacters</code> has already escaped the text.</p>
+</dd>
+<dt class="hdlist1"><code>renderVariableExpression(Expression expression, FieldTypes fieldType, TranslatorContext translatorContext)</code></dt>
+<dd>
+<p>Renders the value of an expression block, such as <code>${BT-00-Number}</code> or <code>$value</code>. The expression can give a single
+value or a sequence. <code>fieldType</code>, from the package <code>eu.europa.ted.efx.model.types</code>, is the eForms type of the value.
+A reference to a field, such as <code>${BT-505-Organization}</code> or <code>$value</code>, has the type of its field, such as <code>url</code>.
+A computed value has the type named like its EFX type: <code>text</code>, <code>number</code>, <code>indicator</code>, <code>date</code>, <code>time</code> or <code>duration</code>.
+With it, your markup generator can, for example, display an internet address as a link.</p>
+</dd>
+<dt class="hdlist1"><code>renderLabelFromKey(StringExpression key, TranslatorContext translatorContext)</code></dt>
+<dt class="hdlist1"><code>renderLabelFromKey(StringExpression key, NumericExpression quantity, TranslatorContext translatorContext)</code></dt>
+<dd>
+<p>Renders a label whose key the translator has worked out, such as <code>#{name}</code> or <code>#{field|name|BT-00-Text}</code>. The
+key is an expression, because part of it can be computed only when the notice is displayed. With a quantity, the
+label has a singular and a plural form: choose the form that fits the quantity.</p>
+</dd>
+<dt class="hdlist1"><code>renderLabelFromExpression(Expression expression, TranslatorContext translatorContext)</code></dt>
+<dt class="hdlist1"><code>renderLabelFromExpression(Expression expression, NumericExpression quantity, TranslatorContext translatorContext)</code></dt>
+<dd>
+<p>Renders a label whose key is the value of an expression, such as <code>#{$value}</code> for a code. The expression can give
+several keys.</p>
+</dd>
+<dt class="hdlist1"><code>renderHyperlink(Markup label, StringExpression url, TranslatorContext translatorContext)</code></dt>
+<dd>
+<p>Renders a hyperlink: <code>label</code> is the markup already rendered for what the link displays, and <code>url</code> the expression that
+gives its target.</p>
+</dd>
+<dt class="hdlist1"><code>renderLineBreak(TranslatorContext translatorContext)</code></dt>
+<dd>
+<p>Renders a line break, such as <code>&lt;br/&gt;</code> in HTML.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>The <code>TranslatorContext</code> shows which section the translator is translating: <code>getCurrentSection()</code> gives <code>SUMMARY</code>,
+<code>NAVIGATION</code> or <code>HEADER</code> in those sections, and <code>DEFAULT</code> in the main section and in the callable templates. The
+translator translates a callable template once, and the template is displayed wherever it is invoked. So the current
+section does not show in which sections its lines will be displayed.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_fragments"><a class="anchor" href="#_fragments"></a>Fragments</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Three methods produce the fragments and the calls between them.</p>
+</div>
+<div class="sect2">
+<h3 id="_composefragmentdefinition"><a class="anchor" href="#_composefragmentdefinition"></a>composeFragmentDefinition</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">Markup composeFragmentDefinition(String name, FragmentOutline outline,
+    List&lt;Conditional&gt; conditionals, Markup caption, Markup content, Markup children,
+    Set&lt;Parameter&gt; parameters, TranslatorContext translatorContext);</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Defines the fragment of a template line, or of a callable template.</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>name</code></dt>
+<dd>
+<p>The name of the fragment, used by the calls that invoke it.</p>
+</dd>
+<dt class="hdlist1"><code>outline</code></dt>
+<dd>
+<p>Where the fragment is in the outline of its own section or callable template: what it is, its outline
+number, its levels and the body of its navigation id. See <a href="#_the_outline_of_a_fragment">The outline of a fragment</a>.</p>
+</dd>
+<dt class="hdlist1"><code>conditionals</code></dt>
+<dd>
+<p>The <code>WHEN</code> alternatives of the line (see
+<a href="../efx/language-reference/templates/template-lines.html#tpl-conditional-display" class="xref page">Conditional display</a>), in the
+order in which they are written. Each <code>Conditional</code> has a condition, <code>getCondition()</code>, the caption of its template,
+<code>getCaption()</code>, and the markup to display when the condition is true, <code>getMarkup()</code>. The first alternative whose
+condition is true is displayed. The list is empty for a line without <code>WHEN</code>.</p>
+</dd>
+<dt class="hdlist1"><code>caption</code></dt>
+<dd>
+<p>The caption of <code>content</code>: what its template displays before the colon that separates it from the content
+(see <a href="../efx/language-reference/templates/template-lines.html#tpl-caption" class="xref page">Caption</a>). It is an empty markup when the
+template has no caption, and always for a heading and in EFX-1. The translator does not pass the colon. Your markup
+generator decides how to display the caption and the content after it, for example in two columns, or with a
+separator that depends on the language of the display.</p>
+</dd>
+<dt class="hdlist1"><code>content</code></dt>
+<dd>
+<p>For a line without alternatives, what the line displays, after its caption if it has one. For a line
+with alternatives, what it displays when no condition is true: the <code>OTHERWISE</code> alternative, or an empty markup when
+there is none.</p>
+</dd>
+<dt class="hdlist1"><code>children</code></dt>
+<dd>
+<p>The calls of the fragments of the lines nested under this one, already rendered, one after the other.
+Display them after the content.</p>
+</dd>
+<dt class="hdlist1"><code>parameters</code></dt>
+<dd>
+<p>The parameters that the fragment receives: the parameters of a callable template, and the variables
+that the line and the lines above it declare in their context declarations. Each <code>Parameter</code> has a name,
+<code>getName()</code>, and a type already translated with <code>getEfxDataTypeEquivalent</code>, <code>getType()</code>.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>The translator passes the definitions of all fragments to <code>composeOutputFile</code>, which puts them in the output
+file.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_rendercontextloop"><a class="anchor" href="#_rendercontextloop"></a>renderContextLoop</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">Markup renderContextLoop(PathExpression context, Markup content, Set&lt;Argument&gt; arguments);</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Repeats <code>content</code>, the call of a fragment, once for each occurrence that <code>context</code> selects in the notice, with that
+occurrence as the context of the expressions of the fragment. In XSLT, this is an <code>xsl:for-each</code>.</p>
+</div>
+<div class="paragraph">
+<p><code>arguments</code> are the variables that the fragment receives: those of the lines above, passed on, then those that the
+line declares in its context declaration (see
+<a href="../efx/language-reference/templates/template-lines.html#tpl-context-declaration" class="xref page">Context declaration</a>). Each
+<code>Argument</code> is a <code>Parameter</code> with a value, <code>getValue()</code>: the translated expression that computes it. Compute the
+values inside the loop, because they can depend on the occurrence.</p>
+</div>
+<div class="paragraph">
+<p>A line without a context declaration at the top of a callable template is displayed in the context in which the
+template is invoked, so the translator does not put its call in a loop.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_renderfragmentinvocation"><a class="anchor" href="#_renderfragmentinvocation"></a>renderFragmentInvocation</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">Markup renderFragmentInvocation(String name, OutlineOffset offset,
+    Set&lt;Argument&gt; arguments, TranslatorContext translatorContext);</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Calls the fragment <code>name</code> with <code>arguments</code>. The translator calls it in two cases:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>For each line nested under another, and for each line at the top of a section, to call the fragment of the line.
+The arguments pass on the variables that the line receives, and <code>offset</code> is <code>OutlineOffset.NONE</code>.</p>
+</li>
+<li>
+<p>For a line that invokes a callable template (see
+<a href="../efx/language-reference/templates/template-lines.html#tpl-template-invocation" class="xref page">Template invocation</a>), to call
+the template. The arguments give the values of the parameters of the template, in the order of the parameters,
+and <code>offset</code> shows what the invoking line puts above the lines of the template. See
+<a href="#_the_outline_of_a_fragment">The outline of a fragment</a>.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_outline_of_a_fragment"><a class="anchor" href="#_the_outline_of_a_fragment"></a>The outline of a fragment</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A template file has an outline: its headings, their outline numbers, and how the lines are nested (see
+<a href="../efx/language-reference/templates/template-lines.html#tpl-heading" class="xref page">Heading</a>). The translator passes the outline
+of each fragment in a <code>FragmentOutline</code>, and what each call of a callable template adds to it in an <code>OutlineOffset</code>.
+Both classes, and the enumeration <code>FragmentKind</code>, are in the package <code>eu.europa.ted.efx.model.templates</code>. They only
+hold information: your markup generator decides how to use it.</p>
+</div>
+<div class="sect2">
+<h3 id="_fragmentkind"><a class="anchor" href="#_fragmentkind"></a>FragmentKind</h3>
+<div class="paragraph">
+<p><code>outline.getKind()</code> shows what the fragment is:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Kind</th>
+<th class="tableblock halign-left valign-top">Fragment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>HEADING</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A template line that starts with an outline marker: a number, <code>?</code>, <code>#</code> or a tag. Display it as a heading.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>NORMAL</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A template line without an outline marker or a bullet that displays content.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>BULLETED</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A template line that starts with a bullet, <code>*</code>. Display it with a bullet. Otherwise it is like a normal line: it
+can have a caption and nested lines, and it has no outline number and heading level 0. The translator does not group
+bulleted lines: which ones are displayed next to each other is only known when the notice is displayed. If you want
+to group neighbouring bulleted lines, for example in an HTML <code>ul</code>, your markup generator does it.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>INVOCATION</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A template line that invokes a callable template in each of its alternatives. It displays nothing of its own: the
+templates it invokes take its place. Its fragment holds only the choice between its alternatives, if it has any, and
+the calls of the templates. Do not write a block of your own for it, such as an HTML <code>section</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TEMPLATE</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A callable template whose lines at the top are fragments of their own: it has several lines at the top, or one line
+with a context declaration, an outline marker or a bullet. It is not displayed itself: its fragment holds only the calls of
+these lines, which take the place of the line that invokes the template. Do not write a block of your own for it
+either. A callable template with one line at the top, without context declaration, outline marker or bullet, is the
+fragment of that line, with the kind of that line.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_fragmentoutline"><a class="anchor" href="#_fragmentoutline"></a>FragmentOutline</h3>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>getNumber()</code></dt>
+<dd>
+<p>The outline number of the line as it is displayed, such as <code>4.2</code>. It is an empty text when the line
+has no number, and also when it has no nested lines, because only a line with nested lines displays its number.</p>
+</dd>
+<dt class="hdlist1"><code>getNestingLevel()</code></dt>
+<dd>
+<p>1 for a line at the top of its section or template, one more for each line it is nested in. 0
+for a fragment of kind <code>TEMPLATE</code>.</p>
+</dd>
+<dt class="hdlist1"><code>getHeadingLevel()</code></dt>
+<dd>
+<p>For a heading, the number of headings it is nested in, plus 1. 0 for any other fragment.</p>
+</dd>
+<dt class="hdlist1"><code>getNavIdBody()</code></dt>
+<dd>
+<p>For a heading with an outline number or a tag, its navigation address in its own section or
+template: the numbers and tags of the headings it is nested in, the outermost first, then its own, joined by <code>_</code>
+(<code>OutlineAddress.SEPARATOR</code>), such as <code>5_1_10</code> or <code>1_notice-info</code>. An empty text for any other fragment.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>All these values are those of the line in its own section or callable template.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_outlineoffset"><a class="anchor" href="#_outlineoffset"></a>OutlineOffset</h3>
+<div class="paragraph">
+<p>The translator translates a callable template once, and the template is displayed wherever it is invoked. So the
+levels and the navigation id of its lines depend on where they are displayed. The call of a template passes what the
+invoking line puts above the lines of the template, which take its place:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>getNestingLevelOffset()</code></dt>
+<dd>
+<p>The nesting level of the invoking line, minus 1.</p>
+</dd>
+<dt class="hdlist1"><code>getHeadingLevelOffset()</code></dt>
+<dd>
+<p>The number of headings that the invoking line is nested in.</p>
+</dd>
+<dt class="hdlist1"><code>getNavIdPrefix()</code></dt>
+<dd>
+<p>The navigation address of the nearest heading above the invoking line that has an outline number
+or a tag, or an empty text when there is none.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>The call of any other fragment passes <code>OutlineOffset.NONE</code>: 0, 0 and an empty text. The outline of a line already
+counts the lines above it in its own section or template.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_where_a_line_is_displayed"><a class="anchor" href="#_where_a_line_is_displayed"></a>Where a line is displayed</h3>
+<div class="paragraph">
+<p>Where a line is displayed, its values are those of its outline, combined with the offsets of all the template
+calls that led to it:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>its nesting level is the sum of the nesting level offsets of these calls, plus its own nesting level;</p>
+</li>
+<li>
+<p>for a heading, its heading level is the sum of the heading level offsets of these calls, plus its own heading
+level; for any other line it stays 0;</p>
+</li>
+<li>
+<p>its navigation id is the navigation id prefixes of these calls, then its own navigation id body, joined by <code>_</code>,
+followed by a suffix that your markup generator adds (see <a href="#_navigation_ids">Navigation ids</a>).</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>A template can be invoked from several places, so these sums are known only when the notice is displayed. Your
+markup generator must carry them from call to call. Each fragment receives the offsets of the calls that led to it,
+and passes them on to the fragments that it calls. When it calls a template, it adds the offset of the call. The
+Notice Viewer does this with three hidden parameters, one for each value (see <a href="#_reference_the_notice_viewer">Reference: the Notice Viewer</a>).</p>
+</div>
+<div class="paragraph">
+<p>For example:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">--- TEMPLATE t ---
+DISPLAY T1;
+	#tag DISPLAY T2;
+		DISPLAY T3;
+			DISPLAY T4;
+--- MAIN ---
+DISPLAY A;
+	1 DISPLAY B;
+		INVOKE t();
+		DISPLAY D;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The line <code>INVOKE t();</code> has nesting level 3 and is nested in one heading, <code>1</code>. It calls <code>t</code> with the nesting level
+offset 2, the heading level offset 1 and the navigation id prefix <code>1</code>. In the template, the line <code>#tag</code> has nesting
+level 2, heading level 1 and navigation id body <code>tag</code>. So it is displayed at nesting level 4, as a heading of level 2,
+with the navigation id <code>1_tag</code> followed by the suffix.</p>
+</div>
+<div class="paragraph">
+<p>Where the lines are displayed, their nesting levels are: A 1, B 2, T1 3, T2 4, T3 5, T4 6, D 3. Their heading levels
+are: B 1, T2 2, and 0 for all other lines.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_navigation_ids"><a class="anchor" href="#_navigation_ids"></a>Navigation ids</h3>
+<div class="paragraph">
+<p>A navigation id identifies a heading where it is displayed, so that a navigation entry can link to it. It has three
+parts:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>The <strong>prefix</strong>, from the calls that led to the line: its place in the whole notice.</p>
+</li>
+<li>
+<p>The <strong>body</strong>, from <code>getNavIdBody()</code>: its place in its own section or template.</p>
+</li>
+<li>
+<p>The <strong>suffix</strong>, which your markup generator adds when the notice is displayed. It tells apart the occurrences for
+which the heading is displayed. For example, a heading displayed for each lot needs a different id for each lot.
+In XSLT, <code>generate-id()</code> of the context element does this.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>A link must be able to reach a heading displayed in the main section by its navigation id. A heading displayed in
+the navigation section is a navigation entry. It links to the heading of the main section that has the same
+navigation id, and what it displays becomes the text of the link (see
+<a href="../efx/language-reference/templates/sections.html#tpl-navigation-section" class="xref page">Navigation section</a>). A heading displayed
+in the summary section is neither.</p>
+</div>
+<div class="paragraph">
+<p>The suffix comes from the occurrence for which the line is displayed. So a navigation entry finds its heading only
+when both are displayed for the same occurrence. The translator checks that a heading of the main section has the
+address of each navigation entry, but it cannot check that the occurrence is the same.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_composenoticeheader"><a class="anchor" href="#_composenoticeheader"></a>composeNoticeHeader</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">Markup composeNoticeHeader(Map&lt;HeaderPart, Markup&gt; parts, List&lt;Markup&gt; lines,
+    TranslatorContext translatorContext);</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Puts the header of the notice together, from the lines of the header section (see
+<a href="../efx/language-reference/templates/sections.html#tpl-header-section" class="xref page">Header section</a>):</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>parts</code></dt>
+<dd>
+<p>For each part of the header that the template displays, the call of the line that displays it, already
+wrapped in its context loop. The keys are the values of the enumeration <code>HeaderPart</code>, in the package
+<code>eu.europa.ted.efx.model.templates</code>: <code>HEADING</code>, <code>SUBHEADING</code>, <code>TITLE</code>, <code>COUNTRY</code>, <code>MAIN_CLASSIFICATION</code>,
+<code>MAIN_NATURE</code>, <code>FORM_TYPE</code>, <code>NOTICE_TYPE</code>, <code>PUBLICATION_NUMBER</code>, <code>OJ_ISSUE</code> and <code>PUBLICATION_DATE</code>. The entries come
+in the order of <code>HeaderPart</code>. A part that the template does not display has no entry.</p>
+</dd>
+<dt class="hdlist1"><code>lines</code></dt>
+<dd>
+<p>The calls of the normal lines at the top of the header section, after the parts, in their order.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>The translator calls this method once for each EFX-2 template file, also when the file has no header section: then
+both are empty. It passes the result to <code>composeOutputFile</code>.</p>
+</div>
+<div class="paragraph">
+<p>Each line of the header section is a fragment, like the lines of the other sections: the translator defines it with
+<code>composeFragmentDefinition</code>. A line that displays a part is a normal line at the top: <code>FragmentKind.NORMAL</code>, without
+an outline number, at nesting level 1 and heading level 0, without nested lines. For <code>HEADING</code> and <code>SUBHEADING</code>, the
+caption is empty. Nothing in the definition shows which part the line displays: only the key of <code>parts</code> does.</p>
+</div>
+<div class="paragraph">
+<p>The names of the parts tell your markup generator what each part shows, so it can place each one. For example, the
+Notice Viewer writes the title in the title of the HTML page, and the other parts above the display of the notice.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_composeoutputfile"><a class="anchor" href="#_composeoutputfile"></a>composeOutputFile</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">Markup composeOutputFile(List&lt;Markup&gt; globals, List&lt;Markup&gt; mainSection,
+    List&lt;Markup&gt; summarySection, List&lt;Markup&gt; navigationSection, Markup header,
+    List&lt;Markup&gt; fragments);</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Puts the output file together:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>globals</code></dt>
+<dd>
+<p>The global declarations, in the order of the template file.</p>
+</dd>
+<dt class="hdlist1"><code>mainSection</code>, <code>summarySection</code>, <code>navigationSection</code></dt>
+<dd>
+<p>The calls of the lines at the top of each section, already
+wrapped in their context loops. A section that the template file does not have is an empty list.</p>
+</dd>
+<dt class="hdlist1"><code>header</code></dt>
+<dd>
+<p>The header of the notice, as <code>composeNoticeHeader</code> put it together.</p>
+</dd>
+<dt class="hdlist1"><code>fragments</code></dt>
+<dd>
+<p>The definitions of all fragments: those of the callable templates first, then those of the sections.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>The header, the summary and the navigation are separate views of the same notice. Your markup generator decides
+where and how to display each of them.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_deprecated_methods"><a class="anchor" href="#_deprecated_methods"></a>Deprecated methods</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The interface keeps older forms of several methods, marked <code>@Deprecated(forRemoval = true)</code>. They have default
+implementations, and the translator does not call them. Do not override them: they will disappear before version
+2.0.0. They include the forms of <code>composeFragmentDefinition</code> without a <code>FragmentOutline</code>, the form of
+<code>renderFragmentInvocation</code> without an <code>OutlineOffset</code>, the forms of the render methods without a
+<code>TranslatorContext</code>, the forms of <code>composeOutputFile</code> without a <code>header</code>, and the forms of <code>renderVariableExpression</code>
+without a <code>fieldType</code>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_reference_the_notice_viewer"><a class="anchor" href="#_reference_the_notice_viewer"></a>Reference: the Notice Viewer</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The <a href="https://github.com/OP-TED/eforms-notice-viewer">eForms Notice Viewer</a> is a sample application that translates
+view templates into XSLT and displays notices in HTML. Its markup generator is an example of a complete
+implementation:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>eu.europa.ted.eforms.viewer.generator.sdk1.XslMarkupGenerator</code> implements all methods. Each method fills a
+FreeMarker template, in <code>src/main/resources/templates/xsl-markup/html/</code>: <code>fragment_definition.ftl</code> writes an
+<code>xsl:template</code>, <code>fragment_invocation.ftl</code> an <code>xsl:call-template</code>, <code>context_loop.ftl</code> an <code>xsl:for-each</code>, and
+<code>output_file.ftl</code> the stylesheet.</p>
+</li>
+<li>
+<p><code>eu.europa.ted.eforms.viewer.generator.sdk2.XslMarkupGenerator</code> extends it for EFX-2 and carries the outline from
+call to call. Every fragment receives three parameters, <code><em>navIdPrefix</code>, <code></em>nestingLevelOffset</code> and
+<code><em>headingLevelOffset</code>, and passes them on in its calls, extended with the offset of each template call. A
+heading receives the id <code>concat($</em>navIdPrefix, '&lt;body&gt;', '-', generate-id())</code>. You cannot declare names that
+start with <code>__</code> in EFX, so these parameters cannot have the same name as a parameter of a template.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>For example, the line <code>WITH ND-SubNode INVOKE t('x');</code> of the template file above, nested under the heading <code>1</code>,
+becomes this fragment (apart from differences in white space):</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-xml hljs" data-lang="xml">&lt;xsl:template name="body0102"&gt;
+  &lt;xsl:param name="__navIdPrefix"/&gt;
+  &lt;xsl:param name="__nestingLevelOffset"/&gt;
+  &lt;xsl:param name="__headingLevelOffset"/&gt;
+  &lt;xsl:call-template name="t"&gt;
+    &lt;xsl:with-param name="label" select="'x'"/&gt;
+    &lt;xsl:with-param name="__navIdPrefix" select="concat($__navIdPrefix, '1_')"/&gt;
+    &lt;xsl:with-param name="__nestingLevelOffset" select="$__nestingLevelOffset + 1"/&gt;
+    &lt;xsl:with-param name="__headingLevelOffset" select="$__headingLevelOffset + 1"/&gt;
+  &lt;/xsl:call-template&gt;
+&lt;/xsl:template&gt;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The fragment has the kind <code>INVOCATION</code>, so it writes no <code>section</code> of its own.</p>
+</div>
+<div class="paragraph">
+<p>The Notice Viewer is a sample: it shows how to use the toolkit, but it is not meant for use in production without
+changes.</p>
+</div>
+<hr>
+<div class="paragraph">
+<p><strong>See also:</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="expression-model.html" class="xref page">The expression and markup model</a></p>
+</li>
+<li>
+<p><a href="implementing-script-generator.html" class="xref page">Implementing ScriptGenerator</a></p>
+</li>
+<li>
+<p><a href="wiring-and-running.html" class="xref page">Assembling and running a translator</a></p>
+</li>
+<li>
+<p><a href="../efx/language-reference/templates/template-lines.html" class="xref page">Template lines</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</article>
+    <div id="widgetContainer">
+      <article class="widget">
+<div class="widget-title">
+    <p>Access other sites in the TED family</p>
+  </div>
+  <div class="links">
+    <a href="https://enotices2.ted.europa.eu/" target="_blank">eNotices2</a>
+    <a href="https://developer.ted.europa.eu/" target="_blank">TED Developer Portal</a>
+    <a href="https://ted.europa.eu/" target="_blank">TED Website</a>
+  </div>
+</article>
+    </div>
+  </div>
+</main>
+
+<script>
+  // Get the current URL
+  var url = window.location.href;
+
+  // Check if the URL ends with 'home/index.html'
+  if (!url.endsWith('/home/index.html')) {
+    // If it doesn't, hide the widget
+    document.getElementById('widgetContainer').style.display = 'none';
+  }
+</script></div>
+<script src="../../../_/js/site.js"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script src="../../../_/js/vendor/docsearch-2.6.3.js"></script>
+<script src="../../../_/js/vendor/search-algolia.js" id="search-script" data-api-key="7bd6f4bbe2cb3188cd99f1625cb00f75" data-api-id="BE8MR7O2G7" data-index-name="ted-docs-idx"></script>
+<!-- Cookie Consent Kit -->
+  <script type="application/json">
+    {
+      "utility" : "cck",
+      "url": {
+        "en": "https://ted.europa.eu/en/cookie-choice",
+        "fr": "https://ted.europa.eu/fr/cookie-choice"
+      },
+      "appendix": {
+        "en": "We use cookies to improve your experience and analyze our traffic.",
+        "fr": "Nous utilisons des cookies pour améliorer votre expérience et analyser notre trafic."
+      },
+      "target": true
+    }
+    </script>
+    
+  <!-- Cookie Consent Kit -->
+  <script>
+    window.addEventListener("cck_all_accepted", function () {
+      var consentAccepted = {consents: {analytics: {status: 1}}};
+      ppms.cm.api('setComplianceSettings', consentAccepted, function (new_consent) { });
+    });
+    window.addEventListener("cck_technical_accepted", function () {
+      var consentRejected = {consents: {analytics: {status: 0}}};
+      ppms.cm.api('setComplianceSettings', consentRejected, function (new_consent) { });
+    });
+  </script>
+<div class="footer">
+    <div class="three-columns">
+
+        <div class="col-md-12 col-lg-4">
+            <div class="ls-footer-logo-DD"><a href="https://docs.ted.europa.eu/home/index.html"><img
+                        alt="TED Developer Docs" class="ls-op" src="../../../_/img/ted-logo-footer2.png"
+                        height="48" /></a></div>
+            <span class="ted-footer__title ted-footer__title--main"></span>
+            <div class="ted-footer__rich-text">
+                <p>This website is managed by:
+                    <u>
+                        <a href="https://op.europa.eu/en/home" target="_blank">Publications Office of the European
+                            Union</a>
+                    </u>
+                </p>
+
+            </div>
+        </div>
+
+        <div class="col-md-12 col-lg-4">
+
+            <h3 class="ted-footer__title">Need Help?</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/en/help-page">Help</a></li>
+                <li class="li-footer"><a href="https://ted.europa.eu/en/contact">Contact the TED Helpdesk</a></li>
+            </ul>
+
+            <h3 class="ted-footer__title">Follow us</h3>
+            <ul class="ul-footer">
+                <li class="li-footer">
+                    <a href="https://x.com/EUPublications"> <img src="../../../_/img/twitter.svg"
+                            class="icon-footer" /><span>X/Twitter</span></a>
+                    <a href="https://www.youtube.com/playlist?list=PLT5rARDev_rkQdFimoHlpv2Och1H0uBLs"><img
+                            src="../../../_/img/youtube.svg" class="icon-footer-2nd" /><span>YouTube</span></a>
+                </li>
+            </ul>
+
+            <h3 class="ted-footer__title">Legal</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/en/legal-notice" target="_blank">Legal Notice</a>
+                </li>
+                <li class="li-footer"><a href="https://ted.europa.eu/en/cookie-choice" target="_blank">Cookies</a>
+                </li>
+                <li class="li-footer"><a
+                        href="https://ted.europa.eu/en/accessibility"
+                        target="_blank">Accessibility</a>
+                </li>
+            </ul>
+
+        </div>
+
+        <div class="col-md-12 col-lg-4">
+
+            <h3 class="ted-footer__title">About us</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/">About TED</a></li>
+            </ul>
+
+            <h3 class="ted-footer__title">Other services</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/TED/main/HomePage.do">EU tenders</a></li>
+                <li class="li-footer"><a href="https://data.europa.eu/en">European data</a></li>
+                <li class="li-footer"><a href="https://op.europa.eu/en/web/eu-vocabularies">EU vocabularies</a></li>
+                <li class="li-footer"><a href="https://cordis.europa.eu/">EU research results</a></li>
+                <li class="li-footer"><a href="https://op.europa.eu/en/web/who-is-who">EU Whoiswho</a></li>
+                <li class="li-footer"><a href="https://op.europa.eu/en/web/librarians-corner">EU publications</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="three-columns">
+        <div class="col-md-12 col-lg-4">
+            <!--<h2 class="sr-only" id="section-title-op">Publications Office of the European Union</h2> -->
+
+            <div class="ls-footer-logo"><a aria-labelledby="section-title-op" href="/"><img alt="European Union"
+                        class="ls-op" /></a></div>
+            <span class="ted-footer__title ted-footer__title--main"></span>
+           
+            <div class="ted-footer__rich-text">
+                <p class="byline-footer">Discover more on <a class="ls-underline" href="https://europa.eu/en/home"><span
+                            style="word-break: keep-all; white-space: nowrap; text-decoration: underline!important">europa.eu</span></a>
+                </p>
+
+            </div>
+        </div>
+        <div class="col-md-12 col-lg-4">
+            <h3 class="ted-footer__title">Contact the EU</h3>
+
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="tel:0080067891011">Call us 00 800 6 7 8 9 10 11</a></li>
+                <li class="li-footer"><a href="https://european-union.europa.eu/contact-eu/call-us_en">Use other
+                        Telephone options</a></li>
+                <li class="li-footer"><a href="https://european-union.europa.eu/contact-eu/write-us_en">Write to us via
+                        our contact forms</a></li>
+                <li class="li-footer"><a href="https://european-union.europa.eu/contact-eu/meet-us_en">Meet us at one of
+                        the EU centres</a></li>
+
+            </ul>
+
+        </div>
+        <div class="col-md-12 col-lg-4">
+             <h3 class="ted-footer__title">Social Media</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a
+                        href="https://european-union.europa.eu/contact-eu/social-media-channels_en#/search"><i
+                            aria-hidden="true" class="gs-icon-twitter"></i>Search of EU social media channels</a></li>
+
+            </ul>
+            <h3 class="ted-footer__title">EU institutions and bodies</h3>
+
+            <ul class="ul-footer">
+                <li class="li-footer institutions"><a href="https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies/search-all-eu-institutions-and-bodies_en">Search all EU institutions and bodies</a></li>
+               
+            </ul>
+        </div>
+    </div>
+</div>  </body>
+</html>

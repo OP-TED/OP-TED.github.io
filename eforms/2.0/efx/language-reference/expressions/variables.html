@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Variables :: TED Developer Docs</title>
+    <meta name="generator" content="Antora 3.1.7">
+    <link rel="stylesheet" href="../../../../../_/css/site.css">
+    <link rel="stylesheet" href="../../../../../_/css/custom.css">
+    <link rel="stylesheet" href="../../../../../_/css/vendor/docsearch-2.6.3.css">
+        <link rel="apple-touch-icon" sizes="180x180" href="../../../../../_/img/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../../../../_/img/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../../../../_/img/icons/favicon-16x16.png">
+    <link rel="mask-icon" href="../../../../../_/img/icons/safari-pinned-tab.svg" color="#5bbad5">
+    <link rel="shortcut icon" href="../../../../../_/img/icons/favicon.ico">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="msapplication-config" content="../../../../../_/img/icons/browserconfig.xml">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="stylesheet" href="../../../../../_/css/custom.css">
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <meta content="IE=edge" http-equiv="X-UA-Compatible" />
+<meta name="google-site-verification" content="google8bce9cd167a02a39.html" />
+<script>var uiRootPath = '../../../../../_'</script>
+<script defer src="https://webtools.europa.eu/load.js" type="text/javascript"></script>  </head>
+  <body class="article">
+ <!-- Piwik PRO Tracking Code -->
+ <!-- followed the istructions bellow -->
+<!-- citnet.tech.ec.europa.eu/CITnet/jira/secure/attachment/3485014/OP_PiwikPRO_TED-docs-installation-CCK-web-analytics_v1.txt -->
+  <script type="text/javascript">
+    (function (window, document, dataLayerName, id) {
+      window[dataLayerName] = window[dataLayerName] || [], window[dataLayerName].push({start: (new Date).getTime(), event: "stg.start"});
+      var scripts = document.getElementsByTagName('script')[0], tags = document.createElement('script');
+      function stgCreateCookie(a, b, c) {var d = ""; if (c) {var e = new Date; e.setTime(e.getTime() + 24 * c * 60 * 60 * 1e3), d = "; expires=" + e.toUTCString(); f = "; SameSite=Strict"} document.cookie = a + "=" + b + d + f + "; path=/"}
+      var isStgDebug = (window.location.href.match("stg_debug") || document.cookie.match("stg_debug")) && !window.location.href.match("stg_disable_debug"); stgCreateCookie("stg_debug", isStgDebug ? 1 : "", isStgDebug ? 14 : -1);
+      var qP = []; dataLayerName !== "dataLayer" && qP.push("data_layer_name=" + dataLayerName), isStgDebug && qP.push("stg_debug"); var qPString = qP.length > 0 ? ("?" + qP.join("&")) : "";
+      tags.async = !0, tags.src = "https://analytics.webanalytics.op.europa.eu/containers/" + id + ".js" + qPString, scripts.parentNode.insertBefore(tags, scripts);
+      !function (a, n, i) {a[n] = a[n] || {}; for (var c = 0; c < i.length; c++)!function (i) {a[n][i] = a[n][i] || {}, a[n][i].api = a[n][i].api || function () {var a = [].slice.call(arguments, 0); "string" == typeof a[0] && window[dataLayerName].push({event: n + "." + i + ":" + a[0], parameters: [].slice.call(arguments, 1)})}}(i[c])}(window, "ppms", ["tm", "cm"]);
+    })(window, document, 'dataLayer', '363c8269-fce7-42d6-88eb-0abc9e22ea96');
+  </script><script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js" crossorigin="anonymous"></script>
+<script defer src="https://europa.eu/webtools/load.js?globan=1110" type="text/javascript"></script>
+<div class="eu-flag">
+    <nav class="navbar-scrollable">
+        <div class="navbar-brand">
+
+            <div class="eu-emblem" style="display: inline-block;">
+                <!-- flag and logo-->
+                <a href="https://european-union.europa.eu/index_en" target="_blank">
+                    <div class="eu-emblem-std-en"><span></span>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+        <div class="sep-frame">
+            <div class="rect-grey"></div>
+        </div>
+    </nav>
+
+</div>
+
+<div class="eu-tenders">
+    <nav class="navbar">
+        <div class="text-eu-tenders">
+            <a href="https://ted.europa.eu/en/" target="_blank">EU tenders</a>
+        </div>
+        <div id="topbar-nav" class="navbar-menu">
+
+            <div class="text-eu-subtext-text">
+                <a href="https://docs.ted.europa.eu">TED Developer Docs</a>
+            </div>
+            <div class="text-eu-subtext-label">
+                <a href="https://docs.ted.europa.eu">Documentation for TED developers and eSenders</a>
+            </div>
+            <div class="navbar-end">
+                <div class="navbar-item search">
+                    <input id="search-input" type="text" placeholder="Search docs">
+                </div>
+            </div>
+        </div>
+    </nav>
+</div>
+<div class="body">
+<div class="nav-container" data-component="eforms" data-version="2.0">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../../../index.html">eForms SDK</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/FAQ/index.html">Frequently Asked Questions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/preview/index.html">Preview Environment</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/roadmap/index.html">SDK Roadmap</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/active-versions/index.html">Active SDK Versions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/versioning/index.html">SDK Versioning</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>General Reference</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../../schema/index.html">eForms Specification</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/introduction.html">Introduction</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/documents-forms-and-notices.html">Documents, forms &amp; notices</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/notice-content.html">Notice content</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Elements</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../schema/schemas.html">Schemas</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../schema/notices-xml-structure.html">Notices XML structure</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../schema/notice-information.html">Notice information</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../schema/procedure-lot-part-information.html">Procedure, Group of Lots, Lot &amp; Part related information</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../schema/competition-results.html">Competition Results</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../schema/parties.html">Parties</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/change-notice.html">Change notice</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/contract-modification-notice.html">Contract Modification Notice</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/withheld-publication.html">Withheld publication of information</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/codelists-and-fields.html">Codelists and Fields</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/identifiers.html">Identifiers</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/acronyms-and-abbreviations.html">Acronyms &amp; abbreviations</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/terms-and-definitions.html">Terms &amp; definitions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/other-resources.html">Other Resources</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../../reference/index.html">Metadata Reference</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../reference/business-terms/index.html">Business Terms</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../reference/business-rules/index.html">Business Rules</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../reference/code-lists/index.html">Codelists</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>SDK Contents</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../../fields/index.html">Field metadata</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../fields/xml-structure.html">XML Structure</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../codelists/index.html">Codelists</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../notice-types/index.html">Notice Types</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../viewer-templates/index.html">View Templates</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../translations/index.html">Translations</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../schemas/index.html">XML Schemas</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../schematrons/index.html">Schematron</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../efx-grammar.html">EFX grammar</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>EFX</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../index.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../index.html">Language Reference</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Foundations</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../foundations/lexical-structure.html">Lexical structure</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../foundations/notice-data.html">Notice data</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../foundations/context.html">Context</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../foundations/data-types.html">Data types</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../foundations/typing.html">Typing</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Expressions</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="expression-forms.html">Expression forms</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="literals.html">Literals</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="references.html">References</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="3">
+    <a class="nav-link" href="variables.html">Variables</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="operators.html">Operators</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="conditional.html">Conditional expression</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="sequences.html">Sequences and iteration</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="function-calls.html">Function calls</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="regular-expressions.html">Regular expressions</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../functions/index.html">Built-in functions</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/conversion.html">Conversion functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/text.html">Text functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/numeric.html">Numeric functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/indicator.html">Indicator functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/date-time-duration.html">Date, time and duration functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/sequence.html">Sequence functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/template-only.html">Template-only functions</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Templates</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../templates/template-file.html">Template files</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../templates/declarations.html">Declarations</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../templates/sections.html">Sections</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../templates/template-lines.html">Template lines</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../templates/content.html">Template content</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Rules</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../rules/rules-file.html">Rules files</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../rules/declarations.html">Declarations</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../rules/validation-stages.html">Validation stages</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../rules/rule-sets.html">Rule-sets</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../rules/rule-clauses.html">Rules and rule clauses</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Appendices</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../appendices/operator-precedence.html">Operator precedence</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../appendices/type-conversions.html">Type conversions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../appendices/syntax-summary.html">Syntax summary</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../appendices/keywords.html">Keywords</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../appendices/changes-from-efx-1.html">Changes from EFX-1</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../appendices/glossary.html">Glossary</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../appendices/index-of-terms.html">Index</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Developer Guide</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../guide/index.html">Start Here</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../guide/understanding-the-sdk.html">Understanding the SDK</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../guide/sdk-glossary.html">SDK glossary</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Working with the SDK</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../guide/notice-forms.html">Create the forms</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../guide/xml-generation.html">Generate XML</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../guide/visualisation.html">Visualise notices</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../guide/validation.html">Validate notices</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../guide/implementing-eforms-without-the-sdk.html">Working without the SDK</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Java Libraries</strong></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../../efx-toolkit/index.html">EFX Toolkit</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../efx-toolkit/getting-started.html">Getting started</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../efx-toolkit/which-translator.html">Choosing a translator</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Implementation guide</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/expression-model.html">The expression and markup model</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/implementing-script-generator.html">Implementing ScriptGenerator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/implementing-markup-generator.html">Implementing MarkupGenerator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/implementing-validator-generator.html">Implementing ValidatorGenerator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/using-symbol-resolver.html">Using the symbol resolver</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/wiring-and-running.html">Assembling and running a translator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/testing.html">Testing a translator</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../efx-toolkit/working-with-types.html">Working with EFX types</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Architecture</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/type-resolution.html">Type system internals</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/call-stack-architecture.html">Call stack architecture</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/symbol-resolver.html">Symbol resolver architecture</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/eforms-core/index.html">eForms Core Library</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Sample Applications</strong></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/notice-viewer/index.html">Notice Viewer (Java)</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/notice-editor/index.html">Notice Editor (Java)</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+      <div class="context">
+          <span class="title">eForms SDK</span>
+          <span class="version">2.0.0-alpha</span>
+      </div>
+  <ul class="components">
+      <li class="component is-current">
+        <a class="title" href="../../../../latest/index.html">eForms SDK</a>
+        <ul class="versions">
+            <li class="version is-current">
+              <a href="../../../index.html">2.0.0-alpha</a>
+            </li>
+            <li class="version is-latest">
+              <a href="../../../../latest/index.html">1.16</a>
+            </li>
+            <li class="version">
+              <a href="../../../../1.15/index.html">1.15</a>
+            </li>
+            <li class="version">
+              <a href="../../../../1.14/index.html">1.14</a>
+            </li>
+            <li class="version">
+              <a href="../../../../1.13/index.html">1.13</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../../../EPO/latest/index.html">eProcurement Ontology</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../../../EPO/latest/index.html">5.2.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/5.1/index.html">5.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/5/index.html">5.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/4.2/index.html">4.2.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/4.1/index.html">4.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/4/index.html">4.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/3.1/index.html">3.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/3.0.1/index.html">3.0.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/2.0.1/index.html">2.0.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/2.0.0/index.html">2.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/1.0.0/index.html">1.0.0</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../../../ESPD-EDM/latest/index.html">ESPD EDM</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../../../ESPD-EDM/latest/index.html">4.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/4.0.0/index.html">4.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/3.3.0/index.html">3.3.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/3.2.0/index.html">3.2.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/3.1.0/index.html">3.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/3.0.1/index.html">3.0.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/2.1.1/index.html">2.1.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/2.0.2/index.html">2.0.2</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/1.0.2/index.html">1.0.2</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../../../M2O/latest/index.html">Model2Owl Documentation</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../../../M2O/latest/index.html">3.1.0</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../../../api/latest/index.html">TED API</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../../../api/latest/index.html">3.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../api/2.0/index.html">2.0</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../../../ODS/latest/index.html">TED Open Data</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../../../ODS/latest/index.html">1.0</a>
+            </li>
+        </ul>
+      </li>
+  </ul>
+</div>    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../../../../../home/index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../../../index.html">eForms SDK</a></li>
+    <li><a href="../index.html">Language Reference</a></li>
+    <li>Expressions</li>
+    <li><a href="variables.html">Variables</a></li>
+  </ul>
+</nav>
+<div class="page-versions">
+  <button class="version-menu-toggle" title="Show other versions of page">2.0.0-alpha</button>
+  <div class="version-menu">
+    <a class="version is-current" href="variables.html">2.0.0-alpha</a>
+    <a class="version is-missing" href="../../../../latest/index.html">1.16</a>
+    <a class="version is-missing" href="../../../../1.15/index.html">1.15</a>
+    <a class="version is-missing" href="../../../../1.14/index.html">1.14</a>
+    <a class="version is-missing" href="../../../../1.13/index.html">1.13</a>
+  </div>
+</div>
+</div>
+  <div class="content">
+    <aside class="toc sidebar" data-title="Contents" data-levels="1">
+  <div class="toc-menu"></div>
+</aside>
+    <article class="doc">
+<h1 class="page">Variables</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>A variable gives a name to a value. EFX computes the value once, and you can then use it as often as you need. Every
+variable has a data type, which you write in its declaration, and receives its value when you declare it. Besides
+ordinary variables, EFX has three other kinds of variable:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>context variables, which name a place in the notice;</p>
+</li>
+<li>
+<p>dynamic variables, which hold the result of a call to an external service;</p>
+</li>
+<li>
+<p>iterator variables, which take each item of a sequence in turn.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The last entry on this page explains where you can use each variable.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="expr-variable-declaration"><a class="anchor" href="#expr-variable-declaration"></a>Variable declaration</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A variable declaration creates a variable of a given type and gives it its value.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>LET &lt;type&gt;:$&lt;variable-name&gt; = &lt;expression&gt;;
+LET &lt;type&gt;*:$&lt;variable-name&gt; = &lt;sequence-expression&gt;;
+&lt;type&gt;:$&lt;variable-name&gt; = &lt;expression&gt;
+&lt;type&gt;*:$&lt;variable-name&gt; = &lt;sequence-expression&gt;</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;type&gt;</dt>
+<dd>
+<p>the data type of the variable: <code>text</code>, <code>indicator</code>, <code>number</code>, <code>date</code>, <code>time</code> or <code>duration</code> (see
+<a href="../foundations/data-types.html" class="xref page">Data types</a>). The types <code>context</code> and <code>dynamic</code> have their own
+entries: <a href="#expr-context-variable">Context variable</a> and <a href="#expr-dynamic-variable">Dynamic variable</a>.</p>
+</dd>
+<dt class="hdlist1"><code>*</code></dt>
+<dd>
+<p>makes the variable a sequence of values of that type (see
+<a href="../foundations/data-types.html#type-sequence" class="xref page">Sequence</a>).</p>
+</dd>
+<dt class="hdlist1">&lt;variable-name&gt;</dt>
+<dd>
+<p>the name of the variable (see
+<a href="../foundations/lexical-structure.html#lex-identifiers" class="xref page">Identifiers</a>). Names are
+case-sensitive and can contain hyphens, for example <code>$lot-ids</code>. You write the name directly after <code>$</code>, without a space.</p>
+</dd>
+<dt class="hdlist1">&lt;expression&gt;</dt>
+<dd>
+<p>an expression of the declared type that gives a single value (scalar).</p>
+</dd>
+<dt class="hdlist1">&lt;sequence-expression&gt;</dt>
+<dd>
+<p>an expression of the declared type, for example a sequence in square brackets, a field
+reference, a codelist reference, an iteration or a function that returns a sequence. You can also write a single
+value, which counts as a sequence of one value.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>The first two forms are stand-alone declarations, and you end them with a semicolon. You write them in three places:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>at the beginning of a template file, before its template lines (see
+<a href="../templates/declarations.html#tpl-global-variable" class="xref page">Global variable</a>);</p>
+</li>
+<li>
+<p>at the beginning of a rules file, before its first validation stage (see
+<a href="../rules/declarations.html#rul-global-variable" class="xref page">Global variable (in rules files)</a>);</p>
+</li>
+<li>
+<p>at the beginning of a validation stage, before its first rule-set (see
+<a href="../rules/validation-stages.html#rul-stage-variable" class="xref page">Stage variable</a>).</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>You write the last two forms in the <code>WITH</code> clause of a template line or a rule-set, before or after the context,
+separated by commas (see
+<a href="../templates/template-lines.html#tpl-context-declaration" class="xref page">Context declaration</a> and
+<a href="../rules/rule-sets.html#rul-with-clause" class="xref page"><code>WITH</code> clause</a>).</p>
+</div>
+<div class="paragraph">
+<p>A single expression cannot declare variables. It receives values through parameters instead (see
+<a href="expression-forms.html#expr-parameters-of-a-single-expression" class="xref page">Parameters of a single expression</a>).</p>
+</div>
+<div class="paragraph">
+<p>You can put spaces around the colon and the equals sign.</p>
+</div>
+<div class="paragraph">
+<p>EFX computes the expression once, where you declare the variable, and the variable keeps that value. EFX reads a
+declaration at the beginning of a file or of a validation stage from the root of the notice. In a <code>WITH</code> clause, it
+also reads a variable written before the context from the root of the notice. A variable written after the context,
+however, is computed again for each occurrence of the context.</p>
+</div>
+<div class="paragraph">
+<p>The expression must have the declared type. A variable declared without <code>*</code> holds a single value, so its expression
+cannot be one that may give several values, such as a reference to a repeatable field. A variable declared with <code>*</code>
+holds a sequence. Its expression can give a sequence, or a single value, which then becomes a sequence of one value.</p>
+</div>
+<div class="paragraph">
+<p><strong>Restrictions</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>You must give a variable its value when you declare it.</p>
+</li>
+<li>
+<p>You cannot declare a name again where a variable of the same name is visible (see <a href="#expr-scope-of-variables">Scope of variables</a>).</p>
+</li>
+<li>
+<p>A name cannot start with two underscores, because such names are reserved (see
+<a href="../foundations/lexical-structure.html#lex-identifiers" class="xref page">Identifiers</a>).</p>
+</li>
+<li>
+<p>You can write stand-alone declarations only in the places listed above. For example, you cannot write them between
+template lines or between rule-sets.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">LET number:$threshold = 100;
+LET text*:$allowed = ['a', 'b', 'c'];
+WITH ND-Root DISPLAY ${BT-00-Number &gt; $threshold} ${BT-00-Text in $allowed};</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Two variables declared at the beginning of a template file.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">LET number*:$lengths = for text:$x in BT-13-Text return string-length($x);
+WITH ND-Root DISPLAY ${sum($lengths)};</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A sequence variable that receives the result of an iteration.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-RepeatableNode, text:$label = concat('Item ', BT-00-Text-In-Repeatable-Node) DISPLAY ${$label};</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A variable declared after the context. EFX computes it for each occurrence of <code>ND-RepeatableNode</code>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">---- STAGE 1a ----
+LET date:$start = BT-00-StartDate;
+WITH ND-Root, duration:$length = BT-00-EndDate - $start
+  ASSERT $length &lt;= P30D AS ERROR R-AB1-C2D FOR BT-00-EndDate IN *;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A stage variable and a variable of a rule-set, in a rules file.</p>
+</div>
+<div class="listingblock">
+<div class="title">From the SDK (<code>validation/stage-5m.efx</code>)</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">LET text* : $global-lot-ids = BT-137-Lot:rawValue;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A sequence variable declared at the beginning of a validation stage.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="EFX-1"></i>
+</td>
+<td class="content">
+EFX-1 had no variable declarations: the only variables were iterator variables and parameters.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="references.html#expr-variable-reference" class="xref page">Variable reference</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="expr-context-variable"><a class="anchor" href="#expr-context-variable"></a>Context variable</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A context variable gives a name to the context of a template line or a rule-set. With this name, you can still read
+fields from that context after the context has changed.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>WITH context:$&lt;variable-name&gt; = &lt;node-context&gt;
+WITH context:$&lt;variable-name&gt; = &lt;field-context&gt;
+WITH &lt;variable-list&gt;, context:$&lt;variable-name&gt; = &lt;node-context&gt;, &lt;variable-list&gt;</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;variable-name&gt;</dt>
+<dd>
+<p>the name of the variable.</p>
+</dd>
+<dt class="hdlist1">&lt;node-context&gt;</dt>
+<dd>
+<p>a node reference. It can start with a slash and have predicates and an
+<a href="sequences.html#expr-index" class="xref page">index</a>.</p>
+</dd>
+<dt class="hdlist1">&lt;field-context&gt;</dt>
+<dd>
+<p>a field reference. It can start with a slash and have predicates and an index.</p>
+</dd>
+<dt class="hdlist1">&lt;variable-list&gt;</dt>
+<dd>
+<p>optional. Ordinary variable declarations, written before or after the context (see
+<a href="#expr-variable-declaration">Variable declaration</a>).</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>A context variable takes the place of the context in the <code>WITH</code> clause of a template line or a rule-set: it declares
+the context and gives it a name. EFX displays the template line, or checks the rules of the rule-set, once for each
+occurrence of the context. Each time, the variable holds the current occurrence. For the rest of the <code>WITH</code> clause,
+the template line and the rules, see
+<a href="../templates/template-lines.html#tpl-context-declaration" class="xref page">Context declaration</a> and
+<a href="../rules/rule-sets.html#rul-with-clause" class="xref page"><code>WITH</code> clause</a>.</p>
+</div>
+<div class="paragraph">
+<p>You use a context variable before <code>::</code> in a
+<a href="references.html#expr-context-override" class="xref page">context override</a>: <code>$name::field</code>
+reads the field from the occurrence that the variable holds. You need this where the context is no longer the one
+that the variable names: in nested template lines, inside iterations and inside predicates. You can also use the
+variable in the variables declared after it in the same <code>WITH</code> clause.</p>
+</div>
+<div class="paragraph">
+<p>You can also use a context variable that holds a field as a value. It gives the value of that occurrence of the
+field, with the data type of the field. A context variable that holds a node has no value.</p>
+</div>
+<div class="paragraph">
+<p>You can also declare context variables in iterations, with <code>context:$name in …</code> (see <a href="#expr-iterator-variable">Iterator variable</a>).</p>
+</div>
+<div class="paragraph">
+<p><strong>Restrictions</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>A <code>WITH</code> clause has at most one context, so it declares at most one context variable. The context variable is the
+context itself, so it cannot appear among the variables before or after the context.</p>
+</li>
+<li>
+<p>You cannot declare a context variable with <code>LET</code>, and a single expression cannot declare one.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH context:$lot = ND-RepeatableNode DISPLAY ${BT-00-Text-In-Repeatable-Node};
+    WITH ND-RepeatableInRepeatableNode DISPLAY ${BT-23-Text} (${$lot::BT-00-Number-In-Repeatable-Node});</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The nested template line reads a field of the occurrence of <code>ND-RepeatableNode</code> that the outer line names.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">---- STAGE 1a ----
+WITH context:$sub = ND-SubNode, text:$name = $sub::BT-01-SubNode-Text
+  ASSERT $name != '' AS ERROR R-AB1-C2D FOR BT-01-SubNode-Text IN *;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A context variable used in a variable declared after it.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH context:$n = BT-13-Number DISPLAY ${$n + 1};</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A context variable that holds a number field, used as a number.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="EFX-1"></i>
+</td>
+<td class="content">
+In EFX-1, you could declare context variables only in iterations. Naming the context of a template line or a
+rule-set is new in EFX-2.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="../foundations/data-types.html#type-context" class="xref page">Context (variable type)</a>,
+<a href="../foundations/context.html#ctx-context-changes" class="xref page">Context changes</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="expr-dynamic-variable"><a class="anchor" href="#expr-dynamic-variable"></a>Dynamic variable</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A dynamic variable holds the result of a call to a dynamic function, that is, a function that an external service
+evaluates when the notice is validated.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>LET dynamic:$&lt;variable-name&gt; = ?&lt;function-name&gt;(&lt;argument&gt;, &lt;argument&gt;, …);
+dynamic:$&lt;variable-name&gt; = ?&lt;function-name&gt;(&lt;argument&gt;, &lt;argument&gt;, …)</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;variable-name&gt;</dt>
+<dd>
+<p>the name of the variable.</p>
+</dd>
+<dt class="hdlist1">&lt;function-name&gt;</dt>
+<dd>
+<p>the name of a dynamic function declared in the same rules file (see
+<a href="../rules/declarations.html#rul-dynamic-function-declaration" class="xref page">Dynamic function declaration</a>).</p>
+</dd>
+<dt class="hdlist1">&lt;argument&gt;</dt>
+<dd>
+<p>one expression for each parameter of the function, of the type of that parameter. You call a function
+without parameters with empty parentheses.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>The first form is a stand-alone declaration: you write it at the beginning of a rules file or of a validation stage.
+You write the second form in the <code>WITH</code> clause of a rule-set, before or after the context. These are the same places
+as for other variables (see <a href="#expr-variable-declaration">Variable declaration</a>).</p>
+</div>
+<div class="paragraph">
+<p>The value of a dynamic variable is the response of the service. It is an indicator, and you can use it wherever an
+indicator is expected, also in the declaration of other variables. If you use a variable rather than call the
+function in each rule, several rules can share one call.</p>
+</div>
+<div class="paragraph">
+<p>When the call fails, the rules whose condition uses the variable do not report a violation. Instead, the validation
+reports the failure itself, with the severity set in the <code>ON ERROR</code> clause of the dynamic function declaration.</p>
+</div>
+<div class="paragraph">
+<p><strong>Restrictions</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>You can declare dynamic variables in rules files only.</p>
+</li>
+<li>
+<p>The value must be a single call of a dynamic function and nothing else: the call cannot be part of a larger
+expression.</p>
+</li>
+<li>
+<p>You cannot give the result of a dynamic function to a variable of another type, such as <code>indicator</code>. Use the type
+<code>dynamic</code>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">ENDPOINT 'registry' AT 'https://api.example.org';
+LET dynamic:?is-registered(text:$id) CALL API 'registry';
+
+---- STAGE 1a ----
+LET dynamic:$registered = ?is-registered(BT-00-Identifier);
+
+WITH ND-Root
+  ASSERT $registered AS ERROR R-AB1-C2D FOR BT-00-Identifier IN *;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A dynamic variable declared at the beginning of a validation stage and used in a rule.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">ENDPOINT 'registry' AT 'https://api.example.org';
+LET dynamic:?is-registered(text:$id) CALL API 'registry';
+
+---- STAGE 1a ----
+WITH ND-RepeatableNode, dynamic:$registered = ?is-registered(BT-00-Text-In-Repeatable-Node), text:$status = if $registered then 'known' else 'unknown'
+  ASSERT $status == 'known' AS WARNING R-AB1-C2D FOR BT-00-Text-In-Repeatable-Node IN *;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A dynamic variable declared after the context. The function is called for each occurrence of <code>ND-RepeatableNode</code>,
+and another variable uses the result.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="EFX-1"></i>
+</td>
+<td class="content">
+Dynamic variables are new in EFX-2. EFX-1 could read fields of other notices, with <code>notice(…)/BT-…</code>. EFX-2 no longer
+accepts this: a rules file receives information from outside the notice through dynamic functions.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="../rules/declarations.html#rul-dynamic-function-declaration" class="xref page">Dynamic function declaration</a>,
+<a href="../rules/declarations.html#rul-api-endpoint-declaration" class="xref page">API endpoint declaration</a>,
+<a href="function-calls.html#expr-dynamic-function-call" class="xref page">Dynamic function call</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="expr-iterator-variable"><a class="anchor" href="#expr-iterator-variable"></a>Iterator variable</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>An iterator variable takes each item of a sequence in turn. You use it in an iteration or in a quantified expression,
+that is, an expression that tests whether some or every item of a sequence meets a condition.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>&lt;type&gt;:$&lt;variable-name&gt; in &lt;sequence&gt;
+context:$&lt;variable-name&gt; in &lt;node-context&gt;
+context:$&lt;variable-name&gt; in &lt;field-context&gt;</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;type&gt;</dt>
+<dd>
+<p>the type of the items: <code>text</code>, <code>indicator</code>, <code>number</code>, <code>date</code>, <code>time</code> or <code>duration</code>.</p>
+</dd>
+<dt class="hdlist1">&lt;variable-name&gt;</dt>
+<dd>
+<p>the name of the variable.</p>
+</dd>
+<dt class="hdlist1">&lt;sequence&gt;</dt>
+<dd>
+<p>an expression that gives a sequence of the given type. You can also write a single value, which counts
+as a sequence of one value.</p>
+</dd>
+<dt class="hdlist1">&lt;node-context&gt;, &lt;field-context&gt;</dt>
+<dd>
+<p>a node or field reference. It can start with a slash and have predicates and an
+<a href="sequences.html#expr-index" class="xref page">index</a>.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>You declare an iterator variable in the list of iterators of <code>for … return</code> (see
+<a href="sequences.html#expr-iteration" class="xref page">Iteration</a>), or of <code>some … satisfies</code> and
+<code>every … satisfies</code> (see
+<a href="sequences.html#expr-quantified-expression" class="xref page">Quantified expression</a>). EFX
+computes the expression after <code>return</code> or <code>satisfies</code> once for each item, with the variable holding that item. You
+separate several iterators with commas, and each iterator can use the variables of the iterators before it.</p>
+</div>
+<div class="paragraph">
+<p>An iterator variable of type <code>context</code> holds each occurrence of a node or field in turn. You use it before <code>::</code> in a
+<a href="references.html#expr-context-override" class="xref page">context override</a>, to read fields
+from that occurrence. An iteration does not change the context: without <code>$name::</code>, EFX reads a reference in the
+<code>return</code> or <code>satisfies</code> expression from the context of the whole expression. You can also use an iterator variable
+of type <code>context</code> that holds a field as a value, with the data type of the field.</p>
+</div>
+<div class="paragraph">
+<p>You can use the variable only inside the iteration or quantified expression that declares it (see
+<a href="#expr-scope-of-variables">Scope of variables</a>).</p>
+</div>
+<div class="paragraph">
+<p><strong>Restrictions</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The type must match the type of the items of the sequence.</p>
+</li>
+<li>
+<p>An iterator variable holds one item, so you cannot give it a sequence type such as <code>text*</code>.</p>
+</li>
+<li>
+<p>You cannot put a context override before the node or field of a <code>context</code> iterator.</p>
+</li>
+<li>
+<p>You cannot use a name that is already visible (see <a href="#expr-scope-of-variables">Scope of variables</a>).</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">for text:$x in BT-13-Text return upper-case($x)</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">for date:$d in BT-13-Date return year($d)</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">for text:$x in BT-13-Text, text:$y in BT-14-Text[BT-14-Text == $x] return $y</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The second iterator uses the variable of the first.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">some context:$n in ND-RepeatableNode satisfies $n::BT-00-Text-In-Repeatable-Node is present</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>$n</code> holds each occurrence of <code>ND-RepeatableNode</code> in turn, and <code>$n::</code> reads the field from that occurrence.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="EFX-1"></i>
+</td>
+<td class="content">
+In EFX-1, you declared a duration iterator variable with <code>measure:</code> instead of <code>duration:</code>, and you could not put a
+space between the type and the colon.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="#expr-context-variable">Context variable</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="expr-scope-of-variables"><a class="anchor" href="#expr-scope-of-variables"></a>Scope of variables</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The scope of a variable is the part of a file in which the variable is visible, that is, in which you can refer to
+it.</p>
+</div>
+<div class="paragraph">
+<p>A variable is visible from its declaration to the end of the part of the file that contains the declaration, as the
+table shows:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Declared</th>
+<th class="tableblock halign-left valign-top">Visible in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">at the beginning of a template file</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the rest of the file: the later declarations of variables, dictionaries, user-defined functions and callable
+templates, and all the template lines, including those of the header, summary and navigation sections</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">at the beginning of a rules file</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the rest of the file: the later declarations and all the validation stages</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">at the beginning of a validation stage</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the rest of that stage: its later declarations and all its rule-sets</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">in the <code>WITH</code> clause of a template line, including a context variable</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">that template line and the lines nested under it</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">in the <code>WITH</code> clause of a rule-set, including a context variable</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the rest of the <code>WITH</code> clause and all the rules of the rule-set</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">as an iterator variable</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the later iterators of the same list and the expression after <code>return</code> or <code>satisfies</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">as a parameter of a single expression, user-defined function or callable template</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">that expression, the body of the function or the content of the template</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>You can refer to a variable only after its declaration. In a list of declarations, such as the variables of a <code>WITH</code>
+clause, each declaration can use the variables declared before it, but not those declared after it.</p>
+</div>
+<div class="paragraph">
+<p>Two variables with the same name cannot be visible at the same place, so you cannot declare a name again where a
+variable of that name is visible. In other words, a variable cannot hide another one:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>a template line nested under a line that declares <code>$name</code> cannot declare <code>$name</code> again;</p>
+</li>
+<li>
+<p>a rule-set cannot declare a variable with the name of a stage variable or of a global variable;</p>
+</li>
+<li>
+<p>an iteration cannot use the name of a visible variable.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>You can, however, declare the same name in places that do not overlap: in two template lines when neither is nested
+under the other, in two rule-sets, in two validation stages, or in two separate iterations.</p>
+</div>
+<div class="paragraph">
+<p>Names are case-sensitive: <code>$total</code> and <code>$Total</code> are two different variables.</p>
+</div>
+<div class="paragraph">
+<p><strong>Restrictions</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>A variable cannot have the name of a user-defined function, callable template, dictionary or dynamic function
+declared in the same file, even though you write their names differently (with <code>$</code>, with <code>?</code>, or without a prefix).</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">LET number:$max = 100;
+WITH ND-RepeatableNode, text:$name = BT-00-Text-In-Repeatable-Node DISPLAY ${$name};
+    WITH ND-RepeatableInRepeatableNode DISPLAY ${$name}: ${BT-23-Text};
+WITH ND-SubNode, text:$name = BT-01-SubNode-Text DISPLAY ${$name} ${$max};</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>$max</code> is visible in the whole file. The first <code>$name</code> is visible in its own line and in the nested line. The last
+line is not nested under the first, so it can declare its own <code>$name</code>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">LET number:$max = 100;
+---- STAGE 1a ----
+LET number:$min = 0;
+WITH ND-RepeatableNode, number:$n = BT-00-Number-In-Repeatable-Node
+  ASSERT $n &gt;= $min AS ERROR R-AB1-C2D FOR BT-00-Number-In-Repeatable-Node IN *
+  ASSERT $n &lt;= $max AS ERROR R-AB1-C2E FOR BT-00-Number-In-Repeatable-Node IN *;
+WITH ND-RepeatableInRepeatableNode, number:$n = count(BT-23-Text)
+  ASSERT $n &lt;= $max AS ERROR R-AB1-C2F FOR BT-23-Text IN *;
+---- STAGE 1b ----
+WITH ND-Root
+  ASSERT count(BT-13-Text) &lt;= $max AS ERROR R-AB1-C2G FOR BT-13-Text IN *;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>$max</code> is visible in both stages, <code>$min</code> only in stage <code>1a</code>, and each rule-set has its own <code>$n</code>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">count(for text:$x in BT-13-Text return $x) + count(for text:$x in BT-14-Text return $x)</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Two separate iterations can use the same name.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="EFX-1"></i>
+</td>
+<td class="content">
+In EFX-1, the only variables were iterator variables and parameters, each visible in its iteration or expression.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="../templates/template-lines.html#tpl-indentation" class="xref page">Indentation</a>,
+<a href="../templates/declarations.html#tpl-user-defined-function-declaration" class="xref page">User-defined function declaration</a>,
+<a href="../templates/sections.html#tpl-template-section" class="xref page">Template section</a></p>
+</div>
+</div>
+</div>
+</article>
+    <div id="widgetContainer">
+      <article class="widget">
+<div class="widget-title">
+    <p>Access other sites in the TED family</p>
+  </div>
+  <div class="links">
+    <a href="https://enotices2.ted.europa.eu/" target="_blank">eNotices2</a>
+    <a href="https://developer.ted.europa.eu/" target="_blank">TED Developer Portal</a>
+    <a href="https://ted.europa.eu/" target="_blank">TED Website</a>
+  </div>
+</article>
+    </div>
+  </div>
+</main>
+
+<script>
+  // Get the current URL
+  var url = window.location.href;
+
+  // Check if the URL ends with 'home/index.html'
+  if (!url.endsWith('/home/index.html')) {
+    // If it doesn't, hide the widget
+    document.getElementById('widgetContainer').style.display = 'none';
+  }
+</script></div>
+<script src="../../../../../_/js/site.js"></script>
+<script async src="../../../../../_/js/vendor/highlight.js"></script>
+<script src="../../../../../_/js/vendor/docsearch-2.6.3.js"></script>
+<script src="../../../../../_/js/vendor/search-algolia.js" id="search-script" data-api-key="7bd6f4bbe2cb3188cd99f1625cb00f75" data-api-id="BE8MR7O2G7" data-index-name="ted-docs-idx"></script>
+<!-- Cookie Consent Kit -->
+  <script type="application/json">
+    {
+      "utility" : "cck",
+      "url": {
+        "en": "https://ted.europa.eu/en/cookie-choice",
+        "fr": "https://ted.europa.eu/fr/cookie-choice"
+      },
+      "appendix": {
+        "en": "We use cookies to improve your experience and analyze our traffic.",
+        "fr": "Nous utilisons des cookies pour améliorer votre expérience et analyser notre trafic."
+      },
+      "target": true
+    }
+    </script>
+    
+  <!-- Cookie Consent Kit -->
+  <script>
+    window.addEventListener("cck_all_accepted", function () {
+      var consentAccepted = {consents: {analytics: {status: 1}}};
+      ppms.cm.api('setComplianceSettings', consentAccepted, function (new_consent) { });
+    });
+    window.addEventListener("cck_technical_accepted", function () {
+      var consentRejected = {consents: {analytics: {status: 0}}};
+      ppms.cm.api('setComplianceSettings', consentRejected, function (new_consent) { });
+    });
+  </script>
+<div class="footer">
+    <div class="three-columns">
+
+        <div class="col-md-12 col-lg-4">
+            <div class="ls-footer-logo-DD"><a href="https://docs.ted.europa.eu/home/index.html"><img
+                        alt="TED Developer Docs" class="ls-op" src="../../../../../_/img/ted-logo-footer2.png"
+                        height="48" /></a></div>
+            <span class="ted-footer__title ted-footer__title--main"></span>
+            <div class="ted-footer__rich-text">
+                <p>This website is managed by:
+                    <u>
+                        <a href="https://op.europa.eu/en/home" target="_blank">Publications Office of the European
+                            Union</a>
+                    </u>
+                </p>
+
+            </div>
+        </div>
+
+        <div class="col-md-12 col-lg-4">
+
+            <h3 class="ted-footer__title">Need Help?</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/en/help-page">Help</a></li>
+                <li class="li-footer"><a href="https://ted.europa.eu/en/contact">Contact the TED Helpdesk</a></li>
+            </ul>
+
+            <h3 class="ted-footer__title">Follow us</h3>
+            <ul class="ul-footer">
+                <li class="li-footer">
+                    <a href="https://x.com/EUPublications"> <img src="../../../../../_/img/twitter.svg"
+                            class="icon-footer" /><span>X/Twitter</span></a>
+                    <a href="https://www.youtube.com/playlist?list=PLT5rARDev_rkQdFimoHlpv2Och1H0uBLs"><img
+                            src="../../../../../_/img/youtube.svg" class="icon-footer-2nd" /><span>YouTube</span></a>
+                </li>
+            </ul>
+
+            <h3 class="ted-footer__title">Legal</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/en/legal-notice" target="_blank">Legal Notice</a>
+                </li>
+                <li class="li-footer"><a href="https://ted.europa.eu/en/cookie-choice" target="_blank">Cookies</a>
+                </li>
+                <li class="li-footer"><a
+                        href="https://ted.europa.eu/en/accessibility"
+                        target="_blank">Accessibility</a>
+                </li>
+            </ul>
+
+        </div>
+
+        <div class="col-md-12 col-lg-4">
+
+            <h3 class="ted-footer__title">About us</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/">About TED</a></li>
+            </ul>
+
+            <h3 class="ted-footer__title">Other services</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/TED/main/HomePage.do">EU tenders</a></li>
+                <li class="li-footer"><a href="https://data.europa.eu/en">European data</a></li>
+                <li class="li-footer"><a href="https://op.europa.eu/en/web/eu-vocabularies">EU vocabularies</a></li>
+                <li class="li-footer"><a href="https://cordis.europa.eu/">EU research results</a></li>
+                <li class="li-footer"><a href="https://op.europa.eu/en/web/who-is-who">EU Whoiswho</a></li>
+                <li class="li-footer"><a href="https://op.europa.eu/en/web/librarians-corner">EU publications</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="three-columns">
+        <div class="col-md-12 col-lg-4">
+            <!--<h2 class="sr-only" id="section-title-op">Publications Office of the European Union</h2> -->
+
+            <div class="ls-footer-logo"><a aria-labelledby="section-title-op" href="/"><img alt="European Union"
+                        class="ls-op" /></a></div>
+            <span class="ted-footer__title ted-footer__title--main"></span>
+           
+            <div class="ted-footer__rich-text">
+                <p class="byline-footer">Discover more on <a class="ls-underline" href="https://europa.eu/en/home"><span
+                            style="word-break: keep-all; white-space: nowrap; text-decoration: underline!important">europa.eu</span></a>
+                </p>
+
+            </div>
+        </div>
+        <div class="col-md-12 col-lg-4">
+            <h3 class="ted-footer__title">Contact the EU</h3>
+
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="tel:0080067891011">Call us 00 800 6 7 8 9 10 11</a></li>
+                <li class="li-footer"><a href="https://european-union.europa.eu/contact-eu/call-us_en">Use other
+                        Telephone options</a></li>
+                <li class="li-footer"><a href="https://european-union.europa.eu/contact-eu/write-us_en">Write to us via
+                        our contact forms</a></li>
+                <li class="li-footer"><a href="https://european-union.europa.eu/contact-eu/meet-us_en">Meet us at one of
+                        the EU centres</a></li>
+
+            </ul>
+
+        </div>
+        <div class="col-md-12 col-lg-4">
+             <h3 class="ted-footer__title">Social Media</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a
+                        href="https://european-union.europa.eu/contact-eu/social-media-channels_en#/search"><i
+                            aria-hidden="true" class="gs-icon-twitter"></i>Search of EU social media channels</a></li>
+
+            </ul>
+            <h3 class="ted-footer__title">EU institutions and bodies</h3>
+
+            <ul class="ul-footer">
+                <li class="li-footer institutions"><a href="https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies/search-all-eu-institutions-and-bodies_en">Search all EU institutions and bodies</a></li>
+               
+            </ul>
+        </div>
+    </div>
+</div>  </body>
+</html>

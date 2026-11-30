@@ -1,0 +1,2414 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Syntax summary :: TED Developer Docs</title>
+    <meta name="generator" content="Antora 3.1.7">
+    <link rel="stylesheet" href="../../../../../_/css/site.css">
+    <link rel="stylesheet" href="../../../../../_/css/custom.css">
+    <link rel="stylesheet" href="../../../../../_/css/vendor/docsearch-2.6.3.css">
+        <link rel="apple-touch-icon" sizes="180x180" href="../../../../../_/img/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../../../../_/img/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../../../../_/img/icons/favicon-16x16.png">
+    <link rel="mask-icon" href="../../../../../_/img/icons/safari-pinned-tab.svg" color="#5bbad5">
+    <link rel="shortcut icon" href="../../../../../_/img/icons/favicon.ico">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="msapplication-config" content="../../../../../_/img/icons/browserconfig.xml">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="stylesheet" href="../../../../../_/css/custom.css">
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <meta content="IE=edge" http-equiv="X-UA-Compatible" />
+<meta name="google-site-verification" content="google8bce9cd167a02a39.html" />
+<script>var uiRootPath = '../../../../../_'</script>
+<script defer src="https://webtools.europa.eu/load.js" type="text/javascript"></script>  </head>
+  <body class="article">
+ <!-- Piwik PRO Tracking Code -->
+ <!-- followed the istructions bellow -->
+<!-- citnet.tech.ec.europa.eu/CITnet/jira/secure/attachment/3485014/OP_PiwikPRO_TED-docs-installation-CCK-web-analytics_v1.txt -->
+  <script type="text/javascript">
+    (function (window, document, dataLayerName, id) {
+      window[dataLayerName] = window[dataLayerName] || [], window[dataLayerName].push({start: (new Date).getTime(), event: "stg.start"});
+      var scripts = document.getElementsByTagName('script')[0], tags = document.createElement('script');
+      function stgCreateCookie(a, b, c) {var d = ""; if (c) {var e = new Date; e.setTime(e.getTime() + 24 * c * 60 * 60 * 1e3), d = "; expires=" + e.toUTCString(); f = "; SameSite=Strict"} document.cookie = a + "=" + b + d + f + "; path=/"}
+      var isStgDebug = (window.location.href.match("stg_debug") || document.cookie.match("stg_debug")) && !window.location.href.match("stg_disable_debug"); stgCreateCookie("stg_debug", isStgDebug ? 1 : "", isStgDebug ? 14 : -1);
+      var qP = []; dataLayerName !== "dataLayer" && qP.push("data_layer_name=" + dataLayerName), isStgDebug && qP.push("stg_debug"); var qPString = qP.length > 0 ? ("?" + qP.join("&")) : "";
+      tags.async = !0, tags.src = "https://analytics.webanalytics.op.europa.eu/containers/" + id + ".js" + qPString, scripts.parentNode.insertBefore(tags, scripts);
+      !function (a, n, i) {a[n] = a[n] || {}; for (var c = 0; c < i.length; c++)!function (i) {a[n][i] = a[n][i] || {}, a[n][i].api = a[n][i].api || function () {var a = [].slice.call(arguments, 0); "string" == typeof a[0] && window[dataLayerName].push({event: n + "." + i + ":" + a[0], parameters: [].slice.call(arguments, 1)})}}(i[c])}(window, "ppms", ["tm", "cm"]);
+    })(window, document, 'dataLayer', '363c8269-fce7-42d6-88eb-0abc9e22ea96');
+  </script><script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js" crossorigin="anonymous"></script>
+<script defer src="https://europa.eu/webtools/load.js?globan=1110" type="text/javascript"></script>
+<div class="eu-flag">
+    <nav class="navbar-scrollable">
+        <div class="navbar-brand">
+
+            <div class="eu-emblem" style="display: inline-block;">
+                <!-- flag and logo-->
+                <a href="https://european-union.europa.eu/index_en" target="_blank">
+                    <div class="eu-emblem-std-en"><span></span>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+        <div class="sep-frame">
+            <div class="rect-grey"></div>
+        </div>
+    </nav>
+
+</div>
+
+<div class="eu-tenders">
+    <nav class="navbar">
+        <div class="text-eu-tenders">
+            <a href="https://ted.europa.eu/en/" target="_blank">EU tenders</a>
+        </div>
+        <div id="topbar-nav" class="navbar-menu">
+
+            <div class="text-eu-subtext-text">
+                <a href="https://docs.ted.europa.eu">TED Developer Docs</a>
+            </div>
+            <div class="text-eu-subtext-label">
+                <a href="https://docs.ted.europa.eu">Documentation for TED developers and eSenders</a>
+            </div>
+            <div class="navbar-end">
+                <div class="navbar-item search">
+                    <input id="search-input" type="text" placeholder="Search docs">
+                </div>
+            </div>
+        </div>
+    </nav>
+</div>
+<div class="body">
+<div class="nav-container" data-component="eforms" data-version="2.0">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../../../index.html">eForms SDK</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/FAQ/index.html">Frequently Asked Questions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/preview/index.html">Preview Environment</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/roadmap/index.html">SDK Roadmap</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/active-versions/index.html">Active SDK Versions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/versioning/index.html">SDK Versioning</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>General Reference</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../../schema/index.html">eForms Specification</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/introduction.html">Introduction</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/documents-forms-and-notices.html">Documents, forms &amp; notices</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/notice-content.html">Notice content</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Elements</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../schema/schemas.html">Schemas</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../schema/notices-xml-structure.html">Notices XML structure</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../schema/notice-information.html">Notice information</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../schema/procedure-lot-part-information.html">Procedure, Group of Lots, Lot &amp; Part related information</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../schema/competition-results.html">Competition Results</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../schema/parties.html">Parties</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/change-notice.html">Change notice</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/contract-modification-notice.html">Contract Modification Notice</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/withheld-publication.html">Withheld publication of information</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/codelists-and-fields.html">Codelists and Fields</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/identifiers.html">Identifiers</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/acronyms-and-abbreviations.html">Acronyms &amp; abbreviations</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/terms-and-definitions.html">Terms &amp; definitions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../schema/other-resources.html">Other Resources</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../../reference/index.html">Metadata Reference</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../reference/business-terms/index.html">Business Terms</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../reference/business-rules/index.html">Business Rules</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../reference/code-lists/index.html">Codelists</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>SDK Contents</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../../fields/index.html">Field metadata</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../fields/xml-structure.html">XML Structure</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../codelists/index.html">Codelists</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../notice-types/index.html">Notice Types</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../viewer-templates/index.html">View Templates</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../translations/index.html">Translations</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../schemas/index.html">XML Schemas</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../schematrons/index.html">Schematron</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../efx-grammar.html">EFX grammar</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>EFX</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../index.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../index.html">Language Reference</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Foundations</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../foundations/lexical-structure.html">Lexical structure</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../foundations/notice-data.html">Notice data</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../foundations/context.html">Context</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../foundations/data-types.html">Data types</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../foundations/typing.html">Typing</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Expressions</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../expressions/expression-forms.html">Expression forms</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../expressions/literals.html">Literals</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../expressions/references.html">References</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../expressions/variables.html">Variables</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../expressions/operators.html">Operators</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../expressions/conditional.html">Conditional expression</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../expressions/sequences.html">Sequences and iteration</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../expressions/function-calls.html">Function calls</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../expressions/regular-expressions.html">Regular expressions</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../functions/index.html">Built-in functions</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/conversion.html">Conversion functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/text.html">Text functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/numeric.html">Numeric functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/indicator.html">Indicator functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/date-time-duration.html">Date, time and duration functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/sequence.html">Sequence functions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../functions/template-only.html">Template-only functions</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Templates</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../templates/template-file.html">Template files</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../templates/declarations.html">Declarations</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../templates/sections.html">Sections</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../templates/template-lines.html">Template lines</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../templates/content.html">Template content</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Rules</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../rules/rules-file.html">Rules files</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../rules/declarations.html">Declarations</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../rules/validation-stages.html">Validation stages</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../rules/rule-sets.html">Rule-sets</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../rules/rule-clauses.html">Rules and rule clauses</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Appendices</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="operator-precedence.html">Operator precedence</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="type-conversions.html">Type conversions</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="3">
+    <a class="nav-link" href="syntax-summary.html">Syntax summary</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="keywords.html">Keywords</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="changes-from-efx-1.html">Changes from EFX-1</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="glossary.html">Glossary</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="index-of-terms.html">Index</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Developer Guide</strong> <code>2.0</code></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../guide/index.html">Start Here</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../guide/understanding-the-sdk.html">Understanding the SDK</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../guide/sdk-glossary.html">SDK glossary</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Working with the SDK</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../guide/notice-forms.html">Create the forms</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../guide/xml-generation.html">Generate XML</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../guide/visualisation.html">Visualise notices</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../guide/validation.html">Validate notices</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../guide/implementing-eforms-without-the-sdk.html">Working without the SDK</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Java Libraries</strong></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../../efx-toolkit/index.html">EFX Toolkit</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../efx-toolkit/getting-started.html">Getting started</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../efx-toolkit/which-translator.html">Choosing a translator</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Implementation guide</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/expression-model.html">The expression and markup model</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/implementing-script-generator.html">Implementing ScriptGenerator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/implementing-markup-generator.html">Implementing MarkupGenerator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/implementing-validator-generator.html">Implementing ValidatorGenerator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/using-symbol-resolver.html">Using the symbol resolver</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/wiring-and-running.html">Assembling and running a translator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/testing.html">Testing a translator</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../efx-toolkit/working-with-types.html">Working with EFX types</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Architecture</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/type-resolution.html">Type system internals</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/call-stack-architecture.html">Call stack architecture</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../efx-toolkit/symbol-resolver.html">Symbol resolver architecture</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/eforms-core/index.html">eForms Core Library</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Sample Applications</strong></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/notice-viewer/index.html">Notice Viewer (Java)</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../../eforms-common/notice-editor/index.html">Notice Editor (Java)</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+      <div class="context">
+          <span class="title">eForms SDK</span>
+          <span class="version">2.0.0-alpha</span>
+      </div>
+  <ul class="components">
+      <li class="component is-current">
+        <a class="title" href="../../../../latest/index.html">eForms SDK</a>
+        <ul class="versions">
+            <li class="version is-current">
+              <a href="../../../index.html">2.0.0-alpha</a>
+            </li>
+            <li class="version is-latest">
+              <a href="../../../../latest/index.html">1.16</a>
+            </li>
+            <li class="version">
+              <a href="../../../../1.15/index.html">1.15</a>
+            </li>
+            <li class="version">
+              <a href="../../../../1.14/index.html">1.14</a>
+            </li>
+            <li class="version">
+              <a href="../../../../1.13/index.html">1.13</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../../../EPO/latest/index.html">eProcurement Ontology</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../../../EPO/latest/index.html">5.2.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/5.1/index.html">5.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/5/index.html">5.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/4.2/index.html">4.2.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/4.1/index.html">4.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/4/index.html">4.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/3.1/index.html">3.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/3.0.1/index.html">3.0.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/2.0.1/index.html">2.0.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/2.0.0/index.html">2.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../EPO/1.0.0/index.html">1.0.0</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../../../ESPD-EDM/latest/index.html">ESPD EDM</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../../../ESPD-EDM/latest/index.html">4.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/4.0.0/index.html">4.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/3.3.0/index.html">3.3.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/3.2.0/index.html">3.2.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/3.1.0/index.html">3.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/3.0.1/index.html">3.0.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/2.1.1/index.html">2.1.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/2.0.2/index.html">2.0.2</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../ESPD-EDM/1.0.2/index.html">1.0.2</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../../../M2O/latest/index.html">Model2Owl Documentation</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../../../M2O/latest/index.html">3.1.0</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../../../api/latest/index.html">TED API</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../../../api/latest/index.html">3.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../../../api/2.0/index.html">2.0</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../../../ODS/latest/index.html">TED Open Data</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../../../ODS/latest/index.html">1.0</a>
+            </li>
+        </ul>
+      </li>
+  </ul>
+</div>    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../../../../../home/index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../../../index.html">eForms SDK</a></li>
+    <li><a href="../index.html">Language Reference</a></li>
+    <li>Appendices</li>
+    <li><a href="syntax-summary.html">Syntax summary</a></li>
+  </ul>
+</nav>
+<div class="page-versions">
+  <button class="version-menu-toggle" title="Show other versions of page">2.0.0-alpha</button>
+  <div class="version-menu">
+    <a class="version is-current" href="syntax-summary.html">2.0.0-alpha</a>
+    <a class="version is-missing" href="../../../../latest/index.html">1.16</a>
+    <a class="version is-missing" href="../../../../1.15/index.html">1.15</a>
+    <a class="version is-missing" href="../../../../1.14/index.html">1.14</a>
+    <a class="version is-missing" href="../../../../1.13/index.html">1.13</a>
+  </div>
+</div>
+</div>
+  <div class="content">
+    <aside class="toc sidebar" data-title="Contents" data-levels="1">
+  <div class="toc-menu"></div>
+</aside>
+    <article class="doc">
+<h1 class="page">Syntax summary</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>Every construct of EFX and every built-in function, in the order of this reference, with the syntax given in its
+entry. The name of each construct links to its entry, which explains the parts of the syntax. The notation is
+explained in <a href="../index.html#intro-notation" class="xref page">Syntax notation</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="app-syntax-efx-expressions"><a class="anchor" href="#app-syntax-efx-expressions"></a>EFX Expressions</h2>
+<div class="sectionbody">
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><a href="../expressions/expression-forms.html#expr-single-expression" class="xref page">Single expression</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>WITH &lt;context&gt; COMPUTE &lt;expression&gt;
+WITH &lt;context&gt;, &lt;parameter-declaration&gt;, … COMPUTE &lt;expression&gt;</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../expressions/expression-forms.html#expr-selector" class="xref page">Selector</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>WITH &lt;context&gt; SELECT &lt;selection&gt;
+WITH &lt;context&gt;, &lt;parameter-declaration&gt;, … SELECT &lt;selection&gt;</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../expressions/expression-forms.html#expr-parameters-of-a-single-expression" class="xref page">Parameters of a single expression</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>&lt;type&gt;:$&lt;name&gt;
+&lt;type&gt;*:$&lt;name&gt;</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../expressions/literals.html#expr-text-literal" class="xref page">Text literal</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>'&lt;characters&gt;'
+"&lt;characters&gt;"
+{&lt;uuid&gt;}</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../expressions/literals.html#expr-number-literal" class="xref page">Number literal</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>&lt;digits&gt;
+&lt;digits&gt;.&lt;digits&gt;
+.&lt;digits&gt;
+-&lt;number-literal&gt;</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../expressions/literals.html#expr-indicator-literal" class="xref page">Indicator literal</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>TRUE
+FALSE
+ALWAYS
+NEVER</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../expressions/literals.html#expr-date-literal" class="xref page">Date literal</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>&lt;year&gt;-&lt;month&gt;-&lt;day&gt;Z
+&lt;year&gt;-&lt;month&gt;-&lt;day&gt;+&lt;hours&gt;:&lt;minutes&gt;
+&lt;year&gt;-&lt;month&gt;-&lt;day&gt;-&lt;hours&gt;:&lt;minutes&gt;</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../expressions/literals.html#expr-time-literal" class="xref page">Time literal</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>&lt;hours&gt;:&lt;minutes&gt;:&lt;seconds&gt;Z
+&lt;hours&gt;:&lt;minutes&gt;:&lt;seconds&gt;+&lt;zone-hours&gt;:&lt;zone-minutes&gt;
+&lt;hours&gt;:&lt;minutes&gt;:&lt;seconds&gt;-&lt;zone-hours&gt;:&lt;zone-minutes&gt;</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../expressions/literals.html#expr-duration-literal" class="xref page">Duration literal</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>P&lt;number&gt;D
+P&lt;number&gt;W
+P&lt;number&gt;M
+P&lt;number&gt;Y
+-P&lt;number&gt;D
+-P&lt;number&gt;W
+-P&lt;number&gt;M
+-P&lt;number&gt;Y</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../expressions/literals.html#expr-sequence-literal" class="xref page">Sequence literal</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>[&lt;literal&gt;, &lt;literal&gt;, …]</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../expressions/references.html#expr-field-reference" class="xref page">Field reference</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>&lt;field-identifier&gt;
+&lt;field-identifier&gt;[&lt;condition&gt;]
+&lt;field-identifier&gt;[at &lt;position&gt;]</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../expressions/references.html#expr-node-reference" class="xref page">Node reference</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>&lt;node-identifier&gt;
+&lt;node-identifier&gt;[&lt;condition&gt;]
+&lt;node-identifier&gt;[at &lt;position&gt;]</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../expressions/references.html#expr-attribute-reference" class="xref page">Attribute reference</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>&lt;field-reference&gt;/@&lt;attribute-name&gt;</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../expressions/references.html#expr-absolute-reference" class="xref page">Absolute reference</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>/&lt;field-identifier&gt;
+/&lt;field-identifier&gt;[&lt;condition&gt;]
+/&lt;node-identifier&gt;
+/&lt;node-identifier&gt;[&lt;condition&gt;]</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../expressions/references.html#expr-predicate" class="xref page">Predicate</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>&lt;field-reference&gt;[&lt;condition&gt;]
+&lt;node-reference&gt;[&lt;condition&gt;]</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../expressions/references.html#expr-context-override" class="xref page">Context override (<code>::</code>)</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>$&lt;variable-name&gt;::&lt;field-reference&gt;
+$&lt;variable-name&gt;::&lt;node-reference&gt;</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../expressions/references.html#expr-field-property" class="xref page">Field property</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>&lt;field&gt;:&lt;property&gt;</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../expressions/references.html#expr-linked-field-property" class="xref page">Linked field property</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>&lt;field-identifier&gt;:publicationDate
+&lt;field-identifier&gt;:justificationCode
+&lt;field-identifier&gt;:justificationDescription
+&lt;field-identifier&gt;:&lt;linked-property&gt;[&lt;condition&gt;]</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../expressions/references.html#expr-privacy-property" class="xref page">Privacy property</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>&lt;field-identifier&gt;:privacyCode
+&lt;field-identifier&gt;:isWithholdable
+&lt;field-identifier&gt;:wasWithheld
+&lt;field-identifier&gt;:isWithheld
+&lt;field-identifier&gt;:isDisclosed
+&lt;field-identifier&gt;:isMasked</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../expressions/references.html#expr-preferred-language-property" class="xref page">Preferred language property</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>&lt;field-reference&gt;:preferredLanguage
+&lt;field-reference&gt;:preferredLanguageText</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../expressions/references.html#expr-raw-value" class="xref page">Raw value</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>&lt;field-reference&gt;:rawValue</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../expressions/references.html#expr-codelist-reference" class="xref page">Codelist reference</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>[...&lt;codelist-identifier&gt;]</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../expressions/references.html#expr-variable-reference" class="xref page">Variable reference</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>$&lt;variable-name&gt;</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../expressions/variables.html#expr-variable-declaration" class="xref page">Variable declaration</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>LET &lt;type&gt;:$&lt;variable-name&gt; = &lt;expression&gt;;
+LET &lt;type&gt;*:$&lt;variable-name&gt; = &lt;sequence-expression&gt;;
+&lt;type&gt;:$&lt;variable-name&gt; = &lt;expression&gt;
+&lt;type&gt;*:$&lt;variable-name&gt; = &lt;sequence-expression&gt;</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../expressions/variables.html#expr-context-variable" class="xref page">Context variable</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>WITH context:$&lt;variable-name&gt; = &lt;node-context&gt;
+WITH context:$&lt;variable-name&gt; = &lt;field-context&gt;
+WITH &lt;variable-list&gt;, context:$&lt;variable-name&gt; = &lt;node-context&gt;, &lt;variable-list&gt;</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../expressions/variables.html#expr-dynamic-variable" class="xref page">Dynamic variable</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>LET dynamic:$&lt;variable-name&gt; = ?&lt;function-name&gt;(&lt;argument&gt;, &lt;argument&gt;, …);
+dynamic:$&lt;variable-name&gt; = ?&lt;function-name&gt;(&lt;argument&gt;, &lt;argument&gt;, …)</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../expressions/variables.html#expr-iterator-variable" class="xref page">Iterator variable</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>&lt;type&gt;:$&lt;variable-name&gt; in &lt;sequence&gt;
+context:$&lt;variable-name&gt; in &lt;node-context&gt;
+context:$&lt;variable-name&gt; in &lt;field-context&gt;</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../expressions/operators.html#expr-arithmetic-operators" class="xref page">Arithmetic operators</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>&lt;number&gt; + &lt;number&gt;
+&lt;number&gt; - &lt;number&gt;
+&lt;number&gt; * &lt;number&gt;
+&lt;number&gt; / &lt;number&gt;
+&lt;number&gt; % &lt;number&gt;</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../expressions/operators.html#expr-date-and-duration-arithmetic" class="xref page">Date and duration arithmetic</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>&lt;date&gt; - &lt;date&gt;
+&lt;date&gt; + &lt;duration&gt;
+&lt;duration&gt; + &lt;date&gt;
+&lt;date&gt; - &lt;duration&gt;
+&lt;duration&gt; + &lt;duration&gt;
+&lt;duration&gt; - &lt;duration&gt;
+&lt;number&gt; * &lt;duration&gt;
+&lt;duration&gt; * &lt;number&gt;</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../expressions/operators.html#expr-comparison-operators" class="xref page">Comparison operators</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>&lt;value&gt; == &lt;value&gt;
+&lt;value&gt; != &lt;value&gt;
+&lt;value&gt; &lt; &lt;value&gt;
+&lt;value&gt; &lt;= &lt;value&gt;
+&lt;value&gt; &gt; &lt;value&gt;
+&lt;value&gt; &gt;= &lt;value&gt;</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../expressions/operators.html#expr-logical-operators" class="xref page">Logical operators</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>&lt;condition&gt; and &lt;condition&gt;
+&lt;condition&gt; or &lt;condition&gt;</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../expressions/operators.html#expr-membership" class="xref page">Membership (<code>in</code>, <code>not in</code>)</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>&lt;value&gt; in &lt;sequence&gt;
+&lt;value&gt; not in &lt;sequence&gt;</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../expressions/operators.html#expr-pattern-matching" class="xref page">Pattern matching (<code>like</code>)</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>&lt;text&gt; like &lt;pattern&gt;
+&lt;text&gt; not like &lt;pattern&gt;</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../expressions/operators.html#expr-presence" class="xref page">Presence (<code>is present</code>)</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>&lt;reference&gt; is present
+&lt;reference&gt; is not present</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../expressions/operators.html#expr-emptiness" class="xref page">Emptiness (<code>is empty</code>)</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>&lt;sequence&gt; is empty
+&lt;sequence&gt; is not empty</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../expressions/operators.html#expr-uniqueness" class="xref page">Uniqueness (<code>is unique in</code>)</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>&lt;value&gt; is unique in &lt;sequence&gt;
+&lt;value&gt; is not unique in &lt;sequence&gt;</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../expressions/operators.html#expr-duplicates" class="xref page">Duplicates (<code>has duplicates</code>, <code>has no duplicates</code>)</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>&lt;sequence&gt; has duplicates
+&lt;sequence&gt; has no duplicates</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../expressions/operators.html#expr-parentheses-and-precedence" class="xref page">Parentheses and precedence</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>( &lt;expression&gt; )</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../expressions/conditional.html#expr-conditional-expression" class="xref page">Conditional expression</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>if &lt;condition&gt; then &lt;value-if-true&gt; else &lt;value-if-false&gt;</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../expressions/sequences.html#expr-sequence-construction" class="xref page">Sequence construction</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>[&lt;value&gt;]
+[&lt;value&gt;, &lt;value&gt;, …]
+&lt;field-reference&gt;
+&lt;codelist-reference&gt;
+&lt;variable-reference&gt;
+&lt;iteration&gt;
+&lt;function-call&gt;
+( &lt;sequence&gt; )</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../expressions/sequences.html#expr-index" class="xref page">Index</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>&lt;sequence&gt;[at &lt;position&gt;]</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../expressions/sequences.html#expr-iteration" class="xref page">Iteration</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>for &lt;iterator&gt; return &lt;expression&gt;
+for &lt;iterator&gt; return distinct &lt;expression&gt;
+for &lt;iterator&gt;, &lt;iterator&gt;, … return &lt;expression&gt;
+for &lt;iterator&gt;, &lt;iterator&gt;, … return distinct &lt;expression&gt;</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../expressions/sequences.html#expr-quantified-expression" class="xref page">Quantified expression</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>every &lt;iterator&gt; satisfies &lt;condition&gt;
+some &lt;iterator&gt; satisfies &lt;condition&gt;
+every &lt;iterator&gt;, &lt;iterator&gt;, … satisfies &lt;condition&gt;
+some &lt;iterator&gt;, &lt;iterator&gt;, … satisfies &lt;condition&gt;</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../expressions/function-calls.html#expr-built-in-function-call" class="xref page">Built-in function call</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>&lt;function-name&gt;()
+&lt;function-name&gt;(&lt;argument&gt;)
+&lt;function-name&gt;(&lt;argument&gt;, &lt;argument&gt;, …)</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../expressions/function-calls.html#expr-user-defined-function-call" class="xref page">User-defined function call</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>?&lt;function-name&gt;()
+?&lt;function-name&gt;(&lt;argument&gt;)
+?&lt;function-name&gt;(&lt;argument&gt;, &lt;argument&gt;, …)</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../expressions/function-calls.html#expr-dynamic-function-call" class="xref page">Dynamic function call</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>?&lt;function-name&gt;()
+?&lt;function-name&gt;(&lt;argument&gt;)
+?&lt;function-name&gt;(&lt;argument&gt;, &lt;argument&gt;, …)</pre>
+</div>
+</div>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="app-syntax-efx-templates"><a class="anchor" href="#app-syntax-efx-templates"></a>EFX Templates</h2>
+<div class="sectionbody">
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><a href="../templates/template-file.html#tpl-template-file" class="xref page">Template file</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>&lt;global-declaration&gt;
+…
+--- TEMPLATE &lt;template-name&gt; ---
+…
+--- MAIN ---
+&lt;template-line&gt;
+…
+--- HEADER ---
+&lt;header-line&gt;
+…
+--- SUMMARY ---
+&lt;template-line&gt;
+…
+--- NAVIGATION ---
+&lt;template-line&gt;
+…</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../templates/template-file.html#tpl-include-directive" class="xref page">Include directive</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>#include "&lt;path&gt;"
+#include "&lt;path&gt;";</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../templates/template-file.html#tpl-comments-and-blank-lines-in-templates" class="xref page">Comments and blank lines in templates</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>// &lt;comment&gt;</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../templates/declarations.html#tpl-global-variable" class="xref page">Global variable</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>LET &lt;type&gt;:$&lt;variable-name&gt; = &lt;expression&gt;;</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../templates/declarations.html#tpl-dictionary-declaration" class="xref page">Dictionary declaration</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>LET $&lt;dictionary-name&gt; INDEX &lt;field&gt; BY &lt;key&gt;;</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../templates/declarations.html#tpl-dictionary-lookup" class="xref page">Dictionary lookup</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>$&lt;dictionary-name&gt;[&lt;key&gt;]</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../templates/declarations.html#tpl-user-defined-function-declaration" class="xref page">User-defined function declaration</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>LET &lt;return-type&gt;:?&lt;function-name&gt;(&lt;parameter&gt;, &lt;parameter&gt;, …) = &lt;expression&gt;;
+LET &lt;return-type&gt;:?&lt;function-name&gt;() = &lt;expression&gt;;</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../templates/template-lines.html#tpl-template-line" class="xref page">Template line</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>WITH &lt;context-declaration&gt; DISPLAY &lt;template&gt;;
+WITH &lt;context-declaration&gt; &lt;conditional-display&gt;;
+DISPLAY &lt;template&gt;;
+&lt;conditional-display&gt;;
+WITH &lt;context-declaration&gt; &lt;template-invocation&gt;;
+&lt;template-invocation&gt;;</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../templates/template-lines.html#tpl-indentation" class="xref page">Indentation</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>&lt;template-line&gt;
+&lt;indent&gt;&lt;template-line&gt;
+&lt;indent&gt;&lt;indent&gt;&lt;template-line&gt;</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../templates/template-lines.html#tpl-heading" class="xref page">Heading</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>&lt;indentation&gt;&lt;number&gt; &lt;rest-of-template-line&gt;
+&lt;indentation&gt;? &lt;rest-of-template-line&gt;
+&lt;indentation&gt;# &lt;rest-of-template-line&gt;
+&lt;indentation&gt;#&lt;tag&gt; &lt;rest-of-template-line&gt;</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../templates/template-lines.html#tpl-bulleted-line" class="xref page">Bulleted line</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>&lt;indentation&gt;* &lt;rest-of-template-line&gt;</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../templates/template-lines.html#tpl-context-declaration" class="xref page">Context declaration</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>WITH &lt;context&gt;
+WITH &lt;context&gt;, &lt;variable-initialiser&gt;, &lt;variable-initialiser&gt;, …
+WITH &lt;variable-initialiser&gt;, &lt;variable-initialiser&gt;, …, &lt;context&gt;
+WITH &lt;variable-initialiser&gt;, …, &lt;context&gt;, &lt;variable-initialiser&gt;, …</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../templates/template-lines.html#tpl-display" class="xref page"><code>DISPLAY</code></a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>DISPLAY &lt;template&gt;</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../templates/template-lines.html#tpl-caption" class="xref page">Caption</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>DISPLAY &lt;caption&gt;: &lt;content&gt;</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../templates/template-lines.html#tpl-conditional-display" class="xref page">Conditional display</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>WHEN &lt;condition&gt; DISPLAY &lt;template&gt; … OTHERWISE DISPLAY &lt;template&gt;
+WHEN &lt;condition&gt; DISPLAY &lt;template&gt; … OTHERWISE &lt;template&gt;
+WHEN &lt;condition&gt; INVOKE &lt;template-name&gt;(&lt;argument&gt;, …) … OTHERWISE INVOKE &lt;template-name&gt;(&lt;argument&gt;, …)</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../templates/template-lines.html#tpl-template-invocation" class="xref page">Template invocation</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>INVOKE &lt;template-name&gt;(&lt;argument&gt;, &lt;argument&gt;, …)
+INVOKE &lt;template-name&gt;()
+WHEN &lt;condition&gt; INVOKE &lt;template-name&gt;(&lt;argument&gt;, …) … OTHERWISE INVOKE &lt;template-name&gt;(&lt;argument&gt;, …)</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../templates/template-lines.html#tpl-line-terminator-and-line-joining" class="xref page">Line terminator and line joining</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>&lt;template-line&gt;;
+&lt;text&gt; \
+&lt;continued-text&gt;</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../templates/content.html#tpl-text" class="xref page">Text</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>&lt;characters&gt;</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../templates/content.html#tpl-escape-sequences-and-character-references" class="xref page">Escape sequences and character references</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>&amp;&lt;entity-name&gt;;
+&amp;#&lt;decimal-number&gt;;
+&amp;#x&lt;hexadecimal-number&gt;;
+\&lt;character&gt;</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../templates/content.html#tpl-line-break" class="xref page">Line break</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>&lt;fragment&gt;\n&lt;fragment&gt;</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../templates/content.html#tpl-expression-block" class="xref page">Expression block</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>${&lt;expression&gt;}
+${&lt;expression&gt;|&lt;format-option&gt;}
+$value</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../templates/content.html#tpl-label-block" class="xref page">Label block</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>#{&lt;asset-type&gt;|&lt;label-type&gt;|&lt;asset-id&gt;}
+#{&lt;label-type&gt;|&lt;business-term-id&gt;}
+#{&lt;label-type&gt;|&lt;field-id&gt;}
+#{&lt;label-type&gt;}
+#{&lt;field-id&gt;}
+#{${&lt;label-identifier-expression&gt;}}
+#{${&lt;label-type-expression&gt;}|&lt;business-term-id&gt;}
+#{${&lt;label-type-expression&gt;}|&lt;field-id&gt;}
+#{${&lt;asset-type-expression&gt;}|&lt;label-type&gt;|&lt;asset-id&gt;}
+#value</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../templates/content.html#tpl-hyperlink" class="xref page">Hyperlink</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>&lt;text&gt;@{&lt;url&gt;}
+&lt;label-block&gt;@{&lt;url&gt;}
+&lt;expression-block&gt;@{&lt;url&gt;}</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../templates/sections.html#tpl-template-section" class="xref page">Template section</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>--- TEMPLATE &lt;template-name&gt; ---
+LET &lt;parameter&gt;, &lt;parameter&gt;, …;
+&lt;template-line&gt;
+…</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../templates/sections.html#tpl-main-section" class="xref page">Main section</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>--- MAIN ---
+&lt;template-line&gt;
+…</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../templates/sections.html#tpl-header-section" class="xref page">Header section</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>--- HEADER ---
+#HEADING &lt;heading-display&gt;;
+#SUBHEADING &lt;heading-display&gt;;
+#TITLE &lt;normal-display&gt;;
+#COUNTRY &lt;normal-display&gt;;
+#MAIN-CLASSIFICATION &lt;normal-display&gt;;
+#MAIN-NATURE &lt;normal-display&gt;;
+#FORM-TYPE &lt;normal-display&gt;;
+#NOTICE-TYPE &lt;normal-display&gt;;
+#PUBLICATION-NUMBER &lt;normal-display&gt;;
+#OJ-ISSUE &lt;normal-display&gt;;
+#PUBLICATION-DATE &lt;normal-display&gt;;
+&lt;normal-line&gt;
+…</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../templates/sections.html#tpl-summary-section" class="xref page">Summary section</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>--- SUMMARY ---
+&lt;template-line&gt;
+…</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../templates/sections.html#tpl-navigation-section" class="xref page">Navigation section</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>--- NAVIGATION ---
+&lt;template-line&gt;
+…</pre>
+</div>
+</div>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="app-syntax-efx-rules"><a class="anchor" href="#app-syntax-efx-rules"></a>EFX Rules</h2>
+<div class="sectionbody">
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><a href="../rules/rules-file.html#rul-rules-file" class="xref page">Rules file</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>&lt;include-directive&gt; …
+&lt;api-endpoint-declaration&gt; …
+&lt;global-declaration&gt; …
+&lt;validation-stage&gt; …</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../rules/rules-file.html#rul-include-directive" class="xref page">Include directive</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>#include "&lt;path&gt;"
+#include "&lt;path&gt;";</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../rules/declarations.html#rul-api-endpoint-declaration" class="xref page">API endpoint declaration</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>ENDPOINT "&lt;endpoint-name&gt;";
+ENDPOINT "&lt;endpoint-name&gt;" AT "&lt;url&gt;";</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../rules/declarations.html#rul-dynamic-function-declaration" class="xref page">Dynamic function declaration</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>LET dynamic:?&lt;function-name&gt;(&lt;parameters&gt;) CALL API;
+LET dynamic:?&lt;function-name&gt;(&lt;parameters&gt;) CALL API "&lt;endpoint-name&gt;";
+LET dynamic:?&lt;function-name&gt;(&lt;parameters&gt;) CALL API "&lt;endpoint-name&gt;" ON ERROR WARN "&lt;label-identifier&gt;";
+LET dynamic:?&lt;function-name&gt;(&lt;parameters&gt;) CALL API "&lt;endpoint-name&gt;" ON ERROR REJECT "&lt;label-identifier&gt;";</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../rules/declarations.html#rul-global-variable" class="xref page">Global variable</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>LET &lt;type&gt;:$&lt;variable-name&gt; = &lt;expression&gt;;
+LET dynamic:$&lt;variable-name&gt; = ?&lt;function-name&gt;(&lt;arguments&gt;);</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../rules/validation-stages.html#rul-validation-stage" class="xref page">Validation stage</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>---- STAGE &lt;stage-identifier&gt; ----
+&lt;stage-variable&gt; …
+&lt;rule-set&gt; …</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../rules/validation-stages.html#rul-stage-variable" class="xref page">Stage variable</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>LET &lt;type&gt;:$&lt;variable-name&gt; = &lt;expression&gt;;
+LET dynamic:$&lt;variable-name&gt; = ?&lt;function-name&gt;(&lt;arguments&gt;);</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../rules/rule-sets.html#rul-rule-set" class="xref page">Rule-set</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>&lt;with-clause&gt; &lt;rule&gt; …
+&lt;with-clause&gt; &lt;conditional-rule&gt; … &lt;fallback-rule&gt;</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../rules/rule-sets.html#rul-with-clause" class="xref page"><code>WITH</code> clause</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>WITH &lt;context&gt;
+WITH &lt;variable&gt;, …, &lt;context&gt;
+WITH &lt;context&gt;, &lt;variable&gt;, …
+WITH &lt;variable&gt;, …, &lt;context&gt;, &lt;variable&gt;, …
+WITH EVERY &lt;context&gt;
+WITH EVERY &lt;variable&gt;, …, &lt;context&gt;, &lt;variable&gt;, …</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../rules/rule-clauses.html#rul-rule" class="xref page">Rule</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>&lt;test&gt; AS &lt;severity&gt; &lt;rule-identifier&gt; FOR &lt;target&gt; IN &lt;notice-subtypes&gt;;
+&lt;test&gt; AS &lt;severity&gt; &lt;rule-identifier&gt; FOR &lt;target&gt; IN &lt;notice-subtypes&gt; SCOPE &lt;scope&gt;;</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../rules/rule-clauses.html#rul-when-clause" class="xref page"><code>WHEN</code> clause</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>WHEN &lt;precondition&gt; ASSERT &lt;condition&gt; &lt;other-clauses&gt;
+WHEN &lt;precondition&gt; REPORT &lt;condition&gt; &lt;other-clauses&gt;</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../rules/rule-clauses.html#rul-assert-clause" class="xref page"><code>ASSERT</code> clause</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>ASSERT &lt;condition&gt;
+ASSERT &lt;semantic-assertion&gt;</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../rules/rule-clauses.html#rul-semantic-assertion" class="xref page">Semantic assertion</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>ASSERT IS NOT EMPTY
+ASSERT IS NOT PRESENT
+ASSERT NOT REPEATED
+ASSERT NOT MODIFIED VIA &lt;condition&gt;
+ASSERT NOT ADDED VIA &lt;condition&gt;
+ASSERT NOT REMOVED VIA &lt;condition&gt;
+ASSERT OCCURS &lt;comparison-operator&gt; &lt;integer&gt;
+ASSERT OCCURS BETWEEN &lt;integer&gt; AND &lt;integer&gt;
+ASSERT LENGTH &lt;comparison-operator&gt; &lt;integer&gt;
+ASSERT LENGTH BETWEEN &lt;integer&gt; AND &lt;integer&gt;
+ASSERT VALUE &lt;comparison-operator&gt; &lt;number&gt;
+ASSERT VALUE BETWEEN &lt;number&gt; AND &lt;number&gt;
+ASSERT IN [...&lt;codelist-identifier&gt;]
+ASSERT LIKE '&lt;pattern&gt;'</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../rules/rule-clauses.html#rul-report-clause" class="xref page"><code>REPORT</code> clause</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>REPORT &lt;condition&gt;</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../rules/rule-clauses.html#rul-otherwise-clause" class="xref page"><code>OTHERWISE</code> clause</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>OTHERWISE ASSERT &lt;condition&gt; &lt;other-clauses&gt;
+OTHERWISE ASSERT &lt;semantic-assertion&gt; &lt;other-clauses&gt;
+OTHERWISE REPORT &lt;condition&gt; &lt;other-clauses&gt;</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../rules/rule-clauses.html#rul-as-clause" class="xref page"><code>AS</code> clause</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>AS ERROR &lt;rule-identifier&gt;
+AS WARNING &lt;rule-identifier&gt;
+AS INFO &lt;rule-identifier&gt;</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../rules/rule-clauses.html#rul-for-clause" class="xref page"><code>FOR</code> clause</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>FOR &lt;field-identifier&gt;
+FOR &lt;node-identifier&gt;</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../rules/rule-clauses.html#rul-in-clause" class="xref page"><code>IN</code> clause</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>IN *
+IN ANY
+IN &lt;notice-subtypes&gt;, &lt;notice-subtypes&gt;, …</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../rules/rule-clauses.html#rul-scope-clause" class="xref page"><code>SCOPE</code> clause</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>SCOPE @PRE
+SCOPE @POST
+SCOPE #&lt;flag&gt;
+SCOPE @PRE #&lt;flag&gt;
+SCOPE @POST #&lt;flag&gt;
+SCOPE #&lt;flag&gt; @PRE
+SCOPE #&lt;flag&gt; @POST</pre>
+</div>
+</div>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="app-syntax-built-in-functions"><a class="anchor" href="#app-syntax-built-in-functions"></a>Built-in functions</h2>
+<div class="sectionbody">
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><a href="../functions/conversion.html#fn-text" class="xref page">text</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>text(&lt;number&gt;) → text
+text(&lt;indicator&gt;) → text
+text(&lt;date&gt;) → text
+text(&lt;time&gt;) → text
+text(&lt;duration&gt;) → text</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/conversion.html#fn-number" class="xref page">number</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>number(&lt;text&gt;) → number
+number(&lt;indicator&gt;) → number</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/conversion.html#fn-indicator" class="xref page">indicator</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>indicator(&lt;number&gt;) → indicator</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/conversion.html#fn-date" class="xref page">date</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>date(&lt;text&gt;) → date</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/conversion.html#fn-time" class="xref page">time</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>time(&lt;text&gt;) → time</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/conversion.html#fn-day-time-duration" class="xref page">day-time-duration</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>day-time-duration(&lt;text&gt;) → duration</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/conversion.html#fn-year-month-duration" class="xref page">year-month-duration</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>year-month-duration(&lt;text&gt;) → duration</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/text.html#fn-string-length" class="xref page">string-length</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>string-length(&lt;text&gt;) → number</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/text.html#fn-index-of-substring" class="xref page">index-of-substring</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>index-of-substring(&lt;text&gt;, &lt;substring&gt;) → number</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/text.html#fn-substring" class="xref page">substring</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>substring(&lt;text&gt;, &lt;start&gt;) → text
+substring(&lt;text&gt;, &lt;start&gt;, &lt;length&gt;) → text</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/text.html#fn-substring-before" class="xref page">substring-before</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>substring-before(&lt;text&gt;, &lt;delimiter&gt;) → text</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/text.html#fn-substring-after" class="xref page">substring-after</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>substring-after(&lt;text&gt;, &lt;delimiter&gt;) → text</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/text.html#fn-concat" class="xref page">concat</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>concat(&lt;text&gt;) → text
+concat(&lt;text&gt;, &lt;text&gt;, …) → text</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/text.html#fn-string-join" class="xref page">string-join</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>string-join(&lt;sequence&gt;, &lt;separator&gt;) → text</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/text.html#fn-repeat" class="xref page">repeat</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>repeat(&lt;text&gt;, &lt;count&gt;) → text</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/text.html#fn-upper-case" class="xref page">upper-case</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>upper-case(&lt;text&gt;) → text</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/text.html#fn-lower-case" class="xref page">lower-case</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>lower-case(&lt;text&gt;) → text</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/text.html#fn-capitalize-first" class="xref page">capitalize-first</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>capitalize-first(&lt;text&gt;) → text</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/text.html#fn-normalize-space" class="xref page">normalize-space</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>normalize-space(&lt;text&gt;) → text</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/text.html#fn-trim" class="xref page">trim</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>trim(&lt;text&gt;) → text</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/text.html#fn-trim-left" class="xref page">trim-left</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>trim-left(&lt;text&gt;) → text</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/text.html#fn-trim-right" class="xref page">trim-right</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>trim-right(&lt;text&gt;) → text</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/text.html#fn-pad-left" class="xref page">pad-left</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>pad-left(&lt;text&gt;, &lt;length&gt;, &lt;padding&gt;) → text</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/text.html#fn-pad-right" class="xref page">pad-right</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>pad-right(&lt;text&gt;, &lt;length&gt;, &lt;padding&gt;) → text</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/text.html#fn-replace" class="xref page">replace</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>replace(&lt;text&gt;, &lt;search&gt;, &lt;replacement&gt;) → text</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/text.html#fn-replace-regex" class="xref page">replace-regex</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>replace-regex(&lt;text&gt;, &lt;pattern&gt;, &lt;replacement&gt;) → text</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/text.html#fn-url-encode" class="xref page">url-encode</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>url-encode(&lt;text&gt;) → text</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/numeric.html#fn-absolute" class="xref page">absolute</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>absolute(&lt;number&gt;) → number</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/numeric.html#fn-round" class="xref page">round</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>round(&lt;number&gt;) → number</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/numeric.html#fn-round-down" class="xref page">round-down</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>round-down(&lt;number&gt;) → number</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/numeric.html#fn-round-up" class="xref page">round-up</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>round-up(&lt;number&gt;) → number</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/numeric.html#fn-sum" class="xref page">sum</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>sum(&lt;sequence&gt;) → number</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/numeric.html#fn-min" class="xref page">min</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>min(&lt;sequence&gt;) → number</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/numeric.html#fn-max" class="xref page">max</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>max(&lt;sequence&gt;) → number</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/numeric.html#fn-average" class="xref page">average</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>average(&lt;sequence&gt;) → number</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/indicator.html#fn-not" class="xref page">not</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>not(&lt;condition&gt;) → indicator</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/indicator.html#fn-contains" class="xref page">contains</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>contains(&lt;text&gt;, &lt;substring&gt;) → indicator</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/indicator.html#fn-starts-with" class="xref page">starts-with</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>starts-with(&lt;text&gt;, &lt;prefix&gt;) → indicator</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/indicator.html#fn-ends-with" class="xref page">ends-with</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>ends-with(&lt;text&gt;, &lt;suffix&gt;) → indicator</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/indicator.html#fn-empty" class="xref page">empty</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>empty(&lt;text&gt;) → indicator</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/indicator.html#fn-sequence-equal" class="xref page">sequence-equal</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>sequence-equal(&lt;sequence-1&gt;, &lt;sequence-2&gt;) → indicator</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/date-time-duration.html#fn-current-date" class="xref page">current-date</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>current-date() → date</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/date-time-duration.html#fn-current-time" class="xref page">current-time</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>current-time() → time</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/date-time-duration.html#fn-add-duration" class="xref page">add-duration</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>add-duration(&lt;date&gt;, &lt;duration&gt;) → date</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/date-time-duration.html#fn-subtract-duration" class="xref page">subtract-duration</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>subtract-duration(&lt;date&gt;, &lt;duration&gt;) → date</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/date-time-duration.html#fn-year" class="xref page">year</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>year(&lt;date&gt;) → number</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/date-time-duration.html#fn-month" class="xref page">month</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>month(&lt;date&gt;) → number</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/date-time-duration.html#fn-day" class="xref page">day</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>day(&lt;date&gt;) → number</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/date-time-duration.html#fn-hours" class="xref page">hours</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>hours(&lt;time&gt;) → number</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/date-time-duration.html#fn-minutes" class="xref page">minutes</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>minutes(&lt;time&gt;) → number</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/date-time-duration.html#fn-seconds" class="xref page">seconds</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>seconds(&lt;time&gt;) → number</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/date-time-duration.html#fn-years" class="xref page">years</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>years(&lt;duration&gt;) → number</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/date-time-duration.html#fn-months" class="xref page">months</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>months(&lt;duration&gt;) → number</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/date-time-duration.html#fn-days" class="xref page">days</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>days(&lt;duration&gt;) → number</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/sequence.html#fn-count" class="xref page">count</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>count(&lt;sequence&gt;) → number
+count(&lt;node-reference&gt;) → number</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/sequence.html#fn-count-duplicates" class="xref page">count-duplicates</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>count-duplicates(&lt;sequence&gt;) → number</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/sequence.html#fn-distinct-values" class="xref page">distinct-values</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>distinct-values(&lt;sequence&gt;) → sequence</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/sequence.html#fn-get-duplicates" class="xref page">get-duplicates</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>get-duplicates(&lt;sequence&gt;) → sequence</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/sequence.html#fn-value-union" class="xref page">value-union</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>value-union(&lt;sequence-1&gt;, &lt;sequence-2&gt;) → sequence</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/sequence.html#fn-value-intersect" class="xref page">value-intersect</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>value-intersect(&lt;sequence-1&gt;, &lt;sequence-2&gt;) → sequence</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/sequence.html#fn-value-except" class="xref page">value-except</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>value-except(&lt;sequence-1&gt;, &lt;sequence-2&gt;) → sequence</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/sequence.html#fn-sort" class="xref page">sort</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>sort(&lt;sequence&gt;) → sequence</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/sequence.html#fn-reverse" class="xref page">reverse</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>reverse(&lt;sequence&gt;) → sequence</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/sequence.html#fn-subsequence" class="xref page">subsequence</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>subsequence(&lt;sequence&gt;, &lt;start&gt;) → sequence
+subsequence(&lt;sequence&gt;, &lt;start&gt;, &lt;length&gt;) → sequence</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/sequence.html#fn-index-of" class="xref page">index-of</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>index-of(&lt;sequence&gt;, &lt;value&gt;) → number</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/sequence.html#fn-split" class="xref page">split</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>split(&lt;text&gt;, &lt;delimiter&gt;) → text*</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/template-only.html#fn-format-number" class="xref page">format-number</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>format-number(&lt;number&gt;, &lt;picture&gt;) → text</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/template-only.html#fn-format-short" class="xref page">format-short</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>format-short(&lt;date&gt;) → text
+format-short(&lt;time&gt;) → text
+format-short(&lt;date&gt;, &lt;time&gt;) → text</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/template-only.html#fn-format-medium" class="xref page">format-medium</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>format-medium(&lt;date&gt;) → text
+format-medium(&lt;time&gt;) → text
+format-medium(&lt;date&gt;, &lt;time&gt;) → text</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/template-only.html#fn-format-long" class="xref page">format-long</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>format-long(&lt;date&gt;) → text
+format-long(&lt;time&gt;) → text
+format-long(&lt;date&gt;, &lt;time&gt;) → text</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/template-only.html#fn-preferred-language" class="xref page">preferred-language</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>preferred-language(&lt;field&gt;) → text</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/template-only.html#fn-preferred-language-text" class="xref page">preferred-language-text</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>preferred-language-text(&lt;field&gt;) → text</pre>
+</div>
+</div>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+</article>
+    <div id="widgetContainer">
+      <article class="widget">
+<div class="widget-title">
+    <p>Access other sites in the TED family</p>
+  </div>
+  <div class="links">
+    <a href="https://enotices2.ted.europa.eu/" target="_blank">eNotices2</a>
+    <a href="https://developer.ted.europa.eu/" target="_blank">TED Developer Portal</a>
+    <a href="https://ted.europa.eu/" target="_blank">TED Website</a>
+  </div>
+</article>
+    </div>
+  </div>
+</main>
+
+<script>
+  // Get the current URL
+  var url = window.location.href;
+
+  // Check if the URL ends with 'home/index.html'
+  if (!url.endsWith('/home/index.html')) {
+    // If it doesn't, hide the widget
+    document.getElementById('widgetContainer').style.display = 'none';
+  }
+</script></div>
+<script src="../../../../../_/js/site.js"></script>
+<script async src="../../../../../_/js/vendor/highlight.js"></script>
+<script src="../../../../../_/js/vendor/docsearch-2.6.3.js"></script>
+<script src="../../../../../_/js/vendor/search-algolia.js" id="search-script" data-api-key="7bd6f4bbe2cb3188cd99f1625cb00f75" data-api-id="BE8MR7O2G7" data-index-name="ted-docs-idx"></script>
+<!-- Cookie Consent Kit -->
+  <script type="application/json">
+    {
+      "utility" : "cck",
+      "url": {
+        "en": "https://ted.europa.eu/en/cookie-choice",
+        "fr": "https://ted.europa.eu/fr/cookie-choice"
+      },
+      "appendix": {
+        "en": "We use cookies to improve your experience and analyze our traffic.",
+        "fr": "Nous utilisons des cookies pour améliorer votre expérience et analyser notre trafic."
+      },
+      "target": true
+    }
+    </script>
+    
+  <!-- Cookie Consent Kit -->
+  <script>
+    window.addEventListener("cck_all_accepted", function () {
+      var consentAccepted = {consents: {analytics: {status: 1}}};
+      ppms.cm.api('setComplianceSettings', consentAccepted, function (new_consent) { });
+    });
+    window.addEventListener("cck_technical_accepted", function () {
+      var consentRejected = {consents: {analytics: {status: 0}}};
+      ppms.cm.api('setComplianceSettings', consentRejected, function (new_consent) { });
+    });
+  </script>
+<div class="footer">
+    <div class="three-columns">
+
+        <div class="col-md-12 col-lg-4">
+            <div class="ls-footer-logo-DD"><a href="https://docs.ted.europa.eu/home/index.html"><img
+                        alt="TED Developer Docs" class="ls-op" src="../../../../../_/img/ted-logo-footer2.png"
+                        height="48" /></a></div>
+            <span class="ted-footer__title ted-footer__title--main"></span>
+            <div class="ted-footer__rich-text">
+                <p>This website is managed by:
+                    <u>
+                        <a href="https://op.europa.eu/en/home" target="_blank">Publications Office of the European
+                            Union</a>
+                    </u>
+                </p>
+
+            </div>
+        </div>
+
+        <div class="col-md-12 col-lg-4">
+
+            <h3 class="ted-footer__title">Need Help?</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/en/help-page">Help</a></li>
+                <li class="li-footer"><a href="https://ted.europa.eu/en/contact">Contact the TED Helpdesk</a></li>
+            </ul>
+
+            <h3 class="ted-footer__title">Follow us</h3>
+            <ul class="ul-footer">
+                <li class="li-footer">
+                    <a href="https://x.com/EUPublications"> <img src="../../../../../_/img/twitter.svg"
+                            class="icon-footer" /><span>X/Twitter</span></a>
+                    <a href="https://www.youtube.com/playlist?list=PLT5rARDev_rkQdFimoHlpv2Och1H0uBLs"><img
+                            src="../../../../../_/img/youtube.svg" class="icon-footer-2nd" /><span>YouTube</span></a>
+                </li>
+            </ul>
+
+            <h3 class="ted-footer__title">Legal</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/en/legal-notice" target="_blank">Legal Notice</a>
+                </li>
+                <li class="li-footer"><a href="https://ted.europa.eu/en/cookie-choice" target="_blank">Cookies</a>
+                </li>
+                <li class="li-footer"><a
+                        href="https://ted.europa.eu/en/accessibility"
+                        target="_blank">Accessibility</a>
+                </li>
+            </ul>
+
+        </div>
+
+        <div class="col-md-12 col-lg-4">
+
+            <h3 class="ted-footer__title">About us</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/">About TED</a></li>
+            </ul>
+
+            <h3 class="ted-footer__title">Other services</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/TED/main/HomePage.do">EU tenders</a></li>
+                <li class="li-footer"><a href="https://data.europa.eu/en">European data</a></li>
+                <li class="li-footer"><a href="https://op.europa.eu/en/web/eu-vocabularies">EU vocabularies</a></li>
+                <li class="li-footer"><a href="https://cordis.europa.eu/">EU research results</a></li>
+                <li class="li-footer"><a href="https://op.europa.eu/en/web/who-is-who">EU Whoiswho</a></li>
+                <li class="li-footer"><a href="https://op.europa.eu/en/web/librarians-corner">EU publications</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="three-columns">
+        <div class="col-md-12 col-lg-4">
+            <!--<h2 class="sr-only" id="section-title-op">Publications Office of the European Union</h2> -->
+
+            <div class="ls-footer-logo"><a aria-labelledby="section-title-op" href="/"><img alt="European Union"
+                        class="ls-op" /></a></div>
+            <span class="ted-footer__title ted-footer__title--main"></span>
+           
+            <div class="ted-footer__rich-text">
+                <p class="byline-footer">Discover more on <a class="ls-underline" href="https://europa.eu/en/home"><span
+                            style="word-break: keep-all; white-space: nowrap; text-decoration: underline!important">europa.eu</span></a>
+                </p>
+
+            </div>
+        </div>
+        <div class="col-md-12 col-lg-4">
+            <h3 class="ted-footer__title">Contact the EU</h3>
+
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="tel:0080067891011">Call us 00 800 6 7 8 9 10 11</a></li>
+                <li class="li-footer"><a href="https://european-union.europa.eu/contact-eu/call-us_en">Use other
+                        Telephone options</a></li>
+                <li class="li-footer"><a href="https://european-union.europa.eu/contact-eu/write-us_en">Write to us via
+                        our contact forms</a></li>
+                <li class="li-footer"><a href="https://european-union.europa.eu/contact-eu/meet-us_en">Meet us at one of
+                        the EU centres</a></li>
+
+            </ul>
+
+        </div>
+        <div class="col-md-12 col-lg-4">
+             <h3 class="ted-footer__title">Social Media</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a
+                        href="https://european-union.europa.eu/contact-eu/social-media-channels_en#/search"><i
+                            aria-hidden="true" class="gs-icon-twitter"></i>Search of EU social media channels</a></li>
+
+            </ul>
+            <h3 class="ted-footer__title">EU institutions and bodies</h3>
+
+            <ul class="ul-footer">
+                <li class="li-footer institutions"><a href="https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies/search-all-eu-institutions-and-bodies_en">Search all EU institutions and bodies</a></li>
+               
+            </ul>
+        </div>
+    </div>
+</div>  </body>
+</html>
