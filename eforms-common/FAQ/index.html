@@ -1888,55 +1888,39 @@ however, eSenders should always consult the <a href="https://docs.ted.europa.eu/
 </div>
 </li>
 <li>
-<p><em>How does BG-8 “Not Immediately Published” work in practice?</em></p>
+<p><em>How does withholding information from publication work in eForms?</em></p>
 <div class="openblock">
 <div class="content">
 <div class="paragraph">
-<p>BG-8 defines how certain data in eForms can be temporarily withheld from publication.</p>
-</div>
-<div class="paragraph">
-<p>When a field is marked as “Not Immediately Published,” its structure remains in the XML, but the actual value is masked in TED’s public outputs:</p>
+<p>Starting with eForms SDK 1.16, information is withheld from publication by selecting one or more <strong>Undisclosed Information Groups</strong> at notice level. Each selected group applies to all relevant instances of its fields in the notice.</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p>text fields appear as “unpublished”</p>
+<p><strong>BT-195 – Undisclosed Information Group.</strong> Identifies the groups to withhold using the <code>undisclosed-data-group</code> codelist.</p>
 </li>
 <li>
-<p>numeric fields appear as “-1”</p>
+<p><strong>BT-197 – Non-disclosure Justification Code.</strong> Gives the mandatory reason for withholding the information, using the <code>non-publication-justification</code> codelist. The same reason applies to all selected groups.</p>
 </li>
 <li>
-<p>dates appear as “unpublished”</p>
+<p><strong>BT-196 – Non-disclosure Justification Additional Information.</strong> Lets the buyer provide optional details about the reason.</p>
+</li>
+<li>
+<p><strong>BT-198 – Disclosure Date.</strong> Lets the buyer choose a future date up to five years after submission. The same date applies to all selected groups.</p>
 </li>
 </ul>
 </div>
 <div class="paragraph">
-<p>The relevant business terms are:</p>
-</div>
-<div class="ulist">
-<ul>
-<li>
-<p><strong>BT-195 Unpublished Identifier</strong> – indicates which field is unpublished via a codelist (file: <code>non-publication-identifier.gc</code>)</p>
-</li>
-<li>
-<p><strong>BT-197 Reason for non-publication</strong> – mandatory justification</p>
-</li>
-<li>
-<p><strong>BT-196 Description of non-publication</strong> – optional explanatory text</p>
-</li>
-<li>
-<p><strong>BT-198 Unpublished Accessibility Date</strong> – optional date when the real value will be made public</p>
-</li>
-</ul>
+<p>If a disclosure date is provided, the notice is republished on TED when that date is reached, making the withheld information visible. The republished notice keeps the same Notice Identifier and receives a new Notice Publication Number. If no date is provided, the information remains undisclosed.</p>
 </div>
 <div class="paragraph">
-<p>If a date is given in BT-198, the Publications Office will automatically republish the notice once that date is reached, revealing the actual data. If no date is provided, the information remains unpublished permanently.</p>
+<p><strong>Example.</strong> If the buyer selects the <strong>Withheld notice value</strong> group (<code>not-valu</code>), the value of all contracts awarded in the notice (BT-161) is withheld. In English, the Results section displays <strong>“Value of all contracts awarded in this notice: undisclosed”</strong>. If a disclosure date is set, the value becomes visible when the notice is republished.</p>
 </div>
 <div class="paragraph">
-<p>Each republication keeps the same Notice ID but receives a new Publication ID. The Unpublished Accessibility Date must be between 2 days and 10 years after the Dispatch Date (BT-05).</p>
+<p><strong>Earlier SDK versions.</strong> Through SDK 1.15, the <strong>Not Immediately Published</strong> mechanism applied to individual field instances. Each withheld instance could have its own justification and disclosure date.</p>
 </div>
 <div class="paragraph">
-<p>Example: If the framework value (BT-118) is unpublished, it will appear as “unpublished” on TED until the date in BT-198 is reached, after which the notice is republished with the value visible.</p>
+<p>See <a href="https://docs.ted.europa.eu/eforms/latest/schema/withheld-publication.html">Withheld publication of information in the eForms schema</a> and <a href="https://ted.europa.eu/en/simap/undisclosed">Undisclosed information on TED</a>.</p>
 </div>
 </div>
 </div>
