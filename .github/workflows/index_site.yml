@@ -45,12 +45,33 @@ jobs:
           fi; \
           echo "shouldIndex=${shouldIndex}" >> ${GITHUB_OUTPUT}
 
-  delete_site_index:
-    name: "Delete existing site index"
+  index_site:
+    name: "Index site using Docsearch Crawler"
     needs: check_if_should_index
     if: needs.check_if_should_index.outputs.shouldIndex == 'true'
     runs-on: [ubuntu-latest]
+    env:
+      # algolia/docsearch-scraper is no longer published on Docker Hub, so the
+      # image is built from the scraper source at this pinned commit.
+      DOCSEARCH_SCRAPER_REF: 70509a564fe76b34ab28a81189ee5abd99b1a440
     steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Checkout DocSearch scraper source
+        uses: actions/checkout@v4
+        with:
+          repository: algolia/docsearch-scraper
+          ref: ${{ env.DOCSEARCH_SCRAPER_REF }}
+          path: docsearch-scraper
+
+      # Build before touching the index, so a build failure leaves the live index intact
+      - name: Build DocSearch scraper image
+        run: docker build -f .github/docsearch/Dockerfile -t docsearch-scraper:local docsearch-scraper
+
+      - name: Validate DocSearch config
+        run: jq -e . config/docsearch-config.json > /dev/null
+
       - name: Download Algolia CLI
         run: 'mkdir -p algolia-cli; curl -L "https://github.com/algolia/cli/releases/download/v1.6.11/algolia_1.6.11_linux_386.tar.gz"|tar xpz -C algolia-cli --strip-components=1'
 
@@ -64,18 +85,6 @@ jobs:
               ./algolia-cli/algolia indices delete -y ${{ secrets.ALGOLIA_INDEX_NAME }}; \
               fi;
 
-  index_site:
-    name: "Index site using Docsearch Crawler"
-    needs: delete_site_index
-    runs-on: [ubuntu-latest]
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Get the content of docsearch-config.json as config
-        id: docsearch_config
-        run: echo "docsearch_config=$(cat config/docsearch-config.json | jq -r tostring)" >> ${GITHUB_ENV}
-
       - name: Run DocSearch Scraper
         run: |
-          docker run -e "APPLICATION_ID=${{ secrets.ALGOLIA_APPLICATION_ID }}" -e "API_KEY=${{ secrets.ALGOLIA_API_KEY }}" -e "CONFIG=$( cat config/docsearch-config.json | jq -r tostring )" algolia/docsearch-scraper
+          docker run -e "APPLICATION_ID=${{ secrets.ALGOLIA_APPLICATION_ID }}" -e "API_KEY=${{ secrets.ALGOLIA_API_KEY }}" -e "CONFIG=$( cat config/docsearch-config.json | jq -r tostring )" docsearch-scraper:local
