@@ -328,6 +328,9 @@
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="../efx/language-reference/templates/content.html">Template content</a>
   </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../efx/language-reference/templates/undisclosed-fields.html">Undisclosed fields</a>
+  </li>
 </ul>
   </li>
   <li class="nav-item" data-depth="2">
@@ -945,6 +948,31 @@ gives its target.</p>
 <dd>
 <p>Renders a line break, such as <code>&lt;br/&gt;</code> in HTML.</p>
 </dd>
+<dt class="hdlist1"><code>renderWithholdableField(Markup value, FieldPrivacy privacy, TranslatorContext translatorContext)</code></dt>
+<dd>
+<p>Renders a field that can be withheld from publication, where a block displays its value: an expression block such as
+<code>${BT-00-Text}</code>, <code>${BT-00-Text[BT-00-Code == 'x']}</code>, <code>${BT-00-Text-Multilingual:preferredLanguageText}</code> or
+<code>$value</code>, or a label block that displays the label of its value, such as <code>#value</code> or <code>#{BT-00-Code}</code>. <code>value</code> is the
+markup already rendered for the value, with its unit if it has one, or the label of the value. <code>privacy</code>, a
+<code>FieldPrivacy</code> from the package <code>eu.europa.ted.efx.model.templates</code>, holds, as expressions, what each privacy property
+of the field gives where the block displays the field: <code>wasWithheld()</code>, <code>isWithheld()</code>, <code>isMasked()</code>, <code>isDisclosed()</code>,
+<code>privacyCode()</code>, <code>publicationDate()</code>, <code>justificationCode()</code> and <code>justificationDescription()</code>. With a predicate,
+<code>isMasked()</code> and <code>isDisclosed()</code> concern only the occurrences that the predicate selects. For a field with a
+withholding condition, all four indicators concern only the occurrences that the block displays and that meet the
+condition. Your markup generator decides from them whether to display the value or something else, for example a text
+that says that the value is not disclosed. A value computed from the field is rendered as usual. The translator calls
+this method only for EFX-2 templates.</p>
+</dd>
+<dt class="hdlist1"><code>renderNonDisclosureInformation(List&lt;FieldPrivacy&gt; privacies, TranslatorContext translatorContext)</code></dt>
+<dd>
+<p>Renders the non-disclosure information of the fields that a template line names after <code>MASKED</code> (see
+<a href="../efx/language-reference/templates/template-lines.html#tpl-undisclosed-fields" class="xref page">Undisclosed fields</a>). <code>privacies</code>
+holds the privacy of each field, in the order the line names them. Your markup generator decides what the
+information shows, for example that the value is not disclosed, and the justification and the publication date of
+each group of fields withheld together (the fields that share a privacy code). The translator passes the result as
+the markup of the first alternative of the line, with the caption of that alternative (see
+<a href="#_composefragmentdefinition">composeFragmentDefinition</a>). The translator calls this method only for EFX-2 templates.</p>
+</dd>
 </dl>
 </div>
 <div class="paragraph">
@@ -990,7 +1018,10 @@ number, its levels and the body of its navigation id. See <a href="#_the_outline
 <a href="../efx/language-reference/templates/template-lines.html#tpl-conditional-display" class="xref page">Conditional display</a>), in the
 order in which they are written. Each <code>Conditional</code> has a condition, <code>getCondition()</code>, the caption of its template,
 <code>getCaption()</code>, and the markup to display when the condition is true, <code>getMarkup()</code>. The first alternative whose
-condition is true is displayed. The list is empty for a line without <code>WHEN</code>.</p>
+condition is true is displayed. The list is empty for a line without <code>WHEN</code> or <code>UNLESS MASKED</code>. On a line with
+<code>UNLESS MASKED</code> or <code>WHEN MASKED</code>, the first alternative is the one that checks the fields: its condition is that any of
+them is masked, and its markup is the non-disclosure information that <code>renderNonDisclosureInformation</code> rendered. This
+alternative has a caption even in a heading.</p>
 </dd>
 <dt class="hdlist1"><code>caption</code></dt>
 <dd>
@@ -1004,7 +1035,7 @@ separator that depends on the language of the display.</p>
 <dd>
 <p>For a line without alternatives, what the line displays, after its caption if it has one. For a line
 with alternatives, what it displays when no condition is true: the <code>OTHERWISE</code> alternative, or an empty markup when
-there is none.</p>
+there is none. For a line with <code>UNLESS MASKED</code>, it is the template of the line.</p>
 </dd>
 <dt class="hdlist1"><code>children</code></dt>
 <dd>

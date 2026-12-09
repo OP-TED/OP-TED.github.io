@@ -328,6 +328,9 @@
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="content.html">Template content</a>
   </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="undisclosed-fields.html">Undisclosed fields</a>
+  </li>
 </ul>
   </li>
   <li class="nav-item" data-depth="2">
@@ -670,8 +673,8 @@ notice. With indentation, you nest template lines under other template lines. A 
 template lines nested under it forms a template block.</p>
 </div>
 <div class="paragraph">
-<p>This page describes a template line and its parts: indentation, outline marker, context declaration, and the three
-ways to give its content (<code>DISPLAY</code>, conditional display and <code>INVOKE</code>). For the content itself, see
+<p>This page describes a template line and its parts: indentation, outline marker, context declaration, and the four
+ways to give its content (<code>DISPLAY</code>, conditional display, <code>UNLESS MASKED</code> and <code>INVOKE</code>). For the content itself, see
 <a href="content.html" class="xref page">Template content</a>.</p>
 </div>
 </div>
@@ -687,16 +690,18 @@ ways to give its content (<code>DISPLAY</code>, conditional display and <code>IN
 <div class="content">
 <pre>WITH &lt;context-declaration&gt; DISPLAY &lt;template&gt;;
 WITH &lt;context-declaration&gt; &lt;conditional-display&gt;;
+WITH &lt;context-declaration&gt; UNLESS MASKED &lt;field&gt;, … DISPLAY &lt;template&gt;;
 DISPLAY &lt;template&gt;;
 &lt;conditional-display&gt;;
+UNLESS MASKED &lt;field&gt;, … DISPLAY &lt;template&gt;;
 WITH &lt;context-declaration&gt; &lt;template-invocation&gt;;
 &lt;template-invocation&gt;;</pre>
 </div>
 </div>
 <div class="paragraph">
-<p>A template line that displays content (the first four forms) can start with an indentation, and with an outline
-marker or a bullet. A template line that invokes a callable template (the last two forms) can start with an
-indentation only:</p>
+<p>A template line that displays content (the first six forms) can start with an indentation, and with an outline marker
+or a bullet. A line with <code>UNLESS MASKED</code> cannot have an outline marker. A template line that invokes a callable
+template (the last two forms) can start with an indentation only:</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -735,7 +740,13 @@ indentation (see
 <dt class="hdlist1">&lt;conditional-display&gt;</dt>
 <dd>
 <p><code>WHEN</code> clauses and an optional <code>OTHERWISE</code> clause (see
-<a href="#tpl-conditional-display">Conditional display</a>).</p>
+<a href="#tpl-conditional-display">Conditional display</a>). The first
+clause can be <code>WHEN MASKED</code>.</p>
+</dd>
+<dt class="hdlist1">&lt;field&gt;</dt>
+<dd>
+<p>the identifier of a field that can be withheld from publication, with an optional predicate or index. The
+line checks whether the field is masked (see <a href="#tpl-undisclosed-fields">Undisclosed fields</a>).</p>
 </dd>
 <dt class="hdlist1">&lt;template-invocation&gt;</dt>
 <dd>
@@ -760,7 +771,7 @@ once. Nested under another template line, it is displayed once each time that te
 <a href="#tpl-line-terminator-and-line-joining">Line terminator and line joining</a>).</p>
 </div>
 <div class="paragraph">
-<p>You write the keywords <code>WITH</code>, <code>DISPLAY</code>, <code>WHEN</code>, <code>OTHERWISE</code> and <code>INVOKE</code> in upper case.</p>
+<p>You write the keywords <code>WITH</code>, <code>DISPLAY</code>, <code>WHEN</code>, <code>OTHERWISE</code>, <code>UNLESS</code>, <code>MASKED</code> and <code>INVOKE</code> in upper case.</p>
 </div>
 <div class="paragraph">
 <p>EFX displays a template line nested under another template line after it, for each occurrence of the context of the
@@ -1145,7 +1156,7 @@ bulleted line when it starts with a bullet: <code>*</code>.</p>
 <dt class="hdlist1">&lt;rest-of-template-line&gt;</dt>
 <dd>
 <p>a template line that displays content: an optional <code>WITH</code> and a context declaration, then
-<code>DISPLAY</code> and a template, or a conditional display.</p>
+<code>DISPLAY</code> and a template, <code>UNLESS MASKED</code>, or a conditional display.</p>
 </dd>
 </dl>
 </div>
@@ -1533,6 +1544,10 @@ displayed as written.</p>
 </ul>
 </div>
 <div class="paragraph">
+<p>The clause <code>WHEN MASKED</code> is the exception: the whole template after its <code>DISPLAY</code> is a caption, also in a heading. It
+has no separator, so its text cannot contain a colon without a backslash (see <a href="#tpl-undisclosed-fields">Undisclosed fields</a>).</p>
+</div>
+<div class="paragraph">
 <p>For a colon that is part of the text, such as the colon in a time or in a web address, write <code>\:</code>, as in
 <code>10\:30</code> or <code>https\://example.com</code>. EFX displays it as a colon, and it does not start a caption.</p>
 </div>
@@ -1586,7 +1601,7 @@ displayed as written.</p>
 </div>
 </div>
 <div class="paragraph">
-<p>Each clause has a caption and a content.</p>
+<p>Each clause has a caption and content.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -1659,9 +1674,11 @@ WHEN &lt;condition&gt; INVOKE &lt;template-name&gt;(&lt;argument&gt;, …) … O
 </dl>
 </div>
 <div class="paragraph">
-<p>A conditional display is made of one or more <code>WHEN</code> clauses, followed by at most one <code>OTHERWISE</code> clause. It takes
-the place of <code>DISPLAY &lt;template&gt;</code> in a template line, and the semicolon follows the last clause. Either all its
-clauses display content, or all of them invoke a callable template.</p>
+<p>A conditional display is made of one or more <code>WHEN</code> clauses, followed by at most one <code>OTHERWISE</code> clause. The first
+<code>WHEN</code> clause can check whether fields are masked (see
+<a href="#tpl-undisclosed-fields">Undisclosed fields</a>). A conditional
+display takes the place of <code>DISPLAY &lt;template&gt;</code> in a template line, and the semicolon follows the last clause. Either
+all its clauses display content, or all of them invoke a callable template.</p>
 </div>
 <div class="paragraph">
 <p>For each occurrence of the context, EFX evaluates the conditions in order, with that occurrence as context. It
@@ -1690,8 +1707,7 @@ whatever the result of the conditions.</p>
 <p>A conditional display has at most one <code>OTHERWISE</code> clause, and it is the last clause.</p>
 </li>
 <li>
-<p>A template line has either a <code>DISPLAY</code> or a conditional display: <code>DISPLAY &lt;template&gt;</code> followed by a <code>WHEN</code> clause
-is an error.</p>
+<p>A <code>WHEN</code> clause cannot follow <code>DISPLAY &lt;template&gt;</code>.</p>
 </li>
 <li>
 <p>A conditional display cannot mix <code>DISPLAY</code> and <code>INVOKE</code>: <code>WHEN … INVOKE t() OTHERWISE DISPLAY …</code> is an error. A
@@ -1753,7 +1769,9 @@ WITH BT-00-Number
 </div>
 <div class="paragraph">
 <p>A template line nested two levels deep in its file. It displays a text that stands in for the value of the field
-when that value is masked (see <a href="../expressions/references.html#expr-field-property" class="xref page">Field property</a>).</p>
+when that value is masked (see <a href="../expressions/references.html#expr-field-property" class="xref page">Field property</a>).
+To display the non-disclosure information of the field instead, see
+<a href="#tpl-undisclosed-fields">Undisclosed fields</a>.</p>
 </div>
 <div class="admonitionblock note">
 <table>
@@ -1769,6 +1787,192 @@ Conditional display is new in EFX-2.
 </div>
 <div class="paragraph">
 <p><strong>See also:</strong> <a href="../expressions/conditional.html#expr-conditional-expression" class="xref page">Conditional expression</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="tpl-undisclosed-fields"><a class="anchor" href="#tpl-undisclosed-fields"></a>Undisclosed fields</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A template line can check whether fields that can be withheld from publication are masked. When one of them is, the
+line displays a caption followed by the non-disclosure information of these fields, instead of the content of its
+template.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>UNLESS MASKED &lt;field&gt;, … DISPLAY &lt;caption&gt;: &lt;content&gt;
+WHEN MASKED &lt;field&gt;, … DISPLAY &lt;masked-caption&gt; WHEN &lt;condition&gt; DISPLAY &lt;template&gt; … OTHERWISE DISPLAY &lt;template&gt;
+WHEN MASKED &lt;field&gt;, … DISPLAY &lt;masked-caption&gt; WHEN &lt;condition&gt; DISPLAY &lt;template&gt; …
+WHEN MASKED &lt;field&gt;, … DISPLAY &lt;masked-caption&gt; OTHERWISE DISPLAY &lt;template&gt;</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;field&gt;</dt>
+<dd>
+<p>the identifier of a field that can be withheld from publication, optionally followed by a predicate (see
+<a href="../expressions/references.html#expr-predicate" class="xref page">Predicate</a>) or an index (see
+<a href="../expressions/sequences.html#expr-index" class="xref page">Index</a>). It selects the occurrences of the field that
+the line checks.</p>
+</dd>
+<dt class="hdlist1">&lt;caption&gt;, &lt;content&gt;</dt>
+<dd>
+<p>the two parts of the template, separated by its first colon (see
+<a href="#tpl-caption">Caption</a>).</p>
+</dd>
+<dt class="hdlist1">&lt;masked-caption&gt;</dt>
+<dd>
+<p>optional: the caption to display when a field is masked. It can contain the same blocks as any
+template, such as labels and expression blocks. It has no separator: write <code>\:</code> for a colon in its text.</p>
+</dd>
+<dt class="hdlist1">&lt;condition&gt;, &lt;template&gt;</dt>
+<dd>
+<p>the clauses of a conditional display (see
+<a href="#tpl-conditional-display">Conditional display</a>).</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>In eForms, a notice can withhold the value of a field from publication, indefinitely or until a given date. Such a
+field is an <em>undisclosed field</em>. Until the value is disclosed, the notice holds a masking value in its place. The
+notice also holds non-disclosure information: why the field is withheld and, if a date is given, from when it can be
+published. The keyword <code>MASKED</code> checks what the privacy property <code>isMasked</code> checks: whether the field was withheld and
+its value is the masking value. This property decides whether a template can show the value of an undisclosed field
+(see <a href="../expressions/references.html#expr-privacy-property" class="xref page">Privacy property</a>).</p>
+</div>
+<div class="paragraph">
+<p>EFX checks the fields for each occurrence of the context: a field is masked when the notice lists its privacy code and
+at least one of the occurrences that the line checks holds the masking value. For a field with a withholding
+condition, only the occurrences that meet the condition count. When any of the fields is masked, the line displays its
+caption, followed by the non-disclosure information of the fields, in the order the line names them. The application
+that displays the notice decides what this information shows, for example the justification and the publication date.</p>
+</div>
+<div class="paragraph">
+<p>A predicate or an index after a field selects the occurrences of the field that the line checks. EFX checks only these
+occurrences, in the same way as for an expression block that displays the field (see
+<a href="undisclosed-fields.html#tpl-undisclosed-one-field" class="xref page">A line that displays one
+field</a>). Select the same occurrences that the content of the line uses. If you select fewer, a masked value in an
+occurrence that you did not select can reach the result. <code>WHEN MASKED F[…]</code> means the same as <code>WHEN F[…]:isMasked</code>,
+except that it also gives the non-disclosure information to the application.</p>
+</div>
+<div class="paragraph">
+<p><code>UNLESS MASKED … DISPLAY</code> takes the place of <code>DISPLAY</code> in a template line. When none of the fields is masked, the line
+displays its template as <code>DISPLAY</code> would. The template must have a caption and content, so that the reader always
+knows what is not disclosed.</p>
+</div>
+<div class="paragraph">
+<p><code>WHEN MASKED … DISPLAY</code> is the first clause of a conditional display. It is followed by <code>WHEN</code> clauses, an
+<code>OTHERWISE</code> clause, or both. What follows its <code>DISPLAY</code> is the caption, which can be empty. When none of the fields is
+masked, EFX evaluates the clauses that follow, as in any conditional display.</p>
+</div>
+<div class="paragraph">
+<p>You can use <code>UNLESS MASKED</code> in a normal line, a bulleted line and a line of the header section other than <code>#HEADING</code>
+and <code>#SUBHEADING</code>. You can also use <code>WHEN MASKED</code> in a heading, and in the parts <code>#HEADING</code> and <code>#SUBHEADING</code>
+of the header section. Their template has no caption, so the caption of <code>WHEN MASKED</code> is the only caption there.</p>
+</div>
+<div class="paragraph">
+<p><strong>Restrictions</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Each field must be one that can be withheld from publication.</p>
+</li>
+<li>
+<p>A field takes at most one predicate or one index.</p>
+</li>
+<li>
+<p>A field cannot start with a slash, follow a context override (see
+<a href="../expressions/references.html#expr-context-override" class="xref page">Context override</a>), or have a
+property, such as <code>:publicationDate</code>.</p>
+</li>
+<li>
+<p><code>UNLESS MASKED</code> displays a single template: it cannot be followed by a <code>WHEN</code> or an <code>OTHERWISE</code> clause. It cannot be
+used in a heading, or in the parts <code>#HEADING</code> and <code>#SUBHEADING</code> of the header section, because their template
+has no caption.</p>
+</li>
+<li>
+<p><code>WHEN MASKED</code> can only be the first clause of a conditional display, and at least one other clause must follow it.</p>
+</li>
+<li>
+<p>The template after the <code>DISPLAY</code> of <code>WHEN MASKED</code> is all caption, so it has no separator: a colon in its text is an
+error. For a colon that is part of the text, write <code>\:</code>. A colon inside a block, such as a text literal in an
+expression block, is allowed.</p>
+</li>
+<li>
+<p>A line that invokes a callable template cannot use <code>UNLESS MASKED</code> or <code>WHEN MASKED</code>. Its <code>WHEN</code> conditions can
+still use the privacy property <code>isMasked</code>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH BT-00-Number-In-Repeatable-Node UNLESS MASKED BT-00-Number-In-Repeatable-Node DISPLAY #{name}: ${BT-00-Number-In-Repeatable-Node * 2};</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>When the number is masked, the line displays the name of the field followed by its non-disclosure information.
+Otherwise, it displays the name and twice the number.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH BT-00-Indicator-In-Repeatable-Node
+  WHEN MASKED BT-00-Indicator-In-Repeatable-Node DISPLAY #{name}
+  WHEN BT-00-Indicator-In-Repeatable-Node == TRUE DISPLAY #{name}: yes
+  OTHERWISE DISPLAY #{name}: no;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Three cases: the indicator is masked, true, or false.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-RepeatableNode UNLESS MASKED BT-00-Text-In-Repeatable-Node, BT-00-Date-In-Repeatable-Node DISPLAY Award: ${BT-00-Text-In-Repeatable-Node} on ${BT-00-Date-In-Repeatable-Node};</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>When either field is masked, the line displays <code>Award</code> and the non-disclosure information of both fields, instead of
+the sentence with a replaced value inside it.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">1 WHEN MASKED BT-00-Number-In-Repeatable-Node DISPLAY Total OTHERWISE DISPLAY Total ${sum(BT-00-Number-In-Repeatable-Node)};</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A heading that displays a total. When a number is masked, the heading displays <code>Total</code> followed by the
+non-disclosure information.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-Root UNLESS MASKED BT-00-Number-In-Repeatable-Node[BT-00-Indicator-In-Repeatable-Node == TRUE] DISPLAY Total: ${sum(BT-00-Number-In-Repeatable-Node[BT-00-Indicator-In-Repeatable-Node == TRUE])};</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Only the numbers whose indicator is true are checked. A masked number whose indicator is false does not change what
+the line displays.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="EFX-1"></i>
+</td>
+<td class="content">
+<code>UNLESS MASKED</code> and <code>WHEN MASKED</code> are new in EFX-2. The SDK 1 view templates used two template lines whose contexts
+compared the field with its masking value: one displayed the value, and the other a fixed text.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="undisclosed-fields.html" class="xref page">Working with undisclosed fields</a>,
+<a href="../expressions/references.html#expr-privacy-property" class="xref page">Privacy property</a>,
+<a href="../expressions/references.html#expr-linked-field-property" class="xref page">Linked field property</a></p>
 </div>
 </div>
 </div>

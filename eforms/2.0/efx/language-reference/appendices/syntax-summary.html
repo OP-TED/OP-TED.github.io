@@ -328,6 +328,9 @@
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="../templates/content.html">Template content</a>
   </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../templates/undisclosed-fields.html">Undisclosed fields</a>
+  </li>
 </ul>
   </li>
   <li class="nav-item" data-depth="2">
@@ -859,10 +862,10 @@ $&lt;variable-name&gt;::&lt;node-reference&gt;</pre>
 <div class="content">
 <pre>&lt;field-identifier&gt;:privacyCode
 &lt;field-identifier&gt;:isWithholdable
-&lt;field-identifier&gt;:wasWithheld
-&lt;field-identifier&gt;:isWithheld
-&lt;field-identifier&gt;:isDisclosed
-&lt;field-identifier&gt;:isMasked</pre>
+&lt;field&gt;:wasWithheld
+&lt;field&gt;:isWithheld
+&lt;field&gt;:isDisclosed
+&lt;field&gt;:isMasked</pre>
 </div>
 </div>
 </dd>
@@ -1221,8 +1224,10 @@ LET &lt;return-type&gt;:?&lt;function-name&gt;() = &lt;expression&gt;;</pre>
 <div class="content">
 <pre>WITH &lt;context-declaration&gt; DISPLAY &lt;template&gt;;
 WITH &lt;context-declaration&gt; &lt;conditional-display&gt;;
+WITH &lt;context-declaration&gt; UNLESS MASKED &lt;field&gt;, … DISPLAY &lt;template&gt;;
 DISPLAY &lt;template&gt;;
 &lt;conditional-display&gt;;
+UNLESS MASKED &lt;field&gt;, … DISPLAY &lt;template&gt;;
 WITH &lt;context-declaration&gt; &lt;template-invocation&gt;;
 &lt;template-invocation&gt;;</pre>
 </div>
@@ -1291,6 +1296,17 @@ WITH &lt;variable-initialiser&gt;, …, &lt;context&gt;, &lt;variable-initialise
 <pre>WHEN &lt;condition&gt; DISPLAY &lt;template&gt; … OTHERWISE DISPLAY &lt;template&gt;
 WHEN &lt;condition&gt; DISPLAY &lt;template&gt; … OTHERWISE &lt;template&gt;
 WHEN &lt;condition&gt; INVOKE &lt;template-name&gt;(&lt;argument&gt;, …) … OTHERWISE INVOKE &lt;template-name&gt;(&lt;argument&gt;, …)</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../templates/template-lines.html#tpl-undisclosed-fields" class="xref page">Undisclosed fields</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>UNLESS MASKED &lt;field&gt;, … DISPLAY &lt;caption&gt;: &lt;content&gt;
+WHEN MASKED &lt;field&gt;, … DISPLAY &lt;masked-caption&gt; WHEN &lt;condition&gt; DISPLAY &lt;template&gt; … OTHERWISE DISPLAY &lt;template&gt;
+WHEN MASKED &lt;field&gt;, … DISPLAY &lt;masked-caption&gt; WHEN &lt;condition&gt; DISPLAY &lt;template&gt; …
+WHEN MASKED &lt;field&gt;, … DISPLAY &lt;masked-caption&gt; OTHERWISE DISPLAY &lt;template&gt;</pre>
 </div>
 </div>
 </dd>

@@ -328,6 +328,9 @@
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="../templates/content.html">Template content</a>
   </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../templates/undisclosed-fields.html">Undisclosed fields</a>
+  </li>
 </ul>
   </li>
   <li class="nav-item" data-depth="2">
@@ -1374,8 +1377,9 @@ always clear which occurrence the reference is read from. A node can now follow 
 <h2 id="expr-field-property"><a class="anchor" href="#expr-field-property"></a>Field property</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>A field property gives information about a field other than its value: its content exactly as written, the privacy
-fields that accompany it, whether it is withheld from publication, or its text in the preferred language.</p>
+<p>A field property gives information about a field other than its value: its content exactly as written, its privacy
+(whether it can be withheld and whether the notice withheld it, why and until when), or its text in the preferred
+language.</p>
 </div>
 <div class="listingblock">
 <div class="title">Syntax</div>
@@ -1467,7 +1471,7 @@ fields that accompany it, whether it is withheld from publication, or its text i
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>isMasked</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">whether the value of the field has been replaced by a masking value</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">whether the notice withheld the field and holds its masking value</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">indicator</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#expr-privacy-property">Privacy property</a></p></td>
 </tr>
@@ -1487,7 +1491,8 @@ fields that accompany it, whether it is withheld from publication, or its text i
 </table>
 <div class="paragraph">
 <p>The linked properties <code>publicationDate</code>, <code>justificationCode</code> and <code>justificationDescription</code> follow a field identifier
-and then work like field references. The privacy properties follow a field identifier only. <code>rawValue</code>,
+and then work like field references. The privacy properties follow a field identifier; <code>wasWithheld</code>, <code>isWithheld</code>,
+<code>isDisclosed</code> and <code>isMasked</code> can also follow one predicate or one index. <code>rawValue</code>,
 <code>preferredLanguage</code> and <code>preferredLanguageText</code> follow any field reference: it can start with a slash, have predicates
 and an index, and follow a context override. You can put spaces around the colon.</p>
 </div>
@@ -1509,8 +1514,8 @@ Field properties are new in EFX-2.
 <h2 id="expr-linked-field-property"><a class="anchor" href="#expr-linked-field-property"></a>Linked field property</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>A linked field property reads one of the privacy fields that accompany a field that can be withheld from
-publication.</p>
+<p>A linked field property reads one of the fields of the notice that record why a field is withheld and from when it
+can be published.</p>
 </div>
 <div class="listingblock">
 <div class="title">Syntax</div>
@@ -1538,10 +1543,10 @@ publication.</p>
 </dl>
 </div>
 <div class="paragraph">
-<p>In eForms, the publication of some information in a notice can be postponed: the field is <em>withheld from
-publication</em>. For each field that can be withheld, the SDK defines a privacy code and four companion fields, which
-record in the notice that the field is withheld, why, and until when. The linked properties read three of these
-companion fields without naming them:</p>
+<p>In eForms, a notice can withhold some information from publication. It records, at notice level, why it withholds the
+information and from when the information can be published (see <a href="#expr-privacy-property">Privacy property</a>). For each field that can be
+withheld, the SDK links the field to the fields of the notice that hold these records. The linked properties read
+these fields without naming them:</p>
 </div>
 <div class="dlist">
 <dl>
@@ -1561,9 +1566,9 @@ for each language.</p>
 </dl>
 </div>
 <div class="paragraph">
-<p>A linked property works like a field reference to the companion field. EFX reads it from the context, and the same
-rules decide whether it gives a single value or a sequence. You can use it wherever you can use a field reference:
-with predicates and an index, after a slash, after a context override, before <code>/@</code>, <code>:rawValue</code> or
+<p>A linked property works like a field reference to the linked field. The linked fields are fields of the notice itself,
+so a linked property gives the same values in any context. You can use it wherever you can use a field reference: with
+predicates and an index, after a slash, after a context override, before <code>/@</code>, <code>:rawValue</code> or
 <code>:preferredLanguageText</code>, and in presence conditions.</p>
 </div>
 <div class="paragraph">
@@ -1604,7 +1609,7 @@ with predicates and an index, after a slash, after a context override, before <c
 <i class="fa icon-note" title="EFX-1"></i>
 </td>
 <td class="content">
-In EFX-1, you could refer to the companion fields only by their own identifiers.
+In EFX-1, you could refer to the linked fields only by their own identifiers.
 </td>
 </tr>
 </table>
@@ -1618,63 +1623,76 @@ In EFX-1, you could refer to the companion fields only by their own identifiers.
 <h2 id="expr-privacy-property"><a class="anchor" href="#expr-privacy-property"></a>Privacy property</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>A privacy property says whether a field can be withheld from publication and, if so, whether it was withheld, is still
-withheld, or has been disclosed.</p>
+<p>A privacy property describes the privacy of a field, not its value: whether the field can be withheld from
+publication and, if so, whether the notice withheld it, whether it is still withheld, and whether the notice holds its
+masking value or its real value.</p>
 </div>
 <div class="listingblock">
 <div class="title">Syntax</div>
 <div class="content">
 <pre>&lt;field-identifier&gt;:privacyCode
 &lt;field-identifier&gt;:isWithholdable
-&lt;field-identifier&gt;:wasWithheld
-&lt;field-identifier&gt;:isWithheld
-&lt;field-identifier&gt;:isDisclosed
-&lt;field-identifier&gt;:isMasked</pre>
+&lt;field&gt;:wasWithheld
+&lt;field&gt;:isWithheld
+&lt;field&gt;:isDisclosed
+&lt;field&gt;:isMasked</pre>
 </div>
 </div>
 <div class="dlist">
 <dl>
 <dt class="hdlist1">&lt;field-identifier&gt;</dt>
 <dd>
-<p>the field. The privacy property follows the field identifier directly.</p>
+<p>the field. <code>privacyCode</code> and <code>isWithholdable</code> follow the field identifier directly.</p>
+</dd>
+<dt class="hdlist1">&lt;field&gt;</dt>
+<dd>
+<p>the field identifier, optionally followed by a predicate or an index (see <a href="#expr-predicate">Predicate</a> and
+<a href="sequences.html#expr-index" class="xref page">Index</a>), which selects occurrences of the field.</p>
 </dd>
 </dl>
 </div>
 <div class="paragraph">
-<p>The properties mean the following (the companion fields are described in <a href="#expr-linked-field-property">Linked field property</a>):</p>
+<p>A notice records at notice level which information it withholds: the groups of fields that it withholds, why, and the
+date from which the information can be published, if it gives one (see <a href="../../../schema/withheld-publication.html" class="xref page">Withheld
+publication of information</a>). Each field that can be withheld belongs to a group of the codelist
+<code>undisclosed-data-group</code>, and its privacy code is the code of that group. Until the value of a withheld field is
+disclosed, the notice holds a <em>masking value</em> in its place. The SDK defines one for each data type, for example
+<code>unpublished</code> for texts and codes, <code>-1</code> for numbers and <code>1970-01-01Z</code> for dates.</p>
+</div>
+<div class="paragraph">
+<p>The properties give the following:</p>
 </div>
 <div class="dlist">
 <dl>
 <dt class="hdlist1"><code>privacyCode</code></dt>
 <dd>
-<p>the privacy code that the SDK gives to the field. A notice names its withheld fields by this code.
-Type text. The value comes from the SDK and does not depend on the content of the notice.</p>
+<p>the privacy code of the field: the code of its group in the codelist <code>undisclosed-data-group</code>. Type
+text. The value comes from the SDK and does not depend on the notice.</p>
 </dd>
 <dt class="hdlist1"><code>isWithholdable</code></dt>
 <dd>
-<p><code>TRUE</code> when the field can be withheld from publication, that is, when the SDK gives it a privacy
-code; <code>FALSE</code> otherwise. The value comes from the SDK and does not depend on the content of the notice.</p>
+<p><code>TRUE</code> when the SDK gives the field a privacy code, so that a notice can withhold it; <code>FALSE</code>
+otherwise. The value comes from the SDK and does not depend on the notice.</p>
 </dd>
 <dt class="hdlist1"><code>wasWithheld</code></dt>
 <dd>
-<p><code>TRUE</code> when the notice states that the field is withheld from publication, that is, when the privacy
-code of the field is among its withheld fields. It remains <code>TRUE</code> after the publication date has passed.</p>
+<p><code>TRUE</code> when the notice lists the privacy code of the field among the groups that it withholds. It stays
+<code>TRUE</code> after the date from which the information can be published.</p>
 </dd>
 <dt class="hdlist1"><code>isWithheld</code></dt>
 <dd>
-<p><code>TRUE</code> when the field was withheld and is still withheld: either no publication date is given, or the
-publication date is later than the current date.</p>
+<p><code>TRUE</code> when <code>wasWithheld</code> is <code>TRUE</code> and the information is still withheld: the notice gives no date
+from which it can be published, or this date is later than the current date.</p>
 </dd>
 <dt class="hdlist1"><code>isDisclosed</code></dt>
 <dd>
-<p><code>TRUE</code> when the field was withheld, is no longer withheld because its publication date has been
-reached, and its value is not the masking value.</p>
+<p><code>TRUE</code> when <code>wasWithheld</code> is <code>TRUE</code>, <code>isWithheld</code> is <code>FALSE</code>, and no occurrence of the field in the
+context holds the masking value. For a field without a withholding condition, this is also <code>TRUE</code> when the field has
+no occurrence in the context.</p>
 </dd>
 <dt class="hdlist1"><code>isMasked</code></dt>
 <dd>
-<p><code>TRUE</code> when the field was withheld and its value is the masking value. The masking value takes the place
-of the real value of a withheld field; the SDK defines one for each data type, for example <code>unpublished</code> for texts
-and codes, <code>-1</code> for numbers and <code>1970-01-01Z</code> for dates.</p>
+<p><code>TRUE</code> when <code>wasWithheld</code> is <code>TRUE</code> and any of the occurrences of the field holds the masking value.</p>
 </dd>
 </dl>
 </div>
@@ -1682,13 +1700,32 @@ and codes, <code>-1</code> for numbers and <code>1970-01-01Z</code> for dates.</
 <p>All the privacy properties except <code>privacyCode</code> are indicators, which you can combine with logical operators.</p>
 </div>
 <div class="paragraph">
-<p><code>wasWithheld</code>, <code>isWithheld</code>, <code>isDisclosed</code> and <code>isMasked</code> read the privacy information of the notice from the
-context. To get the status of each occurrence of a repeatable field, use them in the context of the field or of its
-node, for example in a template line or a rule-set whose context is the field.</p>
+<p><code>isMasked</code> and <code>isDisclosed</code> look at the occurrences of the field that EFX reads from the context. When the context
+reaches several occurrences, <code>isMasked</code> is <code>TRUE</code> when any of them holds the masking value, and <code>isDisclosed</code> only
+when none of them does. A predicate or an index after the field selects the occurrences that <code>isMasked</code> and
+<code>isDisclosed</code> look at: <code>BT-00-Text-In-Repeatable-Node[BT-00-Number-In-Repeatable-Node &gt; 0]:isMasked</code> is <code>TRUE</code> when
+any of the selected occurrences is masked. To get the status of each occurrence of a repeatable field, you can also
+use the property in the context of the field or of its node, for example in a template line or a rule-set whose
+context is the field.</p>
 </div>
 <div class="paragraph">
-<p>A privacy property can also follow a linked property, as in
-<code>BT-00-Text-In-Repeatable-Node:publicationDate:isWithholdable</code>. It then applies to the companion field, which cannot
+<p>Some fields are withheld only for some of their occurrences. For these fields, the SDK gives a <em>withholding
+condition</em>: for example, the name of an organisation is withheld only for tenderers and subcontractors, never for
+buyers. For such a field, <code>wasWithheld</code>, <code>isWithheld</code>, <code>isMasked</code> and <code>isDisclosed</code> look only at the occurrences that
+meet the condition, and, with a predicate or an index, only at the selected occurrences that meet it. <code>wasWithheld</code> is
+then <code>TRUE</code> only when the notice lists the privacy code and at least one of these occurrences exists in the context.
+So <code>isMasked</code> never looks at the name of a buyer. For any other field, <code>wasWithheld</code> and <code>isWithheld</code> depend only on
+what the notice withholds, whatever the predicate or the index selects.</p>
+</div>
+<div class="paragraph">
+<p>To decide whether a template can display the value of a field, use <code>MASKED</code> in a template line, which also gives the
+non-disclosure information to the application. Use <code>isMasked</code> only where <code>MASKED</code> is not allowed (see
+<a href="../templates/undisclosed-fields.html#tpl-undisclosed-ismasked" class="xref page">Why not a condition of your
+own?</a>).</p>
+</div>
+<div class="paragraph">
+<p><code>isWithholdable</code> can also follow a linked property, as in
+<code>BT-00-Text-In-Repeatable-Node:publicationDate:isWithholdable</code>. It is then <code>FALSE</code>, because the linked field cannot
 itself be withheld.</p>
 </div>
 <div class="paragraph">
@@ -1700,7 +1737,11 @@ itself be withheld.</p>
 <p>Except for <code>isWithholdable</code>, the field must be one that can be withheld from publication.</p>
 </li>
 <li>
-<p>The field identifier cannot have a predicate or an index, start with a slash or follow a context override.</p>
+<p>The field cannot start with a slash or follow a context override.</p>
+</li>
+<li>
+<p><code>wasWithheld</code>, <code>isWithheld</code>, <code>isDisclosed</code> and <code>isMasked</code> take at most one predicate or one index. <code>privacyCode</code> and
+<code>isWithholdable</code> take neither.</p>
 </li>
 </ul>
 </div>
@@ -1718,7 +1759,7 @@ itself be withheld.</p>
 </div>
 </div>
 <div class="paragraph">
-<p>True when the date was withheld and its publication date has been reached.</p>
+<p>True when the date was withheld and the date from which it can be published is today or earlier.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -1732,13 +1773,32 @@ WITH ND-RepeatableNode
 <p>A rule that allows a masking value only while the field is withheld.</p>
 </div>
 <div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-Root COMPUTE BT-00-Text-In-Repeatable-Node[BT-00-Number-In-Repeatable-Node &gt; 0]:isMasked</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>TRUE</code> when the notice withheld the text and any text in a node with a positive number holds the masking value.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-RepeatableNode COMPUTE BT-00-Conditional-In-Repeatable-Node:isMasked</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The example field <code>BT-00-Conditional-In-Repeatable-Node</code> has a withholding condition: it is withheld only when
+<code>BT-00-Text-In-Repeatable-Node</code> is <code>x</code> in the same node. The property is <code>TRUE</code> only for a node that meets this
+condition and where the field holds the masking value.</p>
+</div>
+<div class="listingblock">
 <div class="title">From the SDK (<code>view-templates/1.efx</code>, indentation removed)</div>
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH BT-16-Organization-Company WHEN BT-16-Organization-Company:isMasked DISPLAY #{name}: #{auxiliary|text|undisclosed} OTHERWISE DISPLAY #{name}: $value; // Organization Part Name</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>The line displays a label instead of a masked value.</p>
+<p>The line displays a label instead of a masked value. To display the non-disclosure information of the field instead,
+see <a href="../templates/template-lines.html#tpl-undisclosed-fields" class="xref page">Undisclosed fields</a>.</p>
 </div>
 <div class="admonitionblock note">
 <table>
@@ -1753,7 +1813,8 @@ Privacy properties are new in EFX-2.
 </table>
 </div>
 <div class="paragraph">
-<p><strong>See also:</strong> <a href="#expr-field-property">Field property</a></p>
+<p><strong>See also:</strong> <a href="#expr-field-property">Field property</a>,
+<a href="../templates/template-lines.html#tpl-undisclosed-fields" class="xref page">Undisclosed fields</a></p>
 </div>
 </div>
 </div>

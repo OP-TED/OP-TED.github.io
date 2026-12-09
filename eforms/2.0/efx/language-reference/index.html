@@ -328,6 +328,9 @@
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="templates/content.html">Template content</a>
   </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="templates/undisclosed-fields.html">Undisclosed fields</a>
+  </li>
 </ul>
   </li>
   <li class="nav-item" data-depth="2">
@@ -850,7 +853,8 @@ the same fields for its own tests, and every example in this reference has been 
 </div>
 <div class="paragraph">
 <p>Field identifiers have the form <code>BT-&lt;n&gt;-&lt;type&gt;</code>. The number shows where the field is, and so whether a reference to
-it from the root gives a single value (scalar) or a sequence of values:</p>
+it from the root gives a single value (scalar) or a sequence of values. The fields <code>BT-00-&lt;type&gt;-In-Repeatable-Node</code>
+are the exception. The end of their identifier gives their node:</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
@@ -870,6 +874,11 @@ it from the root gives a single value (scalar) or a sequence of values:</p>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>BT-00-…</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>ND-Root</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">a single value</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>BT-00-…-In-Repeatable-Node</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ND-RepeatableNode</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">a sequence</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>BT-11-…</code>, <code>BT-12-…</code></p></td>
@@ -899,9 +908,11 @@ it from the root gives a single value (scalar) or a sequence of values:</p>
 </tbody>
 </table>
 <div class="paragraph">
-<p>The last part of the identifier gives the type. For example, <code>BT-00-Text</code>, <code>BT-00-Number</code>, <code>BT-00-Indicator</code>,
-<code>BT-00-StartDate</code>, <code>BT-00-StartTime</code>, <code>BT-00-Duration</code>, <code>BT-00-Code</code> and <code>BT-00-Text-Multilingual</code> are fields of
-<code>ND-Root</code>, and <code>BT-13-Text</code> is a text field of the repeatable node <code>ND-RepeatableInSubNode</code>.</p>
+<p>The last part of the identifier, or the part before <code>-In-Repeatable-Node</code>, usually gives the type. For example,
+<code>BT-00-Text</code>, <code>BT-00-Number</code>, <code>BT-00-Indicator</code>, <code>BT-00-StartDate</code>, <code>BT-00-StartTime</code>, <code>BT-00-Duration</code>, <code>BT-00-Code</code>
+and <code>BT-00-Text-Multilingual</code> are fields of <code>ND-Root</code>, and <code>BT-13-Text</code> is a text field of the repeatable node
+<code>ND-RepeatableInSubNode</code>. <code>BT-00-Conditional-In-Repeatable-Node</code>, a text field with a withholding condition, is an
+exception.</p>
 </div>
 </div>
 </div>
