@@ -667,9 +667,9 @@
 <div id="preamble">
 <div class="sectionbody">
 <div class="paragraph">
-<p>Some built-in functions prepare values for human readers. They format numbers (<code>format-number</code>), format dates and
-times (<code>format-short</code>, <code>format-medium</code>, <code>format-long</code>), and select the language version of a multilingual text
-(<code>preferred-language</code>, <code>preferred-language-text</code>). Their result depends on the visualisation of the notice: its
+<p>Some built-in functions prepare values for human readers. They format numbers (<code>format-number</code>), format dates, times
+and date-times (<code>format-short</code>, <code>format-medium</code>, <code>format-long</code>), and select the language version of a multilingual
+text (<code>preferred-language</code>, <code>preferred-language-text</code>). Their result depends on the visualisation of the notice: its
 language, its number format and its order of preferred languages. So you can use them only in template files, which
 display a notice. To select the language, they use functions that the visualisation provides when it displays the
 notice.</p>
@@ -742,7 +742,10 @@ negative numbers in brackets. Without it, negative numbers have a minus sign.</p
 <div class="paragraph">
 <p><code>format-number</code> rounds the number to the number of decimal places that the picture allows. When a value is exactly
 halfway between two possible results, it takes the one whose last digit is even: <code>0.125</code> with the picture <code>0.00</code>
-gives <code>0.12</code>, and <code>0.135</code> gives <code>0.14</code>. A number that is NaN, or that has no value, gives the text <code>NaN</code>.</p>
+gives <code>0.12</code>, and <code>0.135</code> gives <code>0.14</code>. An expression block with a number of decimal places rounds such a number up
+instead (see
+<a href="../templates/content.html#tpl-expression-block" class="xref page">Expression block</a>). A number that is NaN, or
+that has no value, gives the text <code>NaN</code>.</p>
 </div>
 <div class="paragraph">
 <p>You always write the picture with the full stop as decimal separator and the comma as grouping separator. The reader
@@ -832,14 +835,15 @@ required, and you can use the function only in templates.
 <h2 id="fn-format-short"><a class="anchor" href="#fn-format-short"></a>format-short</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Formats a date, a time, or a date and a time, in a short form made of numbers.</p>
+<p>Formats a date, a time, a date and a time, or a date-time, in a short form made of numbers.</p>
 </div>
 <div class="listingblock">
 <div class="title">Syntax</div>
 <div class="content">
 <pre>format-short(&lt;date&gt;) → text
 format-short(&lt;time&gt;) → text
-format-short(&lt;date&gt;, &lt;time&gt;) → text</pre>
+format-short(&lt;date&gt;, &lt;time&gt;) → text
+format-short(&lt;date-time&gt;) → text</pre>
 </div>
 </div>
 <div class="dlist">
@@ -851,6 +855,11 @@ format-short(&lt;date&gt;, &lt;time&gt;) → text</pre>
 <dt class="hdlist1">&lt;time&gt;</dt>
 <dd>
 <p>time. The time to format.</p>
+</dd>
+<dt class="hdlist1">&lt;date-time&gt;</dt>
+<dd>
+<p>date-time. The date-time to format (see
+<a href="../foundations/data-types.html#type-date-time" class="xref page">Date-time</a>).</p>
 </dd>
 </dl>
 </div>
@@ -868,18 +877,17 @@ format-short(&lt;date&gt;, &lt;time&gt;) → text</pre>
 only.</p>
 </li>
 <li>
-<p>a date and a time: the date and the time as above, separated by a space.</p>
+<p>a date and a time, or a date-time: the date and the time as above, separated by a space.</p>
 </li>
 </ul>
 </div>
 <div class="paragraph">
-<p>If the date or the time has no value, nothing is shown for it.</p>
+<p>If the date, the time or the date-time has no value, nothing is shown for it.</p>
 </div>
 <div class="paragraph">
-<p>A template also uses this form for a date or a time that you do not format yourself. In an
-<a href="../templates/content.html#tpl-expression-block" class="xref page">expression block</a>, EFX formats a date or a
-time with <code>format-short</code>, unless a format option of the block, such as <code>${BT-00-StartDate|long}</code>, chooses another
-form.</p>
+<p>A template also uses this form for a date, a time or a date-time that you do not format yourself. In an
+<a href="../templates/content.html#tpl-expression-block" class="xref page">expression block</a>, EFX formats it with
+<code>format-short</code>, unless a format option of the block, such as <code>${BT-00-StartDate|long}</code>, chooses another form.</p>
 </div>
 <div class="paragraph">
 <p><strong>Restrictions</strong></p>
@@ -930,14 +938,15 @@ New in EFX-2.
 <h2 id="fn-format-medium"><a class="anchor" href="#fn-format-medium"></a>format-medium</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Formats a date, a time, or a date and a time, in a medium form, with a short month name.</p>
+<p>Formats a date, a time, a date and a time, or a date-time, in a medium form, with a short month name.</p>
 </div>
 <div class="listingblock">
 <div class="title">Syntax</div>
 <div class="content">
 <pre>format-medium(&lt;date&gt;) → text
 format-medium(&lt;time&gt;) → text
-format-medium(&lt;date&gt;, &lt;time&gt;) → text</pre>
+format-medium(&lt;date&gt;, &lt;time&gt;) → text
+format-medium(&lt;date-time&gt;) → text</pre>
 </div>
 </div>
 <div class="dlist">
@@ -949,6 +958,11 @@ format-medium(&lt;date&gt;, &lt;time&gt;) → text</pre>
 <dt class="hdlist1">&lt;time&gt;</dt>
 <dd>
 <p>time. The time to format.</p>
+</dd>
+<dt class="hdlist1">&lt;date-time&gt;</dt>
+<dd>
+<p>date-time. The date-time to format (see
+<a href="../foundations/data-types.html#type-date-time" class="xref page">Date-time</a>).</p>
 </dd>
 </dl>
 </div>
@@ -966,12 +980,12 @@ shown.</p>
 <p>a time: <code>hh:mm:ss</code> on a 24-hour clock, for example <code>14:30:00</code>. Decimal seconds and the time zone are not shown.</p>
 </li>
 <li>
-<p>a date and a time: the date and the time as above, separated by a space.</p>
+<p>a date and a time, or a date-time: the date and the time as above, separated by a space.</p>
 </li>
 </ul>
 </div>
 <div class="paragraph">
-<p>If the date or the time has no value, nothing is shown for it.</p>
+<p>If the date, the time or the date-time has no value, nothing is shown for it.</p>
 </div>
 <div class="paragraph">
 <p><strong>Restrictions</strong></p>
@@ -999,6 +1013,15 @@ shown.</p>
 <div class="paragraph">
 <p>Shows a date and a time such as <code>05 Feb 2026 14:30:00</code>.</p>
 </div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-Root DISPLAY ${format-medium(BT-00-StartTime:dateTime)};</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Shows the same, from the date-time that joins the start date and the start time, when both fields have a value.
+When one of them has no value, there is no date-time, and nothing is shown.</p>
+</div>
 <div class="admonitionblock note">
 <table>
 <tr>
@@ -1021,14 +1044,16 @@ New in EFX-2.
 <h2 id="fn-format-long"><a class="anchor" href="#fn-format-long"></a>format-long</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Formats a date, a time, or a date and a time, in a long form, with the full name of the month and the time zone.</p>
+<p>Formats a date, a time, a date and a time, or a date-time, in a long form, with the full name of the month and the
+time zone.</p>
 </div>
 <div class="listingblock">
 <div class="title">Syntax</div>
 <div class="content">
 <pre>format-long(&lt;date&gt;) → text
 format-long(&lt;time&gt;) → text
-format-long(&lt;date&gt;, &lt;time&gt;) → text</pre>
+format-long(&lt;date&gt;, &lt;time&gt;) → text
+format-long(&lt;date-time&gt;) → text</pre>
 </div>
 </div>
 <div class="dlist">
@@ -1040,6 +1065,11 @@ format-long(&lt;date&gt;, &lt;time&gt;) → text</pre>
 <dt class="hdlist1">&lt;time&gt;</dt>
 <dd>
 <p>time. The time to format.</p>
+</dd>
+<dt class="hdlist1">&lt;date-time&gt;</dt>
+<dd>
+<p>date-time. The date-time to format (see
+<a href="../foundations/data-types.html#type-date-time" class="xref page">Date-time</a>).</p>
 </dd>
 </dl>
 </div>
@@ -1057,12 +1087,12 @@ of the month is in the language of the visualisation. The time zone of the date 
 example <code>14:30:00 &#43;01:00</code>. The time zone <code>Z</code> is shown as <code>&#43;00:00</code>.</p>
 </li>
 <li>
-<p>a date and a time: the date and the time as above, separated by a space.</p>
+<p>a date and a time, or a date-time: the date and the time as above, separated by a space.</p>
 </li>
 </ul>
 </div>
 <div class="paragraph">
-<p>If the date or the time has no value, nothing is shown for it.</p>
+<p>If the date, the time or the date-time has no value, nothing is shown for it.</p>
 </div>
 <div class="paragraph">
 <p><strong>Restrictions</strong></p>

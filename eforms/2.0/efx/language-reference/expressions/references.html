@@ -1378,8 +1378,8 @@ always clear which occurrence the reference is read from. A node can now follow 
 <div class="sectionbody">
 <div class="paragraph">
 <p>A field property gives information about a field other than its value: its content exactly as written, its privacy
-(whether it can be withheld and whether the notice withheld it, why and until when), or its text in the preferred
-language.</p>
+(whether it can be withheld and whether the notice withheld it, why and until when), its text in the preferred
+language, or the moment that it records together with its paired date or time field.</p>
 </div>
 <div class="listingblock">
 <div class="title">Syntax</div>
@@ -1487,14 +1487,20 @@ language.</p>
 <td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#expr-preferred-language-property">Preferred language property</a></p></td>
 </tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>dateTime</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the moment that a date field and its paired time field record, as one value</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">date-time</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#expr-date-time-property">Date-time property</a></p></td>
+</tr>
 </tbody>
 </table>
 <div class="paragraph">
 <p>The linked properties <code>publicationDate</code>, <code>justificationCode</code> and <code>justificationDescription</code> follow a field identifier
 and then work like field references. The privacy properties follow a field identifier; <code>wasWithheld</code>, <code>isWithheld</code>,
 <code>isDisclosed</code> and <code>isMasked</code> can also follow one predicate or one index. <code>rawValue</code>,
-<code>preferredLanguage</code> and <code>preferredLanguageText</code> follow any field reference: it can start with a slash, have predicates
-and an index, and follow a context override. You can put spaces around the colon.</p>
+<code>preferredLanguage</code>, <code>preferredLanguageText</code> and <code>dateTime</code> follow any field reference: it can start with a slash,
+have predicates and an index, and follow a context override. You can put spaces around the colon.</p>
 </div>
 <div class="admonitionblock note">
 <table>
@@ -1990,6 +1996,111 @@ The raw value is new in EFX-2.
 </div>
 <div class="paragraph">
 <p><strong>See also:</strong> <a href="#expr-field-property">Field property</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="expr-date-time-property"><a class="anchor" href="#expr-date-time-property"></a>Date-time property</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The property <code>:dateTime</code> joins the value of a date field and the value of its paired time field into one
+<a href="../foundations/data-types.html#type-date-time" class="xref page">date-time</a>.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>&lt;field-reference&gt;:dateTime</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;field-reference&gt;</dt>
+<dd>
+<p>a reference to a date field or a time field that has a paired field. It can start with a slash,
+have predicates and an <a href="sequences.html#expr-index" class="xref page">index</a>, and follow a
+context override.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>eForms records a date and a time in two fields, such as the date and the time of a deadline. The SDK pairs these
+fields: the date field names its time field, and the time field names its date field. <code>:dateTime</code> gives the moment
+that the pair records. You can write it after either field of the pair: <code>BT-00-StartDate:dateTime</code> and
+<code>BT-00-StartTime:dateTime</code> give the same date-time.</p>
+</div>
+<div class="paragraph">
+<p>For each occurrence of the field that you name, EFX reads the paired field of the same occurrence, and joins the date
+and the time. So the property gives a single value or a sequence by the same rules as a field reference. When the
+date or the time has no value, there is no date-time for that occurrence. So a sequence can have fewer date-times than
+the field has occurrences.</p>
+</div>
+<div class="paragraph">
+<p>The date-time has the time zone of the time, or no time zone when the time has none. EFX ignores the time zone of the
+date, even when the two differ. For example, the date <code>2024-03-01+02:00</code> and the time <code>10:00:00+01:00</code> give 1 March
+2024 at 10:00, one hour ahead of UTC.</p>
+</div>
+<div class="paragraph">
+<p><strong>Restrictions</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The field must be a date field or a time field: <code>BT-00-Text:dateTime</code> is an error.</p>
+</li>
+<li>
+<p>The field must have a paired field: <code>BT-00-EndDate:dateTime</code> is an error, because <code>BT-00-EndDate</code> has no time
+field.</p>
+</li>
+<li>
+<p><code>:dateTime</code> can only follow a field reference. It cannot follow a variable or another property:
+<code>BT-00-StartTime:rawValue:dateTime</code> is an error.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-StartTime:dateTime &lt; current-date-time()</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>TRUE</code> when the start date and time are in the past.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">every date-time:$deadline in BT-13-Time:dateTime satisfies $deadline &gt; current-date-time()</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>From the root, <code>BT-13-Time</code> gives a sequence, because its node <code>ND-RepeatableInSubNode</code> repeats. So <code>:dateTime</code>
+gives one date-time for each occurrence, joined with the <code>BT-13-Date</code> of the same node. An occurrence without a date
+gives no date-time, so <code>every</code> does not check it.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-Root DISPLAY Starts on ${BT-00-StartTime:dateTime|long};</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>In a template file, displays the date and the time of the start in the long form.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="EFX-1"></i>
+</td>
+<td class="content">
+New in EFX-2.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="#expr-field-property">Field property</a>,
+<a href="../functions/date-time-duration.html#fn-current-date-time" class="xref page">current-date-time</a></p>
 </div>
 </div>
 </div>

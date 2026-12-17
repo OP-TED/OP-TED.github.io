@@ -667,15 +667,15 @@
 <div id="preamble">
 <div class="sectionbody">
 <div class="paragraph">
-<p>Every value in EFX has one of six data types: text, number, indicator, date, time or duration. An expression gives
-either a single value (scalar) or a sequence of values of one data type. A field takes its data type from its type in
-the SDK. Context variables are different: they hold a place in the notice, not a value. This page describes each data
-type, sequences, the type <code>context</code>, and the data type that each SDK field type gives.</p>
+<p>Every value in EFX has one of seven data types: text, number, indicator, date, time, date-time or duration. An
+expression gives either a single value (scalar) or a sequence of values of one data type. A field takes its data type
+from its type in the SDK. Context variables are different: they hold a place in the notice, not a value. This page
+describes each data type, sequences, the type <code>context</code>, and the data type that each SDK field type gives.</p>
 </div>
 <div class="paragraph">
-<p>You write the type names <code>text</code>, <code>number</code>, <code>indicator</code>, <code>date</code>, <code>time</code> and <code>duration</code> only where you declare
-something, such as a variable <code>number:$total</code>. A star after the name, as in <code>text*</code>, declares a sequence. Everywhere
-else, the translator finds the type itself (see
+<p>You write the type names <code>text</code>, <code>number</code>, <code>indicator</code>, <code>date</code>, <code>time</code>, <code>date-time</code> and <code>duration</code> only where you
+declare something, such as a variable <code>number:$total</code>. A star after the name, as in <code>text*</code>, declares a sequence.
+Everywhere else, the translator finds the type itself (see
 <a href="typing.html#type-type-checking" class="xref page">Type checking</a>).</p>
 </div>
 </div>
@@ -830,13 +830,13 @@ The documentation of EFX-1 called this type "boolean".
 <h2 id="type-date"><a class="anchor" href="#type-date"></a>Date</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>The data type <code>date</code> holds a calendar date with a time zone, without a time of day.</p>
+<p>The data type <code>date</code> holds a calendar date with an optional time zone, without a time of day.</p>
 </div>
 <div class="paragraph">
 <p>You write dates without quotes: <code>2024-03-01Z</code>, <code>2024-03-01+01:00</code> (see
 <a href="../expressions/literals.html#expr-date-literal" class="xref page">Date literal</a>). Fields of the SDK types <code>date</code>
-and <code>zoned-date</code> have date values. eForms keeps dates and times in separate fields, so EFX has no type that combines
-the two.</p>
+and <code>zoned-date</code> have date values. eForms keeps dates and times in separate fields. To join a date with its time, use
+the property <code>:dateTime</code>, which gives a <a href="#type-date-time">date-time</a>.</p>
 </div>
 <div class="paragraph">
 <p>You compare dates with the comparison operators. The difference between two dates is a duration, and a date plus or
@@ -871,7 +871,7 @@ minus a duration is another date (see
 <h2 id="type-time"><a class="anchor" href="#type-time"></a>Time</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>The data type <code>time</code> holds a time of day with a time zone, without a date.</p>
+<p>The data type <code>time</code> holds a time of day with an optional time zone, without a date.</p>
 </div>
 <div class="paragraph">
 <p>You write times without quotes: <code>09:00:00Z</code>, <code>17:30:00+01:00</code> (see
@@ -892,10 +892,90 @@ and <code>zoned-time</code> have time values. You compare times with the compari
 </div>
 </div>
 <div class="sect1">
+<h2 id="type-date-time"><a class="anchor" href="#type-date-time"></a>Date-time</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The data type <code>date-time</code> holds a date and a time of day together: one moment in time. It has the time zone of its
+time, if the time has one.</p>
+</div>
+<div class="paragraph">
+<p>eForms keeps a date and a time in separate fields, and no field has the type <code>date-time</code>. When a date field and a
+time field record the same moment, such as the date and the time of a deadline, the SDK pairs them. You join the two
+values into a date-time with the property <code>:dateTime</code>, written after either field of the pair (see
+<a href="../expressions/references.html#expr-date-time-property" class="xref page">Date-time property</a>). The function
+<a href="../functions/date-time-duration.html#fn-current-date-time" class="xref page">current-date-time</a> gives the
+current moment. There is no date-time literal.</p>
+</div>
+<div class="paragraph">
+<p>You compare date-times with the comparison operators, in order of time. The difference between two date-times is a
+duration in days that keeps the hours, minutes and seconds (see
+<a href="../expressions/operators.html#expr-date-and-duration-arithmetic" class="xref page">Date and duration arithmetic</a>).
+In a template, a date-time is displayed as its date followed by its time (see
+<a href="../templates/content.html#tpl-expression-block" class="xref page">Expression block</a>).</p>
+</div>
+<div class="paragraph">
+<p><strong>Restrictions</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>You cannot add a duration to a date-time, or subtract one from it: <code>BT-00-StartTime:dateTime &#43; P1D</code> is an
+error.</p>
+</li>
+<li>
+<p>You cannot compare a date-time with a date or a time.</p>
+</li>
+<li>
+<p>The functions that read the parts of a date or a time, such as <code>year</code> and <code>hours</code>, do not take a date-time. Apply
+them to the date field or the time field instead.</p>
+</li>
+<li>
+<p>There is no conversion to or from a date-time: <code>text(BT-00-StartTime:dateTime)</code> is an error.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-Root COMPUTE BT-00-StartTime:dateTime &lt; current-date-time()</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>TRUE</code> when the start date and time are in the past.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-Root COMPUTE current-date-time() - BT-00-StartTime:dateTime &lt;= P1D</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>TRUE</code> when the start was at most 24 hours ago, or is in the future.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="EFX-1"></i>
+</td>
+<td class="content">
+New in EFX-2.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="#type-date">Date</a>, <a href="#type-time">Time</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
 <h2 id="type-duration"><a class="anchor" href="#type-duration"></a>Duration</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>The data type <code>duration</code> holds a length of time, in days, weeks, months or years.</p>
+<p>The data type <code>duration</code> holds a length of time, in days, weeks, months or years. A duration in days can also have
+hours, minutes and seconds.</p>
 </div>
 <div class="paragraph">
 <p>You write durations without quotes: <code>P10D</code> (ten days), <code>P2W</code> (two weeks), <code>P6M</code> (six months), <code>P1Y</code> (one year) (see
@@ -905,9 +985,10 @@ two together as one duration.</p>
 </div>
 <div class="paragraph">
 <p>There are two kinds of duration. Days and weeks have a fixed length: a week is seven days. Months and years do not,
-because months differ in length. To compare a duration in months or years with one in days or weeks, EFX adds both to
-the current date and compares the two dates. So the result of such a comparison can depend on the day on which the
-expression is read.</p>
+because months differ in length. To compare two durations, EFX adds both to the current date and time and compares the
+two moments. So the result of a comparison between a duration in months or years and one in days or weeks can depend
+on the day on which the expression is read. The difference between two date-times keeps its hours, minutes and
+seconds, and a comparison takes them into account.</p>
 </div>
 <div class="paragraph">
 <p>You can add and subtract durations, multiply them by a number, compare them, and add them to a date or subtract them
@@ -961,8 +1042,8 @@ In EFX-1, this type was called <code>measure</code>, and the functions <code>add
 <dl>
 <dt class="hdlist1">&lt;type&gt;</dt>
 <dd>
-<p>one of the data types <code>text</code>, <code>number</code>, <code>indicator</code>, <code>date</code>, <code>time</code> and <code>duration</code>. With a star after it, it
-is the type of a sequence of such values, for example in a declaration: <code>text*:$names</code>.</p>
+<p>one of the data types <code>text</code>, <code>number</code>, <code>indicator</code>, <code>date</code>, <code>time</code>, <code>date-time</code> and <code>duration</code>. With a star
+after it, it is the type of a sequence of such values, for example in a declaration: <code>text*:$names</code>.</p>
 </dd>
 </dl>
 </div>
@@ -1194,6 +1275,12 @@ In EFX-1, you could declare context variables in iterations only.
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>time</code>, <code>zoned-time</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">time</p></td>
 <td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>date-time</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">date-time</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No field has this type. A date field and its paired time field give a date-time with the
+property <code>:dateTime</code>.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>duration</code></p></td>

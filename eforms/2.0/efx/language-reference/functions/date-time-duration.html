@@ -667,9 +667,9 @@
 <div id="preamble">
 <div class="sectionbody">
 <div class="paragraph">
-<p>These functions return the current date and time (<code>current-date</code>, <code>current-time</code>), move a date by a duration
-(<code>add-duration</code>, <code>subtract-duration</code>), and take the parts of a date (<code>year</code>, <code>month</code>, <code>day</code>), of a time (<code>hours</code>,
-<code>minutes</code>, <code>seconds</code>) and of a duration (<code>years</code>, <code>months</code>, <code>days</code>).</p>
+<p>These functions return the current date and time (<code>current-date</code>, <code>current-time</code>, <code>current-date-time</code>), move a date
+by a duration (<code>add-duration</code>, <code>subtract-duration</code>), and take the parts of a date (<code>year</code>, <code>month</code>, <code>day</code>), of a time
+(<code>hours</code>, <code>minutes</code>, <code>seconds</code>) and of a duration (<code>years</code>, <code>months</code>, <code>days</code>).</p>
 </div>
 <div class="paragraph">
 <p>Related functions and operators have their entries elsewhere:</p>
@@ -684,12 +684,12 @@
 <a href="conversion.html#fn-year-month-duration" class="xref page">year-month-duration</a>.</p>
 </li>
 <li>
-<p>You compute the duration between two dates with the minus operator. You can also add, subtract and multiply
-durations (see
+<p>You compute the duration between two dates, or between two date-times, with the minus operator. You can also add,
+subtract and multiply durations (see
 <a href="../expressions/operators.html#expr-date-and-duration-arithmetic" class="xref page">Date and duration arithmetic</a>).</p>
 </li>
 <li>
-<p>In templates, you present dates and times to readers with
+<p>In templates, you present dates, times and date-times to readers with
 <a href="template-only.html#fn-format-short" class="xref page">format-short</a>,
 <a href="template-only.html#fn-format-medium" class="xref page">format-medium</a> and
 <a href="template-only.html#fn-format-long" class="xref page">format-long</a>.</p>
@@ -757,7 +757,8 @@ New in EFX-2.
 </table>
 </div>
 <div class="paragraph">
-<p><strong>See also:</strong> <a href="#fn-current-time">current-time</a></p>
+<p><strong>See also:</strong> <a href="#fn-current-time">current-time</a>,
+<a href="#fn-current-date-time">current-date-time</a></p>
 </div>
 </div>
 </div>
@@ -801,7 +802,65 @@ New in EFX-2.
 </table>
 </div>
 <div class="paragraph">
-<p><strong>See also:</strong> <a href="#fn-current-date">current-date</a></p>
+<p><strong>See also:</strong> <a href="#fn-current-date">current-date</a>,
+<a href="#fn-current-date-time">current-date-time</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="fn-current-date-time"><a class="anchor" href="#fn-current-date-time"></a>current-date-time</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Returns the date and the time at which the expression is evaluated.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>current-date-time() → date-time</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The function takes no argument. The result is the current moment as a
+<a href="../foundations/data-types.html#type-date-time" class="xref page">date-time</a>, with the time zone of the system
+that evaluates the expression. In a rule, this is the moment at which the notice is validated. In a template, it is
+the moment at which the notice is displayed. All calls to <code>current-date-time</code> in one evaluation return the same
+moment.</p>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-StartTime:dateTime &lt;= current-date-time()</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Checks that the start date and time are not in the future.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">current-date-time() - BT-00-StartTime:dateTime &lt;= P1D</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Checks that the start was at most 24 hours ago, or is in the future.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="EFX-1"></i>
+</td>
+<td class="content">
+New in EFX-2.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="#fn-current-date">current-date</a>,
+<a href="#fn-current-time">current-time</a>,
+<a href="../expressions/references.html#expr-date-time-property" class="xref page">Date-time property</a></p>
 </div>
 </div>
 </div>

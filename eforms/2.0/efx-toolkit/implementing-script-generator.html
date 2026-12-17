@@ -1127,7 +1127,13 @@ parentheses: <code>!($a &amp;&amp; $b)</code>.</p>
 <div class="ulist">
 <ul>
 <li>
-<p>dates and times are compared with their time zones: <code>2024-01-01Z</code> and <code>2024-01-01+01:00</code> are not equal;</p>
+<p>dates, times and date-times are compared with their time zones: <code>2024-01-01Z</code> and <code>2024-01-01+01:00</code> are not
+equal;</p>
+</li>
+<li>
+<p>two durations are compared by adding both to the same moment, the current date and time, and comparing the
+results. If they were added to a date without a time, the hours would be lost, and 1 hour and 23 hours would
+compare as equal;</p>
 </li>
 <li>
 <p>a duration of one year is longer than one of eleven months;</p>
@@ -1265,8 +1271,8 @@ take the parts of dates and times (<code>composeYearFunction</code>, <code>compo
 <div class="sect2">
 <h3 id="_date_time_and_duration_operations"><a class="anchor" href="#_date_time_and_duration_operations"></a>Date, time and duration operations</h3>
 <div class="paragraph">
-<p>These methods compute with dates, times and durations, and take their parts. They depend the most on the target
-language:</p>
+<p>These methods compute with dates, times, date-times and durations, and take their parts. They depend the most on
+the target language:</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -1297,6 +1303,56 @@ language. The medium format has two digits for the day, the abbreviated name of 
 digits for the year, as in <code>15 Feb 2026</code>. The JavaScript method <code>toLocaleDateString</code> does not give this format
 without options, so the example calls a helper.</p>
 </div>
+<div class="paragraph">
+<p>A date-time is a date and a time of day together, with the time zone of the time, if it has one. The EFX property
+<code>:dateTime</code> joins the value of a date field and the value of its paired time field (see
+<a href="../efx/language-reference/expressions/references.html#expr-date-time-property" class="xref page">Date-time property</a>). The translator
+finds the paired field. It reads both values with your path methods and, for a repeatable field, builds the iteration
+over its occurrences with your iteration methods. The methods for date-times, and for the display of calculated
+durations, are:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>composeDateTime(DateExpression, TimeExpression)</code> joins a date and a time into a date-time. The date-time has the
+time zone of the time: ignore the time zone of the date, even when the two differ. When the date or the time has
+no value, the date-time has no value.</p>
+</li>
+<li>
+<p><code>getCurrentDateTime()</code> gives the current date and time.</p>
+</li>
+<li>
+<p><code>composeUniqueValueCondition(DateTimeExpression, DateTimeSequenceExpression)</code> is the form of the uniqueness
+condition for date-times (see <a href="#_containment_and_uniqueness_checks">Containment and uniqueness checks</a>).</p>
+</li>
+<li>
+<p><code>composeSubtraction(DateTimeExpression, DateTimeExpression)</code> gives the duration from the first date-time to the
+second, that is, the second minus the first, in days, hours, minutes and seconds. For <code>$end - $start</code>, the
+translator passes <code>$start</code> first.</p>
+</li>
+<li>
+<p><code>composeDivision(DurationExpression, DurationExpression)</code> gives the dividend divided by the divisor, as a number
+with decimals: <code>PT36H</code> divided by <code>P1D</code> is 1.5. The template translator divides a calculated duration by one day,
+to display it as a number of days.</p>
+</li>
+<li>
+<p><code>composeToDayTimeDurationConversion(DurationExpression)</code> converts a duration to a duration in days, hours, minutes
+and seconds. A duration in years and months has none of these, so it gives zero. The template translator converts
+a calculated duration before it divides it, because only two durations of the same kind can be divided.</p>
+</li>
+<li>
+<p><code>composeRoundFunction(NumericExpression, int)</code> rounds a number to the given number of decimals. A number exactly
+half-way is rounded up, as with <code>composeRoundFunction(NumericExpression)</code>: 1.25 gives 1.3. When an expression
+block gives a number of decimals, and for a calculated duration, the template translator rounds the number to the
+decimals displayed before it formats it. So the label of a unit agrees with the number that the reader sees. Any
+other number is not rounded first: it is formatted with up to nine decimals.</p>
+</li>
+<li>
+<p><code>composeFormatDateTimeShort</code>, <code>composeFormatDateTimeMedium</code> and <code>composeFormatDateTimeLong</code> format a date-time as
+its date followed by its time, separated by a space, each in the same form as the methods for dates and times.</p>
+</li>
+</ul>
+</div>
 </div>
 <div class="sect2">
 <h3 id="_containment_and_uniqueness_checks"><a class="anchor" href="#_containment_and_uniqueness_checks"></a>Containment and uniqueness checks</h3>
@@ -1324,14 +1380,14 @@ public BooleanExpression composeContainsCondition(
 </div>
 </div>
 <div class="paragraph">
-<p><code>composeUniqueValueCondition</code> has six forms, one for each basic type that has values: text, number, indicator,
-date, time and duration. The forms exist so that Java can check the types. The code can be the same for all types, if
-it calls a helper that compares the values according to their type, as <code>compare</code> does in <a href="#_comparisons">Comparisons</a>. Put the
-code in a private method:</p>
+<p><code>composeUniqueValueCondition</code> has seven forms, one for each basic type that has values: text, number, indicator, date,
+time, date-time and duration. The forms exist so that Java can check the types. The code can be the same for all
+types, if it calls a helper that compares the values according to their type, as <code>compare</code> does in <a href="#_comparisons">Comparisons</a>.
+Put the code in a private method:</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// All six typed overloads delegate to one helper:
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// All seven typed overloads delegate to one helper:
 private BooleanExpression composeUniqueValue(Expression needle, Expression haystack) {
     return Expression.instantiate(
         "countValue(" + haystack.getScript() + ", " + needle.getScript() + ") === 1",
@@ -1343,7 +1399,7 @@ public BooleanExpression composeUniqueValueCondition(
         StringExpression needle, StringSequenceExpression haystack) {
     return composeUniqueValue(needle, haystack);
 }
-// ... same for Numeric, Boolean, Date, Time, Duration</code></pre>
+// ... same for Numeric, Boolean, Date, Time, DateTime, Duration</code></pre>
 </div>
 </div>
 <div class="admonitionblock note">
@@ -1642,9 +1698,9 @@ implementation, this method has more than 25 lines that treat each data type dif
 </dd>
 <dt class="hdlist1">Operators that compare objects, not values</dt>
 <dd>
-<p>The equality operator of your language can compare two dates, times or durations by their identity, not by their
-value. Compare them according to their type, in comparisons, in conditions on membership and uniqueness, and when you
-remove duplicates.</p>
+<p>The equality operator of your language can compare two dates, times, date-times or durations by their identity, not by
+their value. Compare them according to their type, in comparisons, in conditions on membership and uniqueness, and
+when you remove duplicates.</p>
 </dd>
 <dt class="hdlist1">Operands without parentheses</dt>
 <dd>
@@ -1653,7 +1709,7 @@ remove duplicates.</p>
 </dd>
 <dt class="hdlist1">Methods with several forms</dt>
 <dd>
-<p>Several methods have several forms, for example six typed forms of <code>composeUniqueValueCondition</code> and five of
+<p>Several methods have several forms, for example seven typed forms of <code>composeUniqueValueCondition</code> and five of
 <code>composeToStringConversion</code>. Their implementations are usually the same: put the code in a private helper method,
 and call it from each form.</p>
 </dd>
@@ -1693,7 +1749,7 @@ must do, and the XPath code shows one way to do it.</p>
 <h3 id="_put_shared_code_in_private_helper_methods"><a class="anchor" href="#_put_shared_code_in_private_helper_methods"></a>Put shared code in private helper methods</h3>
 <div class="paragraph">
 <p>The <code>XPathScriptGenerator</code> uses private helper methods to share code between the forms of a method. For example, a
-single <code>composeTypedUniqueValueCondition</code> handles the six typed forms of <code>composeUniqueValueCondition</code>. This avoids
+single <code>composeTypedUniqueValueCondition</code> handles the seven typed forms of <code>composeUniqueValueCondition</code>. This avoids
 repeated code, and leaves less code to maintain.</p>
 </div>
 </div>
