@@ -766,9 +766,12 @@ applies before a comparison.</p>
 </ul>
 </div>
 <div class="paragraph">
-<p>EFX has no unary minus, that is, no minus sign that you can put before any expression to change its sign. A minus sign before a number literal or a duration literal is part of the
-literal, as in <code>-3</code> or <code>-P1D</code>. EFX has no negation operator either: <code>not(…)</code> is a function, and the word <code>not</code> in
-<code>not in</code>, <code>not like</code> and <code>is not …</code> is part of those operators.</p>
+<p>EFX has no unary minus, that is, no minus sign that you can put before any expression to change its sign. A minus
+sign before a number literal is part of the literal, as in <code>-3</code>, unless it follows a value: <code>BT-00-Number -3</code> is a
+subtraction. A minus sign directly before <code>P</code> is always part of the duration literal, as in <code>-P1D</code>, even after a
+value: <code>BT-00-StartDate -P1D</code> is a syntax error. With a space, <code>BT-00-StartDate - P1D</code> is a subtraction. EFX has no
+negation operator either: <code>not(…)</code> is a function, and the word <code>not</code> in <code>not in</code>, <code>not like</code> and <code>is not …</code> is part
+of those operators.</p>
 </div>
 <div class="paragraph">
 <p><strong>See also:</strong> <a href="../expressions/operators.html" class="xref page">Operators</a>,

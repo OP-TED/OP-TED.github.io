@@ -668,8 +668,9 @@
 <div class="sectionbody">
 <div class="paragraph">
 <p>These functions return the current date and time (<code>current-date</code>, <code>current-time</code>, <code>current-date-time</code>), move a date
-by a duration (<code>add-duration</code>, <code>subtract-duration</code>), and take the parts of a date (<code>year</code>, <code>month</code>, <code>day</code>), of a time
-(<code>hours</code>, <code>minutes</code>, <code>seconds</code>) and of a duration (<code>years</code>, <code>months</code>, <code>days</code>).</p>
+or a date-time by a duration (<code>add-duration</code>, <code>subtract-duration</code>), and take the parts of a date (<code>year</code>, <code>month</code>,
+<code>day</code>), of a time (<code>hours</code>, <code>minutes</code>, <code>seconds</code>), of a date-time (all six) and of a duration (<code>years</code>, <code>months</code>,
+<code>days</code>).</p>
 </div>
 <div class="paragraph">
 <p>Related functions and operators have their entries elsewhere:</p>
@@ -677,9 +678,10 @@ by a duration (<code>add-duration</code>, <code>subtract-duration</code>), and t
 <div class="ulist">
 <ul>
 <li>
-<p>The functions that read a date, a time or a duration from a text are conversion functions:
+<p>The functions that read a date, a time, a date-time or a duration from a text value are conversion functions:
 <a href="conversion.html#fn-date" class="xref page">date</a>,
 <a href="conversion.html#fn-time" class="xref page">time</a>,
+<a href="conversion.html#fn-date-time" class="xref page">date-time</a>,
 <a href="conversion.html#fn-day-time-duration" class="xref page">day-time-duration</a> and
 <a href="conversion.html#fn-year-month-duration" class="xref page">year-month-duration</a>.</p>
 </li>
@@ -868,12 +870,13 @@ New in EFX-2.
 <h2 id="fn-add-duration"><a class="anchor" href="#fn-add-duration"></a>add-duration</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Adds a duration to a date.</p>
+<p>Adds a duration to a date or to a date-time.</p>
 </div>
 <div class="listingblock">
 <div class="title">Syntax</div>
 <div class="content">
-<pre>add-duration(&lt;date&gt;, &lt;duration&gt;) → date</pre>
+<pre>add-duration(&lt;date&gt;, &lt;duration&gt;) → date
+add-duration(&lt;date-time&gt;, &lt;duration&gt;) → date-time</pre>
 </div>
 </div>
 <div class="dlist">
@@ -882,9 +885,13 @@ New in EFX-2.
 <dd>
 <p>date. The date to start from.</p>
 </dd>
+<dt class="hdlist1">&lt;date-time&gt;</dt>
+<dd>
+<p>date-time. The date-time to start from.</p>
+</dd>
 <dt class="hdlist1">&lt;duration&gt;</dt>
 <dd>
-<p>duration. The duration to add. A negative duration moves the date back.</p>
+<p>duration. The duration to add. A negative duration moves the date or the date-time back.</p>
 </dd>
 </dl>
 </div>
@@ -901,12 +908,18 @@ a period of time, and the result keeps only the date: adding 36 hours gives the 
 <p>The result keeps the time zone of <code>&lt;date&gt;</code>, if it has one.</p>
 </div>
 <div class="paragraph">
+<p>A date-time moves in the same way. With a duration in years, months, weeks or days, the date-time keeps its time of
+day: adding <code>P1M</code> to 31 January 2024 at 10:00 gives 29 February 2024 at 10:00. A duration that includes hours,
+minutes or seconds, such as the difference between two date-times, moves it by that period of time: adding 36 hours to
+1 March 2024 at 10:00 gives 2 March 2024 at 22:00. The result keeps the time zone of <code>&lt;date-time&gt;</code>, if it has one.</p>
+</div>
+<div class="paragraph">
 <p><strong>Restrictions</strong></p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p>The first argument must be a date and the second a duration.</p>
+<p>The first argument must be a date or a date-time, and the second a duration.</p>
 </li>
 </ul>
 </div>
@@ -920,6 +933,14 @@ a period of time, and the result keeps only the date: adding 36 hours gives the 
 </div>
 <div class="paragraph">
 <p>Checks that the end date is at least six months after the start date.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">add-duration(BT-00-StartTime:dateTime, P2D) &lt; current-date-time()</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>TRUE</code> when the start was more than two days ago.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -944,7 +965,7 @@ a period of time, and the result keeps only the date: adding 36 hours gives the 
 <i class="fa icon-note" title="EFX-1"></i>
 </td>
 <td class="content">
-Renamed. In EFX-1, this function was called <code>add-measure</code>.
+Renamed. In EFX-1, this function was called <code>add-measure</code>. Its form for date-times is new in EFX-2.
 </td>
 </tr>
 </table>
@@ -960,12 +981,13 @@ Renamed. In EFX-1, this function was called <code>add-measure</code>.
 <h2 id="fn-subtract-duration"><a class="anchor" href="#fn-subtract-duration"></a>subtract-duration</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Subtracts a duration from a date.</p>
+<p>Subtracts a duration from a date or from a date-time.</p>
 </div>
 <div class="listingblock">
 <div class="title">Syntax</div>
 <div class="content">
-<pre>subtract-duration(&lt;date&gt;, &lt;duration&gt;) → date</pre>
+<pre>subtract-duration(&lt;date&gt;, &lt;duration&gt;) → date
+subtract-duration(&lt;date-time&gt;, &lt;duration&gt;) → date-time</pre>
 </div>
 </div>
 <div class="dlist">
@@ -974,9 +996,13 @@ Renamed. In EFX-1, this function was called <code>add-measure</code>.
 <dd>
 <p>date. The date to start from.</p>
 </dd>
+<dt class="hdlist1">&lt;date-time&gt;</dt>
+<dd>
+<p>date-time. The date-time to start from.</p>
+</dd>
 <dt class="hdlist1">&lt;duration&gt;</dt>
 <dd>
-<p>duration. The duration to subtract. A negative duration moves the date forward.</p>
+<p>duration. The duration to subtract. A negative duration moves the date or the date-time forward.</p>
 </dd>
 </dl>
 </div>
@@ -987,12 +1013,16 @@ Renamed. In EFX-1, this function was called <code>add-measure</code>.
 and the result keeps only the date: subtracting 12 hours gives the previous day.</p>
 </div>
 <div class="paragraph">
+<p>A date-time moves back in the same way, by the whole period of time: subtracting 12 hours from 1 March 2024 at 10:00
+gives 29 February 2024 at 22:00.</p>
+</div>
+<div class="paragraph">
 <p><strong>Restrictions</strong></p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p>The first argument must be a date and the second a duration.</p>
+<p>The first argument must be a date or a date-time, and the second a duration.</p>
 </li>
 </ul>
 </div>
@@ -1015,6 +1045,14 @@ and the result keeps only the date: subtracting 12 hours gives the previous day.
 <div class="paragraph">
 <p>Checks that a date is at most one year in the past.</p>
 </div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-StartTime:dateTime &gt;= subtract-duration(current-date-time(), P1D)</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>TRUE</code> when the start was at most 24 hours ago, or is in the future.</p>
+</div>
 <div class="admonitionblock note">
 <table>
 <tr>
@@ -1022,7 +1060,7 @@ and the result keeps only the date: subtracting 12 hours gives the previous day.
 <i class="fa icon-note" title="EFX-1"></i>
 </td>
 <td class="content">
-Renamed. In EFX-1, this function was called <code>subtract-measure</code>.
+Renamed. In EFX-1, this function was called <code>subtract-measure</code>. Its form for date-times is new in EFX-2.
 </td>
 </tr>
 </table>
@@ -1037,12 +1075,13 @@ Renamed. In EFX-1, this function was called <code>subtract-measure</code>.
 <h2 id="fn-year"><a class="anchor" href="#fn-year"></a>year</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Returns the year of a date.</p>
+<p>Returns the year of a date or a date-time.</p>
 </div>
 <div class="listingblock">
 <div class="title">Syntax</div>
 <div class="content">
-<pre>year(&lt;date&gt;) → number</pre>
+<pre>year(&lt;date&gt;) → number
+year(&lt;date-time&gt;) → number</pre>
 </div>
 </div>
 <div class="dlist">
@@ -1051,10 +1090,15 @@ Renamed. In EFX-1, this function was called <code>subtract-measure</code>.
 <dd>
 <p>date. The date to read.</p>
 </dd>
+<dt class="hdlist1">&lt;date-time&gt;</dt>
+<dd>
+<p>date-time. The date-time to read.</p>
+</dd>
 </dl>
 </div>
 <div class="paragraph">
-<p>The result is the year as written in the date. The time zone of the date does not change it.</p>
+<p>The result is the year as written in the date. The time zone of the date does not change it. For a date-time, the
+result is the year in the time zone of the date-time, which is the time zone of its time.</p>
 </div>
 <div class="paragraph">
 <p><strong>Examples</strong></p>
@@ -1092,12 +1136,13 @@ New in EFX-2.
 <h2 id="fn-month"><a class="anchor" href="#fn-month"></a>month</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Returns the month of a date, as a number from 1 to 12.</p>
+<p>Returns the month of a date or a date-time, as a number from 1 to 12.</p>
 </div>
 <div class="listingblock">
 <div class="title">Syntax</div>
 <div class="content">
-<pre>month(&lt;date&gt;) → number</pre>
+<pre>month(&lt;date&gt;) → number
+month(&lt;date-time&gt;) → number</pre>
 </div>
 </div>
 <div class="dlist">
@@ -1106,11 +1151,15 @@ New in EFX-2.
 <dd>
 <p>date. The date to read.</p>
 </dd>
+<dt class="hdlist1">&lt;date-time&gt;</dt>
+<dd>
+<p>date-time. The date-time to read.</p>
+</dd>
 </dl>
 </div>
 <div class="paragraph">
 <p>The result is the month as written in the date: <code>1</code> for January, <code>12</code> for December. The time zone of the date does not
-change it.</p>
+change it. For a date-time, the result is the month in the time zone of the date-time.</p>
 </div>
 <div class="paragraph">
 <p><strong>Examples</strong></p>
@@ -1148,12 +1197,13 @@ New in EFX-2.
 <h2 id="fn-day"><a class="anchor" href="#fn-day"></a>day</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Returns the day of the month of a date, as a number from 1 to 31.</p>
+<p>Returns the day of the month of a date or a date-time, as a number from 1 to 31.</p>
 </div>
 <div class="listingblock">
 <div class="title">Syntax</div>
 <div class="content">
-<pre>day(&lt;date&gt;) → number</pre>
+<pre>day(&lt;date&gt;) → number
+day(&lt;date-time&gt;) → number</pre>
 </div>
 </div>
 <div class="dlist">
@@ -1162,10 +1212,15 @@ New in EFX-2.
 <dd>
 <p>date. The date to read.</p>
 </dd>
+<dt class="hdlist1">&lt;date-time&gt;</dt>
+<dd>
+<p>date-time. The date-time to read.</p>
+</dd>
 </dl>
 </div>
 <div class="paragraph">
-<p>The result is the day as written in the date. The time zone of the date does not change it.</p>
+<p>The result is the day as written in the date. The time zone of the date does not change it. For a date-time, the
+result is the day in the time zone of the date-time.</p>
 </div>
 <div class="paragraph">
 <p><strong>Examples</strong></p>
@@ -1206,12 +1261,13 @@ New in EFX-2.
 <h2 id="fn-hours"><a class="anchor" href="#fn-hours"></a>hours</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Returns the hours of a time, as a number from 0 to 23.</p>
+<p>Returns the hours of a time or a date-time, as a number from 0 to 23.</p>
 </div>
 <div class="listingblock">
 <div class="title">Syntax</div>
 <div class="content">
-<pre>hours(&lt;time&gt;) → number</pre>
+<pre>hours(&lt;time&gt;) → number
+hours(&lt;date-time&gt;) → number</pre>
 </div>
 </div>
 <div class="dlist">
@@ -1220,10 +1276,15 @@ New in EFX-2.
 <dd>
 <p>time. The time to read.</p>
 </dd>
+<dt class="hdlist1">&lt;date-time&gt;</dt>
+<dd>
+<p>date-time. The date-time to read.</p>
+</dd>
 </dl>
 </div>
 <div class="paragraph">
-<p>The result is the hours as written in the time. The time zone of the time does not change it.</p>
+<p>The result is the hours as written in the time. The time zone of the time does not change it. For a date-time, the
+result is the hours in the time zone of the date-time: the hours of 15 December 2026 at 10:00+02:00 are <code>10</code>.</p>
 </div>
 <div class="paragraph">
 <p><strong>Examples</strong></p>
@@ -1232,6 +1293,14 @@ New in EFX-2.
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">hours(BT-00-StartTime) &gt;= 9</code></pre>
 </div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">hours(current-date-time()) &lt; 12</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>TRUE</code> in the morning, in the time zone of the system that evaluates the expression.</p>
 </div>
 <div class="admonitionblock note">
 <table>
@@ -1255,12 +1324,13 @@ New in EFX-2.
 <h2 id="fn-minutes"><a class="anchor" href="#fn-minutes"></a>minutes</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Returns the minutes of a time, as a number from 0 to 59.</p>
+<p>Returns the minutes of a time or a date-time, as a number from 0 to 59.</p>
 </div>
 <div class="listingblock">
 <div class="title">Syntax</div>
 <div class="content">
-<pre>minutes(&lt;time&gt;) → number</pre>
+<pre>minutes(&lt;time&gt;) → number
+minutes(&lt;date-time&gt;) → number</pre>
 </div>
 </div>
 <div class="dlist">
@@ -1269,10 +1339,15 @@ New in EFX-2.
 <dd>
 <p>time. The time to read.</p>
 </dd>
+<dt class="hdlist1">&lt;date-time&gt;</dt>
+<dd>
+<p>date-time. The date-time to read.</p>
+</dd>
 </dl>
 </div>
 <div class="paragraph">
-<p>The result is the minutes as written in the time. The time zone of the time does not change it.</p>
+<p>The result is the minutes as written in the time. The time zone of the time does not change it. For a date-time, the
+result is the minutes in the time zone of the date-time.</p>
 </div>
 <div class="paragraph">
 <p><strong>Examples</strong></p>
@@ -1315,12 +1390,13 @@ New in EFX-2.
 <h2 id="fn-seconds"><a class="anchor" href="#fn-seconds"></a>seconds</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Returns the seconds of a time.</p>
+<p>Returns the seconds of a time or a date-time.</p>
 </div>
 <div class="listingblock">
 <div class="title">Syntax</div>
 <div class="content">
-<pre>seconds(&lt;time&gt;) → number</pre>
+<pre>seconds(&lt;time&gt;) → number
+seconds(&lt;date-time&gt;) → number</pre>
 </div>
 </div>
 <div class="dlist">
@@ -1329,11 +1405,15 @@ New in EFX-2.
 <dd>
 <p>time. The time to read.</p>
 </dd>
+<dt class="hdlist1">&lt;date-time&gt;</dt>
+<dd>
+<p>date-time. The date-time to read.</p>
+</dd>
 </dl>
 </div>
 <div class="paragraph">
 <p>The result is the seconds as written in the time, from 0 to less than 60. It can have a decimal part: the seconds of
-<code>09:30:15.5</code> are <code>15.5</code>.</p>
+<code>09:30:15.5</code> are <code>15.5</code>. For a date-time, the result is the seconds in the time zone of the date-time.</p>
 </div>
 <div class="paragraph">
 <p><strong>Examples</strong></p>

@@ -693,12 +693,13 @@ WITH &lt;context&gt;, &lt;parameter-declaration&gt;, … COMPUTE &lt;expression&
 <dl>
 <dt class="hdlist1">&lt;context&gt;</dt>
 <dd>
-<p>the identifier of a field or a node. The expression is read from an occurrence of it (see
+<p>the identifier of a field or a node. The expression is read from an occurrence of the field or node (see
 <a href="../foundations/context.html#ctx-evaluation-context" class="xref page">Evaluation context</a>).</p>
 </dd>
 <dt class="hdlist1">&lt;parameter-declaration&gt;</dt>
 <dd>
-<p>optional. One or more parameters, separated by commas (see
+<p>optional, any number: one parameter declaration, such as <code>number:$max</code>. Separate the
+declarations with commas, with no comma after the last one (see
 <a href="#expr-parameters-of-a-single-expression">Parameters of a single expression</a>).</p>
 </dd>
 <dt class="hdlist1">&lt;expression&gt;</dt>
@@ -714,7 +715,7 @@ application that uses a single expression chooses the occurrence of the context 
 </div>
 <div class="paragraph">
 <p>The result can have any data type, and can be a single value (scalar) or a sequence. For example,
-<code>WITH ND-Root COMPUTE BT-13-Text</code> gives all the values of <code>BT-13-Text</code>, a sequence of texts.</p>
+<code>WITH ND-Root COMPUTE BT-13-Text</code> gives all the values of <code>BT-13-Text</code>, a sequence of text values.</p>
 </div>
 <div class="paragraph">
 <p>You can write a single expression on several lines, with comments. You can end it with a semicolon, but you do not
@@ -807,7 +808,7 @@ WITH &lt;context&gt;, &lt;parameter-declaration&gt;, … SELECT &lt;selection&gt
 </dd>
 <dt class="hdlist1">&lt;parameter-declaration&gt;</dt>
 <dd>
-<p>optional. One or more parameters, separated by commas.</p>
+<p>optional, any number: one parameter declaration, as in a single expression.</p>
 </dd>
 <dt class="hdlist1">&lt;selection&gt;</dt>
 <dd>
@@ -829,8 +830,10 @@ elements to select.</p>
 <div class="paragraph">
 <p>A selector is read like the same reference in an expression: from the context, or from the root of the notice when it
 starts with a slash. It gives every occurrence that the reference matches, so it does not matter here whether the
-field or node is repeatable. An index selects one of these occurrences: <code>WITH ND-Root SELECT ND-RepeatableNode[at 2]</code>
-gives the second occurrence of the node (see <a href="sequences.html#expr-index" class="xref page">Index</a>).</p>
+field or node is repeatable. The occurrences come in document order, that is, in the order in which they occur in the
+notice. An index selects one of them: <code>WITH ND-Root SELECT ND-RepeatableNode[at 2]</code> gives the second occurrence of
+the node (see
+<a href="sequences.html#expr-index" class="xref page">Index</a>).</p>
 </div>
 <div class="paragraph">
 <p><strong>Restrictions</strong></p>
@@ -842,8 +845,8 @@ gives the second occurrence of the node (see <a href="sequences.html#expr-index"
 of the selection: <code>WITH ND-Root SELECT BT-00-Text == 'x'</code> and <code>WITH ND-Root SELECT count(BT-13-Text)</code> are errors.</p>
 </li>
 <li>
-<p>The selection cannot be a literal, a variable, a context override (<code>$n::BT-21-Number</code>) or a raw value
-(<code>BT-00-Number:rawValue</code>).</p>
+<p>The selection cannot be a literal, a variable, a context override (<code>$n::BT-21-Number</code>) or a
+<a href="references.html#expr-raw-value" class="xref page">raw value</a> (<code>BT-00-Number:rawValue</code>).</p>
 </li>
 </ul>
 </div>
@@ -885,7 +888,7 @@ of the selection: <code>WITH ND-Root SELECT BT-00-Text == 'x'</code> and <code>W
 </div>
 </div>
 <div class="paragraph">
-<p>The second occurrence of the node.</p>
+<p>The second occurrence of the node, in document order.</p>
 </div>
 <div class="admonitionblock note">
 <table>
@@ -924,8 +927,8 @@ EFX-1 has selectors from SDK 1.16 onwards, written with braces: <code>{ND-Root} 
 <dl>
 <dt class="hdlist1">&lt;type&gt;</dt>
 <dd>
-<p>the data type of the parameter: <code>text</code>, <code>number</code>, <code>indicator</code>, <code>date</code>, <code>time</code> or <code>duration</code>. With a star, the
-parameter is a sequence of values of that type.</p>
+<p>the data type of the parameter: <code>text</code>, <code>number</code>, <code>indicator</code>, <code>date</code>, <code>time</code>, <code>date-time</code> or <code>duration</code>.
+With a star, the parameter is a sequence of values of that type.</p>
 </dd>
 <dt class="hdlist1">&lt;name&gt;</dt>
 <dd>
@@ -953,14 +956,14 @@ declared type or, for a sequence parameter, literals in square brackets:</p>
 <dl>
 <dt class="hdlist1">&lt;literal&gt;</dt>
 <dd>
-<p>a text, number, indicator, date, time or duration literal (see
+<p>a text, number, indicator, date, time, date-time or duration literal (see
 <a href="literals.html" class="xref page">Literals</a>).</p>
 </dd>
 </dl>
 </div>
 <div class="paragraph">
 <p>A parameter value is a literal, not an expression: a field reference or a calculation such as <code>50 + 50</code> is an error,
-and so is a text without quotes. You write it on its own, without braces: <code>100</code>, not <code>{100}</code>.</p>
+and so is a text value written without quotes. You write it on its own, without braces: <code>100</code>, not <code>{100}</code>.</p>
 </div>
 <div class="paragraph">
 <p>User-defined functions, callable templates and dynamic functions declare their parameters in the same way (see
@@ -974,7 +977,8 @@ and so is a text without quotes. You write it on its own, without braces: <code>
 <div class="ulist">
 <ul>
 <li>
-<p>Every parameter must receive a value of its type.</p>
+<p>Every parameter must receive a value of its type. A sequence is an error for a parameter that takes a single value.
+A single literal is accepted for a sequence parameter, as a sequence of one value.</p>
 </li>
 <li>
 <p>A sequence value contains at least one literal, and all its literals have the same type: <code>[]</code> and <code>['works', 1]</code>
@@ -982,11 +986,6 @@ are errors.</p>
 </li>
 <li>
 <p><code>context</code> is not a parameter type.</p>
-</li>
-<li>
-<p>A parameter of a single expression cannot be a date-time, because there is no date-time literal to give its value:
-<code>WITH ND-Root, date-time:$since COMPUTE BT-00-StartTime:dateTime &gt;= $since</code> is an error. The parameters of
-user-defined functions and callable templates can be date-times.</p>
 </li>
 </ul>
 </div>
@@ -1011,6 +1010,14 @@ user-defined functions and callable templates can be date-times.</p>
 </div>
 <div class="listingblock">
 <div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-Root, date-time:$since COMPUTE BT-00-StartTime:dateTime &gt;= $since</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A date-time parameter, with for example the value <code>2025-03-01T09:00:00Z</code>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
 <pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-Root, text*:$codes COMPUTE BT-00-Code in $codes</code></pre>
 </div>
 </div>
@@ -1032,8 +1039,8 @@ user-defined functions and callable templates can be date-times.</p>
 <i class="fa icon-note" title="EFX-1"></i>
 </td>
 <td class="content">
-EFX-1 wrote a parameter value in braces, <code>{100}</code>. It called the type <code>duration</code> <code>measure</code>, and had no sequence
-parameters.
+EFX-1 called the type <code>duration</code> <code>measure</code>, and had no sequence parameters. The EFX-1 translator does not check that
+a value has the type of its parameter.
 </td>
 </tr>
 </table>

@@ -667,10 +667,10 @@
 <div id="preamble">
 <div class="sectionbody">
 <div class="paragraph">
-<p>Conversion functions change a value from one data type to another. Each function has the name of the data type that
-it gives: <code>text</code>, <code>number</code>, <code>indicator</code>, <code>date</code> and <code>time</code>, and also <code>day-time-duration</code> and <code>year-month-duration</code>
-for the two kinds of duration. EFX never converts a value by itself. So, to combine values of different types, for
-example to put a number into a text, you use these functions.</p>
+<p>Conversion functions change a value from one data type to another. Each function is named after the data type that it
+returns: <code>text</code>, <code>number</code>, <code>indicator</code>, <code>date</code>, <code>time</code> and <code>date-time</code>, and also <code>day-time-duration</code> and
+<code>year-month-duration</code> for the two kinds of duration. EFX never converts a value by itself. So, to combine values of
+different types, for example to put a number into a text value, you use these functions.</p>
 </div>
 <div class="paragraph">
 <p>For an overview of the conversions that exist, see
@@ -682,7 +682,7 @@ example to put a number into a text, you use these functions.</p>
 <h2 id="fn-text"><a class="anchor" href="#fn-text"></a>text</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Converts a number, an indicator, a date, a time or a duration to text.</p>
+<p>Converts a number, an indicator, a date, a time, a date-time or a duration to a text value.</p>
 </div>
 <div class="listingblock">
 <div class="title">Syntax</div>
@@ -691,6 +691,7 @@ example to put a number into a text, you use these functions.</p>
 text(&lt;indicator&gt;) → text
 text(&lt;date&gt;) → text
 text(&lt;time&gt;) → text
+text(&lt;date-time&gt;) → text
 text(&lt;duration&gt;) → text</pre>
 </div>
 </div>
@@ -711,6 +712,10 @@ text(&lt;duration&gt;) → text</pre>
 <dt class="hdlist1">&lt;time&gt;</dt>
 <dd>
 <p>time. The time to convert.</p>
+</dd>
+<dt class="hdlist1">&lt;date-time&gt;</dt>
+<dd>
+<p>date-time. The date-time to convert.</p>
 </dd>
 <dt class="hdlist1">&lt;duration&gt;</dt>
 <dd>
@@ -740,13 +745,17 @@ limited precision, so a calculated value can differ slightly from the exact resu
 <p>A time becomes <code>hh:mm:ss</code>, followed by its time zone when it has one (<code>09:30:00Z</code>).</p>
 </li>
 <li>
+<p>A date-time becomes <code>YYYY-MM-DDThh:mm:ss</code>, with the fractions of a second when it has any, followed by its time zone
+when it has one (<code>2024-03-01T09:30:00&#43;01:00</code>, <code>2024-03-01T09:30:00.5Z</code>).</p>
+</li>
+<li>
 <p>A duration becomes its ISO 8601 form, in its simplest form. For example, a duration of 18 months becomes <code>P1Y6M</code>, a
 duration of two weeks becomes <code>P14D</code>, and a duration of 36 hours becomes <code>P1DT12H</code>.</p>
 </li>
 </ul>
 </div>
 <div class="paragraph">
-<p>If the argument has no value, for example a field that is not present in the notice, the result is an empty text.</p>
+<p>If the argument has no value, for example a field that is not present in the notice, the result is an empty text value.</p>
 </div>
 <div class="paragraph">
 <p><code>string</code> is another name for this function, kept from EFX-1: <code>string(5)</code> and <code>text(5)</code> are the same.</p>
@@ -762,8 +771,7 @@ duration of two weeks becomes <code>P14D</code>, and a duration of 36 hours beco
 <div class="ulist">
 <ul>
 <li>
-<p>The argument cannot be a text or a date-time. A text field or a text literal as argument is an error, and so is
-<code>text(BT-00-StartTime:dateTime)</code>.</p>
+<p>The argument cannot be a text value. A text field or a text literal as argument is an error.</p>
 </li>
 </ul>
 </div>
@@ -776,7 +784,7 @@ duration of two weeks becomes <code>P14D</code>, and a duration of 36 hours beco
 </div>
 </div>
 <div class="paragraph">
-<p>Builds a text such as <code>Lot 3</code> from an integer field.</p>
+<p>Builds a text value such as <code>Lot 3</code> from an integer field.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -814,9 +822,10 @@ duration of two weeks becomes <code>P14D</code>, and a duration of 36 hours beco
 <i class="fa icon-note" title="EFX-1"></i>
 </td>
 <td class="content">
-EFX-1 had only <code>string(&lt;number&gt;)</code>. EFX-2 adds the name <code>text</code>, and accepts indicators, dates, times and durations. In
-EFX-1, the number was written with the decimal format set for the translation: with up to ten decimal places, and
-with a decimal comma when the format said so. In EFX-2, the result is always the standard form described above.
+EFX-1 had only <code>string(&lt;number&gt;)</code>. EFX-2 adds <code>text</code> as another name for the same function, and the function also
+accepts indicators, dates, times, date-times and durations. In EFX-1, the number was written with the decimal format
+set for the translation: with up to ten decimal places, and with a decimal comma when the format said so. In EFX-2, the
+result is always the standard form described above.
 </td>
 </tr>
 </table>
@@ -831,7 +840,7 @@ with a decimal comma when the format said so. In EFX-2, the result is always the
 <h2 id="fn-number"><a class="anchor" href="#fn-number"></a>number</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Converts a text or an indicator to a number.</p>
+<p>Converts a text value or an indicator to a number.</p>
 </div>
 <div class="listingblock">
 <div class="title">Syntax</div>
@@ -844,7 +853,7 @@ number(&lt;indicator&gt;) → number</pre>
 <dl>
 <dt class="hdlist1">&lt;text&gt;</dt>
 <dd>
-<p>text. The text to read as a number.</p>
+<p>text. The text value to read as a number.</p>
 </dd>
 <dt class="hdlist1">&lt;indicator&gt;</dt>
 <dd>
@@ -853,11 +862,11 @@ number(&lt;indicator&gt;) → number</pre>
 </dl>
 </div>
 <div class="paragraph">
-<p><code>number</code> reads a text as a decimal number: an optional sign, digits, an optional full stop followed by digits, and an
-optional exponent (<code>1.5E3</code>). It ignores spaces at the start and at the end. Any other text gives NaN ("not a
-number"), also an empty text, a text with a decimal comma (<code>1,5</code>) and a text with a grouping separator (<code>1 000</code>). NaN
-is a special number value. It is not equal to any number, not even to itself, and calculations that involve it give
-NaN. If the text has no value, the result is also NaN.</p>
+<p><code>number</code> reads a text value as a decimal number: an optional sign, digits, an optional full stop followed by digits,
+and an optional exponent (<code>1.5E3</code>). It ignores spaces at the start and at the end. Any other text value gives NaN ("not
+a number"), including the empty text value, <code>'1,5'</code> (decimal comma) and <code>'1 000'</code> (grouping separator). NaN is a
+special number value. It is not equal to any number, not even to itself, and calculations that involve it give NaN. If
+the argument has no value, the result is also NaN.</p>
 </div>
 <div class="paragraph">
 <p>An indicator gives <code>1</code> when it is <code>TRUE</code>, and <code>0</code> when it is <code>FALSE</code>.</p>
@@ -994,7 +1003,7 @@ number has no value, the result is <code>FALSE</code>.</p>
 <h2 id="fn-date"><a class="anchor" href="#fn-date"></a>date</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Converts a text to a date.</p>
+<p>Converts a text value to a date.</p>
 </div>
 <div class="listingblock">
 <div class="title">Syntax</div>
@@ -1011,9 +1020,9 @@ number has no value, the result is <code>FALSE</code>.</p>
 </dl>
 </div>
 <div class="paragraph">
-<p>The text must be a valid date in the form shown: four digits for the year, and two digits each for the month and the
-day (<code>2024-03-01</code>, not <code>2024-3-1</code>). <code>date</code> ignores spaces at the start and at the end. A text that is not a valid
-date causes an error when the expression is evaluated. If the text has no value, the result has no value.</p>
+<p>The text value must be a valid date in the form shown: four digits for the year, and two digits each for the month and
+the day (<code>2024-03-01</code>, not <code>2024-3-1</code>). <code>date</code> ignores spaces at the start and at the end. A text value that is not a
+valid date causes an error when the expression is evaluated. If the argument has no value, the result has no value.</p>
 </div>
 <div class="paragraph">
 <p><strong>Restrictions</strong></p>
@@ -1021,7 +1030,7 @@ date causes an error when the expression is evaluated. If the text has no value,
 <div class="ulist">
 <ul>
 <li>
-<p>The argument must be a text. A date field as argument is an error, because a date needs no conversion.</p>
+<p>The argument must be a text value. A date field as argument is an error, because a date needs no conversion.</p>
 </li>
 </ul>
 </div>
@@ -1060,7 +1069,7 @@ date causes an error when the expression is evaluated. If the text has no value,
 <h2 id="fn-time"><a class="anchor" href="#fn-time"></a>time</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Converts a text to a time.</p>
+<p>Converts a text value to a time.</p>
 </div>
 <div class="listingblock">
 <div class="title">Syntax</div>
@@ -1078,9 +1087,9 @@ date causes an error when the expression is evaluated. If the text has no value,
 </dl>
 </div>
 <div class="paragraph">
-<p>The text must be a valid time in the form shown, with two digits each for the hours, minutes and seconds. A time
-without seconds (<code>09:30</code>) is not valid. <code>time</code> ignores spaces at the start and at the end. A text that is not a valid
-time causes an error when the expression is evaluated. If the text has no value, the result has no value.</p>
+<p>The text value must be a valid time in the form shown, with two digits each for the hours, minutes and seconds. A time
+without seconds (<code>09:30</code>) is not valid. <code>time</code> ignores spaces at the start and at the end. A text value that is not a
+valid time causes an error when the expression is evaluated. If the argument has no value, the result has no value.</p>
 </div>
 <div class="paragraph">
 <p><strong>Restrictions</strong></p>
@@ -1088,7 +1097,7 @@ time causes an error when the expression is evaluated. If the text has no value,
 <div class="ulist">
 <ul>
 <li>
-<p>The argument must be a text. A time field as argument is an error.</p>
+<p>The argument must be a text value. A time field as argument is an error.</p>
 </li>
 </ul>
 </div>
@@ -1116,10 +1125,84 @@ time causes an error when the expression is evaluated. If the text has no value,
 </div>
 </div>
 <div class="sect1">
+<h2 id="fn-date-time"><a class="anchor" href="#fn-date-time"></a>date-time</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Converts a text value to a date-time.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>date-time(&lt;text&gt;) → date-time</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;text&gt;</dt>
+<dd>
+<p>text. A date-time written as <code>YYYY-MM-DDThh:mm:ss</code>, optionally with fractions of a second and a time zone
+(<code>Z</code>, <code>&#43;hh:mm</code> or <code>-hh:mm</code>).</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>The text value must be a valid date-time in the form shown: a date, an upper-case <code>T</code>, and a time with seconds. A
+date-time without seconds (<code>2024-03-01T09:30</code>) is not valid. <code>date-time</code> ignores spaces at the start and at the end. A
+text value that is not a valid date-time causes an error when the expression is evaluated. If the argument has no value,
+the result has no value.</p>
+</div>
+<div class="paragraph">
+<p><strong>Restrictions</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The argument must be a text value. A date-time, a date field or a time field as argument is an error. To join a date
+field and its time field, use the property
+<a href="../expressions/references.html#expr-date-time-property" class="xref page"><code>:dateTime</code></a>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">date-time('2024-03-01T09:30:00Z')</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-StartTime:dateTime &lt; date-time(BT-00-Text)</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Compares the start with a date-time written in a text field.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="EFX-1"></i>
+</td>
+<td class="content">
+New in EFX-2.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="../expressions/literals.html#expr-date-time-literal" class="xref page">Date-time literal</a>,
+<a href="#fn-text">text</a>,
+<a href="../foundations/data-types.html#type-date-time" class="xref page">Date-time</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
 <h2 id="fn-day-time-duration"><a class="anchor" href="#fn-day-time-duration"></a>day-time-duration</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Converts a text to a duration in days, hours, minutes and seconds.</p>
+<p>Converts a text value to a duration in days, hours, minutes and seconds.</p>
 </div>
 <div class="listingblock">
 <div class="title">Syntax</div>
@@ -1137,9 +1220,9 @@ seconds (<code>S</code>), for example <code>P3D</code>, <code>PT12H</code> or <c
 </dl>
 </div>
 <div class="paragraph">
-<p>Unlike a duration literal, the text can combine several units, and it can include hours, minutes and seconds. The text
+<p>Unlike a duration literal, the text value can combine several units, and it can include hours, minutes and seconds. It
 cannot contain years, months or weeks: <code>P1Y</code> or <code>P2W</code> causes an error when the expression is evaluated. For two weeks,
-write <code>P14D</code>. If the text has no value, the result has no value.</p>
+write <code>P14D</code>. If the argument has no value, the result has no value.</p>
 </div>
 <div class="paragraph">
 <p><strong>Restrictions</strong></p>
@@ -1147,7 +1230,7 @@ write <code>P14D</code>. If the text has no value, the result has no value.</p>
 <div class="ulist">
 <ul>
 <li>
-<p>The argument must be a text. A duration field as argument is an error.</p>
+<p>The argument must be a text value. A duration field as argument is an error.</p>
 </li>
 </ul>
 </div>
@@ -1181,7 +1264,7 @@ write <code>P14D</code>. If the text has no value, the result has no value.</p>
 <h2 id="fn-year-month-duration"><a class="anchor" href="#fn-year-month-duration"></a>year-month-duration</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Converts a text to a duration in years and months.</p>
+<p>Converts a text value to a duration in years and months.</p>
 </div>
 <div class="listingblock">
 <div class="title">Syntax</div>
@@ -1199,8 +1282,8 @@ write <code>P14D</code>. If the text has no value, the result has no value.</p>
 </dl>
 </div>
 <div class="paragraph">
-<p>Unlike a duration literal, the text can combine years and months. It cannot contain days, weeks or smaller units:
-<code>P3D</code> causes an error when the expression is evaluated. If the text has no value, the result has no value.</p>
+<p>Unlike a duration literal, the text value can combine years and months. It cannot contain days, weeks or smaller units:
+<code>P3D</code> causes an error when the expression is evaluated. If the argument has no value, the result has no value.</p>
 </div>
 <div class="paragraph">
 <p><strong>Restrictions</strong></p>
@@ -1208,7 +1291,7 @@ write <code>P14D</code>. If the text has no value, the result has no value.</p>
 <div class="ulist">
 <ul>
 <li>
-<p>The argument must be a text. A duration field as argument is an error.</p>
+<p>The argument must be a text value. A duration field as argument is an error.</p>
 </li>
 </ul>
 </div>

@@ -745,7 +745,8 @@ A comparison with such a result is <code>FALSE</code> (see
 <a href="#expr-comparison-operators">Comparison operators</a>).</p>
 </div>
 <div class="paragraph">
-<p>A minus sign written directly before a number belongs to the number literal: <code>-3</code> is a negative number (see
+<p>A minus sign before a number belongs to the number literal, unless it follows a value: <code>-3</code> is a negative number,
+but <code>BT-00-Number -3</code> is a subtraction (see
 <a href="literals.html#expr-number-literal" class="xref page">Number literal</a>). EFX has no unary minus,
 that is, no minus sign that you can put before any expression to change its sign. Write <code>0 - BT-00-Number</code> or
 <code>-1 * BT-00-Number</code> instead.</p>
@@ -756,7 +757,7 @@ that is, no minus sign that you can put before any expression to change its sign
 <div class="ulist">
 <ul>
 <li>
-<p>Both operands must be numbers. In particular, <code>&#43;</code> does not join texts: use the function
+<p>Both operands must be numbers. In particular, <code>&#43;</code> does not join text values: use the function
 <a href="../functions/text.html#fn-concat" class="xref page">concat</a> for this.</p>
 </li>
 <li>
@@ -824,8 +825,8 @@ described in
 <div class="sectionbody">
 <div class="paragraph">
 <p>The operators <code>-</code>, <code>&#43;</code> and <code>*</code> also compute with dates, date-times and durations. With them, you can
-compute the time between two dates or two date-times, move a date by a duration, add or subtract two durations, and
-multiply a duration.</p>
+compute the time between two dates or two date-times, move a date or a date-time by a duration, add or subtract two
+durations, and multiply a duration.</p>
 </div>
 <div class="listingblock">
 <div class="title">Syntax</div>
@@ -835,6 +836,9 @@ multiply a duration.</p>
 &lt;date&gt; + &lt;duration&gt;
 &lt;duration&gt; + &lt;date&gt;
 &lt;date&gt; - &lt;duration&gt;
+&lt;date-time&gt; + &lt;duration&gt;
+&lt;duration&gt; + &lt;date-time&gt;
+&lt;date-time&gt; - &lt;duration&gt;
 &lt;duration&gt; + &lt;duration&gt;
 &lt;duration&gt; - &lt;duration&gt;
 &lt;number&gt; * &lt;duration&gt;
@@ -874,9 +878,9 @@ example, from 1 March 2024 at 10:00 to 2 March 2024 at 16:30, in the same time z
 minutes. A comparison takes the hours, minutes and seconds into account: that duration is greater than <code>P1D</code>.</p>
 </div>
 <div class="paragraph">
-<p>The sum or difference of two durations is a duration: <code>P3W - P1D</code> is <code>P20D</code>. The product of a number and a duration
-is the duration multiplied by that number, in either order: <code>3 * P1W</code> is <code>P21D</code>, and <code>P1M * 2</code> is
-<code>P2M</code>. A negative number gives a negative duration.</p>
+<p>The sum or difference of two durations of the same kind is a duration: <code>P3W - P1D</code> is <code>P20D</code>. The product of a number
+and a duration is the duration multiplied by that number, in either order: <code>3 * P1W</code> is <code>P21D</code>, and
+<code>P1M * 2</code> is <code>P2M</code>. A negative number gives a negative duration.</p>
 </div>
 <div class="paragraph">
 <p>A date plus a duration, or a date minus a duration, is a date. For example, <code>2024-01-31Z &#43; P1M</code> is the last day of
@@ -885,6 +889,12 @@ duration first (<code>P30D &#43; BT-00-StartDate</code>), but not in a subtracti
 <a href="../functions/date-time-duration.html#fn-add-duration" class="xref page">add-duration</a> and
 <a href="../functions/date-time-duration.html#fn-subtract-duration" class="xref page">subtract-duration</a> give the same
 results.</p>
+</div>
+<div class="paragraph">
+<p>A date-time plus a duration, or a date-time minus a duration, is a date-time, with the same rules. A duration that
+includes hours, minutes or seconds moves the date-time by that period of time. For example,
+<code>current-date-time() - P1D</code> is the same time of day yesterday, and <code>BT-00-StartTime:dateTime &#43; P2W</code> is two weeks
+after the start.</p>
 </div>
 <div class="paragraph">
 <p><strong>Restrictions</strong></p>
@@ -900,8 +910,8 @@ duration: <code>P1D - BT-00-StartDate</code> is an error.</p>
 <code>BT-00-StartTime &#43; P1D</code> are errors.</p>
 </li>
 <li>
-<p>You cannot move a date-time by a duration, or subtract a date from a date-time:
-<code>BT-00-StartTime:dateTime &#43; P1D</code> and <code>BT-00-StartTime:dateTime - BT-00-StartDate</code> are errors.</p>
+<p>You cannot subtract a date from a date-time, or a date-time from a duration:
+<code>BT-00-StartTime:dateTime - BT-00-StartDate</code> and <code>P1D - BT-00-StartTime:dateTime</code> are errors.</p>
 </li>
 <li>
 <p>You cannot divide a duration: <code>P2D / 2</code> is an error.</p>
@@ -940,6 +950,14 @@ kind to a duration of the other kind, or subtract one from the other: <code>P1Y 
 <div class="paragraph">
 <p><code>TRUE</code> when the start was at most 24 hours ago, or is in the future. The difference between the two
 date-times keeps the hours.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-00-StartTime:dateTime &gt;= current-date-time() - P1D</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The same check, written with the current date-time moved back by one day.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -1071,7 +1089,7 @@ duration. Both values must have the same type.</p>
 <p>Dates, times and date-times: in order of time.</p>
 </li>
 <li>
-<p>Texts: character by character, in the order of the Unicode codes of the characters. This is not the order of a
+<p>Text values: character by character, in the order of the Unicode codes of the characters. This is not the order of a
 dictionary. Every upper-case letter of the Latin alphabet comes before every lower-case letter (<code>'B' &lt; 'a'</code> is
 <code>TRUE</code>), and accented letters come after <code>z</code>.</p>
 </li>
@@ -1088,7 +1106,8 @@ difference between two date-times that are 23 hours apart is less than <code>P1D
 </ul>
 </div>
 <div class="paragraph">
-<p>Codes are texts, so you compare the value of a code field with a text, for example <code>BT-00-Code == 'a'</code>.</p>
+<p>Codes are text values, so you compare the value of a code field with a text value, for example
+<code>BT-00-Code == 'a'</code>.</p>
 </div>
 <div class="paragraph">
 <p>A comparison gives an indicator, which you can compare in turn. EFX reads comparisons from the left, so <code>1 &lt; 2 == TRUE</code>
@@ -1317,8 +1336,8 @@ for <code>==</code> (see <a href="#expr-comparison-operators">Comparison operato
 a reference to any field as the sequence, whether or not the field can repeat.</p>
 </div>
 <div class="paragraph">
-<p>When the value does not exist, for example because a field is not present in the notice, <code>in</code> gives <code>FALSE</code> and
-<code>not in</code> gives <code>TRUE</code>.</p>
+<p>When the value does not exist, or the sequence is empty, <code>in</code> gives <code>FALSE</code> and <code>not in</code> gives <code>TRUE</code>. This happens,
+for example, when the field before <code>in</code>, or the field that gives the sequence, is not present in the notice.</p>
 </div>
 <div class="paragraph">
 <p><strong>Restrictions</strong></p>
@@ -1392,7 +1411,7 @@ are errors in EFX-2. In EFX-1, the value on the left of <code>in</code> could al
 <h2 id="expr-pattern-matching"><a class="anchor" href="#expr-pattern-matching"></a>Pattern matching (<code>like</code>)</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>The operator <code>like</code> tests whether a text matches a pattern written as a regular expression.</p>
+<p>The operator <code>like</code> tests whether a text value matches a pattern written as a regular expression.</p>
 </div>
 <div class="listingblock">
 <div class="title">Syntax</div>
@@ -1405,7 +1424,7 @@ are errors in EFX-2. In EFX-1, the value on the left of <code>in</code> could al
 <dl>
 <dt class="hdlist1">&lt;text&gt;</dt>
 <dd>
-<p>an expression that gives a single text, for example a reference to a text or code field.</p>
+<p>an expression that gives a single text value, for example a reference to a text or code field.</p>
 </dd>
 <dt class="hdlist1">&lt;pattern&gt;</dt>
 <dd>
@@ -1415,14 +1434,14 @@ are errors in EFX-2. In EFX-1, the value on the left of <code>in</code> could al
 </dl>
 </div>
 <div class="paragraph">
-<p><code>like</code> gives <code>TRUE</code> when the text contains a match for the pattern. The match does not need to cover the whole text:
-the pattern <code>'[0-9]'</code> matches any text that contains a digit. To require the whole text to match, start the pattern
-with <code>^</code> and end it with <code>$</code>. <code>not like</code> gives the opposite result.</p>
+<p><code>like</code> gives <code>TRUE</code> when the text value contains a match for the pattern. The match does not need to cover the whole
+text value: the pattern <code>'[0-9]'</code> matches any text value that contains a digit. To require the whole text value to
+match, start the pattern with <code>^</code> and end it with <code>$</code>. <code>not like</code> gives the opposite result.</p>
 </div>
 <div class="paragraph">
-<p>Before the match, EFX removes the spaces at the start and at the end of the text. It also replaces each run of spaces,
-tabs or line breaks inside the text with a single space. EFX matches a text that does not exist, for example a field
-that is not present in the notice, as an empty text.</p>
+<p>Before the match, EFX removes the spaces at the start and at the end of the text value. It also replaces each run of
+spaces, tabs or line breaks inside the text value with a single space. EFX treats a missing value, for example a
+field that is not present in the notice, as an empty text value.</p>
 </div>
 <div class="paragraph">
 <p>The translator checks the pattern when it translates the expression. The pattern can use only the parts of regular
@@ -1441,8 +1460,8 @@ expressions that EFX supports, so that it gives the same result in every environ
 <a href="regular-expressions.html" class="xref page">Regular expressions</a>).</p>
 </li>
 <li>
-<p>The value must be a text: <code>BT-00-Number like '[0-9]&#43;'</code> is an error. To match the digits of a number, convert
-the number first with the function <a href="../functions/conversion.html#fn-text" class="xref page">text</a>.</p>
+<p>The value must be a text value: <code>BT-00-Number like '[0-9]&#43;'</code> is an error. To match the digits of a number,
+convert the number first with the function <a href="../functions/conversion.html#fn-text" class="xref page">text</a>.</p>
 </li>
 <li>
 <p>The value must be a single value.</p>
@@ -1458,7 +1477,7 @@ the number first with the function <a href="../functions/conversion.html#fn-text
 </div>
 </div>
 <div class="paragraph">
-<p><code>TRUE</code> when the whole text is two capital letters, a hyphen and three digits, as in <code>AB-123</code>.</p>
+<p><code>TRUE</code> when the whole text value is two capital letters, a hyphen and three digits, as in <code>AB-123</code>.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -1466,7 +1485,7 @@ the number first with the function <a href="../functions/conversion.html#fn-text
 </div>
 </div>
 <div class="paragraph">
-<p><code>TRUE</code> when the text contains at least one digit.</p>
+<p><code>TRUE</code> when the text value contains at least one digit.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -1527,9 +1546,10 @@ start with a slash, have predicates and an index, or follow a context override (
 </div>
 <div class="paragraph">
 <p><code>is present</code> gives <code>TRUE</code> when the notice contains at least one occurrence of the field, node or attribute, looked up
-from the context of the expression. The value does not matter: a field that occurs with an empty value is present. For
-a field or node that can repeat, one occurrence is enough. With a predicate, at least one occurrence must meet the
-condition of the predicate.</p>
+from the context of the expression (see
+<a href="../foundations/context.html#ctx-relative-and-absolute-references" class="xref page">Relative and absolute references</a>).
+The value does not matter: a field that occurs with an empty value is present. For a field or node that can repeat, one
+occurrence is enough. With a predicate, at least one occurrence must meet the condition of the predicate.</p>
 </div>
 <div class="paragraph">
 <p><code>is not present</code> gives <code>TRUE</code> when there is no such occurrence.</p>
@@ -1619,9 +1639,10 @@ of one value.</p>
 <p><code>is empty</code> gives <code>TRUE</code> when the sequence contains no value. <code>is not empty</code> gives <code>TRUE</code> when it contains at least one.</p>
 </div>
 <div class="paragraph">
-<p>You can use a reference to any field, whether or not the field can repeat. The field is empty when it has no value
-from the context, that is, when it is not present in the notice. A field that is present with a blank value is not
-empty. To test whether a text is blank, use the function
+<p>You can use a reference to any field, whether or not the field can repeat. The field is empty when the notice contains
+no occurrence of it, looked up from the context of the expression (see
+<a href="references.html#expr-field-reference" class="xref page">Field reference</a>). A field that is present
+with a blank value is not empty. To test whether a text value is blank, use the function
 <a href="../functions/indicator.html#fn-empty" class="xref page">empty</a>.</p>
 </div>
 <div class="paragraph">
@@ -1655,9 +1676,9 @@ empty. To test whether a text is blank, use the function
 <i class="fa icon-note" title="EFX-1"></i>
 </td>
 <td class="content">
-In EFX-1, <code>is empty</code> tested a text: <code>BT-00-Text is empty</code> was <code>TRUE</code> when the field had an empty value, and <code>FALSE</code>
-when the field was not present. In EFX-2, <code>is empty</code> tests a sequence: <code>BT-00-Text is empty</code> is <code>TRUE</code> when the field
-is not present, and <code>FALSE</code> when it is present with an empty value. For the EFX-1 meaning, you now write
+In EFX-1, <code>is empty</code> tested a text value: <code>BT-00-Text is empty</code> was <code>TRUE</code> when the field had an empty value, and
+<code>FALSE</code> when the field was not present. In EFX-2, <code>is empty</code> tests a sequence: <code>BT-00-Text is empty</code> is <code>TRUE</code> when the
+field is not present, and <code>FALSE</code> when it is present with an empty value. For the EFX-1 meaning, you now write
 <code>empty(BT-00-Text)</code>.
 </td>
 </tr>

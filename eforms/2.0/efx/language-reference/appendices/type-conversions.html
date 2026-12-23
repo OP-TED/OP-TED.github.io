@@ -716,6 +716,12 @@ conversion function (see <a href="../foundations/typing.html#type-type-conversio
 <td class="tableblock halign-left valign-top"><p class="tableblock">the time as hours:minutes:seconds with its time zone</p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">date-time</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="../functions/conversion.html#fn-text" class="xref page"><code>text</code></a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the date, the letter <code>T</code> and the time, with fractions of a second and its time zone when it has them</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">duration</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="../functions/conversion.html#fn-text" class="xref page"><code>text</code></a></p></td>
@@ -725,7 +731,7 @@ conversion function (see <a href="../foundations/typing.html#type-type-conversio
 <td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">number</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="../functions/conversion.html#fn-number" class="xref page"><code>number</code></a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">the number written in the text, or NaN ("not a number") when the text is not a number</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the number written in the text value, or NaN ("not a number") when the text value is not a number</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">indicator</p></td>
@@ -743,13 +749,19 @@ conversion function (see <a href="../foundations/typing.html#type-type-conversio
 <td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">date</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="../functions/conversion.html#fn-date" class="xref page"><code>date</code></a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">the date written in the text</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the date written in the text value</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">time</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="../functions/conversion.html#fn-time" class="xref page"><code>time</code></a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">the time written in the text</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the time written in the text value</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">date-time</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="../functions/conversion.html#fn-date-time" class="xref page"><code>date-time</code></a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the date-time written in the text value</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
@@ -766,8 +778,9 @@ conversion function (see <a href="../foundations/typing.html#type-type-conversio
 </tbody>
 </table>
 <div class="paragraph">
-<p>There is no conversion from text to indicator, from date to number or from number to date, and no conversion to or
-from a date-time.</p>
+<p>There is no conversion from text to indicator, from date to number or from number to date. A date-time cannot be
+converted to a date or a time. No function makes a date-time from a date and a time: only a date field and its paired
+time field can be joined, with the property <code>:dateTime</code>.</p>
 </div>
 </div>
 </div>
@@ -813,6 +826,11 @@ their operands.</p>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;date&gt; &#43; &lt;duration&gt;</code>, <code>&lt;duration&gt; &#43; &lt;date&gt;</code>, <code>&lt;date&gt; - &lt;duration&gt;</code>, <a href="../functions/date-time-duration.html#fn-add-duration" class="xref page"><code>add-duration</code></a>, <a href="../functions/date-time-duration.html#fn-subtract-duration" class="xref page"><code>subtract-duration</code></a></p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">date-time and duration</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">date-time</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;date-time&gt; &#43; &lt;duration&gt;</code>, <code>&lt;duration&gt; &#43; &lt;date-time&gt;</code>, <code>&lt;date-time&gt; - &lt;duration&gt;</code>, <a href="../functions/date-time-duration.html#fn-add-duration" class="xref page"><code>add-duration</code></a>, <a href="../functions/date-time-duration.html#fn-subtract-duration" class="xref page"><code>subtract-duration</code></a></p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">number and duration</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">duration</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;number&gt; * &lt;duration&gt;</code>, <code>&lt;duration&gt; * &lt;number&gt;</code></p></td>
@@ -833,6 +851,11 @@ their operands.</p>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="../functions/date-time-duration.html#fn-hours" class="xref page"><code>hours</code></a>, <a href="../functions/date-time-duration.html#fn-minutes" class="xref page"><code>minutes</code></a>, <a href="../functions/date-time-duration.html#fn-seconds" class="xref page"><code>seconds</code></a></p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">date-time</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">number</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="../functions/date-time-duration.html#fn-year" class="xref page"><code>year</code></a>, <a href="../functions/date-time-duration.html#fn-month" class="xref page"><code>month</code></a>, <a href="../functions/date-time-duration.html#fn-day" class="xref page"><code>day</code></a>, <a href="../functions/date-time-duration.html#fn-hours" class="xref page"><code>hours</code></a>, <a href="../functions/date-time-duration.html#fn-minutes" class="xref page"><code>minutes</code></a>, <a href="../functions/date-time-duration.html#fn-seconds" class="xref page"><code>seconds</code></a></p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">duration</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">number</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="../functions/date-time-duration.html#fn-years" class="xref page"><code>years</code></a>, <a href="../functions/date-time-duration.html#fn-months" class="xref page"><code>months</code></a>, <a href="../functions/date-time-duration.html#fn-days" class="xref page"><code>days</code></a></p></td>
@@ -843,13 +866,13 @@ their operands.</p>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="../functions/sequence.html#fn-count" class="xref page"><code>count</code></a>, <a href="../functions/sequence.html#fn-count-duplicates" class="xref page"><code>count-duplicates</code></a>, <a href="../functions/numeric.html#fn-sum" class="xref page"><code>sum</code></a>, <a href="../functions/numeric.html#fn-min" class="xref page"><code>min</code></a>, <a href="../functions/numeric.html#fn-max" class="xref page"><code>max</code></a>, <a href="../functions/numeric.html#fn-average" class="xref page"><code>average</code></a></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">sequence of texts</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">sequence of text values</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="../functions/text.html#fn-string-join" class="xref page"><code>string-join</code></a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">sequence of texts</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">sequence of text values</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="../functions/sequence.html#fn-split" class="xref page"><code>split</code></a></p></td>
 </tr>
 <tr>
@@ -887,7 +910,7 @@ their operands.</p>
 <a href="../foundations/data-types.html#type-field-types-and-their-efx-data-types" class="xref page">Field types and their EFX data types</a>).</p>
 </li>
 <li>
-<p>A text-multilingual field gives texts, one for each language.</p>
+<p>A text-multilingual field gives text values, one for each language.</p>
 </li>
 <li>
 <p>EFX accepts any single value where a sequence is expected: it stands for a sequence of one value. The other way

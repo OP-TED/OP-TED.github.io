@@ -667,10 +667,10 @@
 <div id="preamble">
 <div class="sectionbody">
 <div class="paragraph">
-<p>A literal is a value that you write directly in EFX, such as <code>'Lot 1'</code>, <code>42</code> or <code>2024-03-01Z</code>. Each data type except
-date-time has its own form of literal, so the form of a literal shows its data type: you write texts in quotes, and
-all the other literals without quotes. A list of literals in square brackets, a sequence literal, gives the value of a
-sequence parameter.</p>
+<p>A literal is a value that you write directly in EFX, such as <code>'Lot 1'</code>, <code>42</code> or <code>2024-03-01Z</code>. Each data type has its
+own form of literal, so the form of a literal shows its data type: you write text literals in quotes, and all the
+other literals without quotes. A list of literals in square brackets, a sequence literal, gives the value of a sequence
+parameter.</p>
 </div>
 </div>
 </div>
@@ -702,11 +702,11 @@ sequence parameter.</p>
 </div>
 <div class="paragraph">
 <p>You write a text literal in single quotes or in double quotes. The two forms mean the same. You can write a single
-quote inside double quotes, and a double quote inside single quotes: <code>"it's"</code>, <code>'say "yes"'</code>. The empty text is
-<code>''</code> or <code>""</code>.</p>
+quote inside double quotes, and a double quote inside single quotes: <code>"it's"</code>, <code>'say "yes"'</code>. The empty text value
+is written <code>''</code> or <code>""</code>.</p>
 </div>
 <div class="paragraph">
-<p>A backslash followed by the enclosing quote stands for that quote: <code>'it\'s'</code> is the same text as <code>"it's"</code>. A
+<p>A backslash followed by the enclosing quote stands for that quote: <code>'it\'s'</code> is the same text value as <code>"it's"</code>. A
 backslash followed by any other character stays as written, together with that character: <code>'\d'</code> is the two
 characters <code>\</code> and <code>d</code>. In this way, the escape sequences of regular expressions, which you write as text
 literals, reach the regular expression unchanged (see
@@ -715,7 +715,7 @@ sequence for a line break or a tab.</p>
 </div>
 <div class="paragraph">
 <p>You can also write a text literal as a UUID in braces, without quotes, for example
-<code>{d290f1ee-6c54-4b01-90e6-d701748f0851}</code>. Its value is a text.</p>
+<code>{d290f1ee-6c54-4b01-90e6-d701748f0851}</code>. It gives a text value.</p>
 </div>
 <div class="paragraph">
 <p><strong>Restrictions</strong></p>
@@ -742,7 +742,7 @@ literal.</p>
 </div>
 </div>
 <div class="paragraph">
-<p>Two ways of writing the same text.</p>
+<p>Two ways of writing the same text value.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -810,7 +810,13 @@ write leading zeros. A minus sign makes the number negative, and you can put spa
 EFX does not distinguish between whole and decimal numbers.</p>
 </div>
 <div class="paragraph">
-<p>The minus sign belongs to the literal, so you cannot put it before anything else: <code>-BT-00-Number</code> and
+<p>Before a number, a minus sign that follows a value is the subtraction operator; anywhere else, it is the sign of the
+number. So <code>BT-00-Number -1</code> subtracts 1 from <code>BT-00-Number</code>, and <code>3 * -1</code> multiplies 3 by <code>-1</code>. A minus sign before
+a duration works differently (see <a href="#expr-duration-literal">Duration literal</a>).</p>
+</div>
+<div class="paragraph">
+<p>Where it does not follow a value, a minus sign belongs to the number literal after it, and a minus sign directly before
+<code>P</code> belongs to the duration literal. So you cannot put a minus sign before anything else: <code>-BT-00-Number</code> and
 <code>-(BT-00-Number + 1)</code> are errors. To change the sign of a field value, write <code>0 - BT-00-Number</code> or
 <code>BT-00-Number * -1</code>.</p>
 </div>
@@ -890,8 +896,9 @@ NEVER</pre>
 </div>
 </div>
 <div class="paragraph">
-<p><code>TRUE</code> and <code>ALWAYS</code> both stand for true, and <code>FALSE</code> and <code>NEVER</code> both stand for false. Use <code>ALWAYS</code> and <code>NEVER</code> for a
-condition that never changes, for example to say that a field is always mandatory.</p>
+<p><code>TRUE</code> and <code>ALWAYS</code> both stand for true, and <code>FALSE</code> and <code>NEVER</code> both stand for false. <code>ALWAYS</code> and <code>NEVER</code> read better
+where a condition has a fixed value, such as the precondition of a rule that you switch off: <code>WHEN NEVER</code> says more
+clearly than <code>WHEN FALSE</code> that the rule never applies.</p>
 </div>
 <div class="paragraph">
 <p>You write indicator literals in upper case only: <code>true</code> or <code>True</code> is not an indicator literal.</p>
@@ -906,8 +913,12 @@ condition that never changes, for example to say that a field is always mandator
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-Root COMPUTE if BT-00-Number &gt; 0 then BT-00-Indicator else NEVER</code></pre>
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-Root
+  WHEN NEVER ASSERT BT-00-Text is present AS ERROR R-ABC-001 FOR BT-00-Text IN *;</code></pre>
 </div>
+</div>
+<div class="paragraph">
+<p>A rule that is switched off: its precondition is always false, so the validation never checks it.</p>
 </div>
 <div class="listingblock">
 <div class="title">From the SDK (<code>fields/fields.json</code>)</div>
@@ -964,11 +975,11 @@ negative offset from UTC with a colon, such as <code>&#43;01:00</code>. The time
 <div class="ulist">
 <ul>
 <li>
-<p>You cannot leave out the time zone. Without it, the text is not a date: <code>2024-01-01</code> is read as the subtraction
+<p>You cannot leave out the time zone. Without it, what you write is not a date: <code>2024-01-01</code> is read as the subtraction
 <code>2024 - 01 - 01</code>, which is the number 2022.</p>
 </li>
 <li>
-<p>A date literal has no quotes: <code>'2024-01-01Z'</code> is a text.</p>
+<p>A date literal has no quotes: <code>'2024-01-01Z'</code> is a text literal.</p>
 </li>
 </ul>
 </div>
@@ -1062,6 +1073,84 @@ time zone.</p>
 </div>
 </div>
 <div class="sect1">
+<h2 id="expr-date-time-literal"><a class="anchor" href="#expr-date-time-literal"></a>Date-time literal</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A date-time literal is a value of type date-time.</p>
+</div>
+<div class="listingblock">
+<div class="title">Syntax</div>
+<div class="content">
+<pre>&lt;year&gt;-&lt;month&gt;-&lt;day&gt;T&lt;hours&gt;:&lt;minutes&gt;:&lt;seconds&gt;Z
+&lt;year&gt;-&lt;month&gt;-&lt;day&gt;T&lt;hours&gt;:&lt;minutes&gt;:&lt;seconds&gt;+&lt;zone-hours&gt;:&lt;zone-minutes&gt;
+&lt;year&gt;-&lt;month&gt;-&lt;day&gt;T&lt;hours&gt;:&lt;minutes&gt;:&lt;seconds&gt;-&lt;zone-hours&gt;:&lt;zone-minutes&gt;</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">&lt;year&gt;</dt>
+<dd>
+<p>four digits.</p>
+</dd>
+<dt class="hdlist1">&lt;month&gt;, &lt;day&gt;, &lt;hours&gt;, &lt;minutes&gt;, &lt;seconds&gt;</dt>
+<dd>
+<p>two digits each.</p>
+</dd>
+<dt class="hdlist1">&lt;zone-hours&gt;, &lt;zone-minutes&gt;</dt>
+<dd>
+<p>two digits each: the offset of the time zone from UTC.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>You write a date-time literal without quotes: a date without its time zone, an upper-case <code>T</code>, and a time. Like a
+date literal and a time literal, it always ends with a time zone.</p>
+</div>
+<div class="paragraph">
+<p><strong>Restrictions</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>You cannot leave out the seconds or the time zone: <code>2024-03-01T09:00Z</code> and <code>2024-03-01T09:00:00</code> are errors.</p>
+</li>
+<li>
+<p>A date-time literal has no fractions of a second: <code>2024-03-01T09:00:00.5Z</code> is an error.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Examples</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-Root COMPUTE BT-00-StartTime:dateTime &gt;= 2024-03-01T09:00:00Z</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-Root COMPUTE BT-00-StartTime:dateTime &lt; 2024-03-01T17:30:00+01:00</code></pre>
+</div>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="EFX-1"></i>
+</td>
+<td class="content">
+New in EFX-2.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>See also:</strong> <a href="../foundations/data-types.html#type-date-time" class="xref page">Date-time</a>,
+<a href="../functions/conversion.html#fn-date-time" class="xref page">date-time</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
 <h2 id="expr-duration-literal"><a class="anchor" href="#expr-duration-literal"></a>Duration literal</h2>
 <div class="sectionbody">
 <div class="paragraph">
@@ -1110,6 +1199,11 @@ years do not all have the same length (see
 <p>A duration literal cannot be in hours, minutes or seconds: <code>PT12H</code> is an error.</p>
 </li>
 <li>
+<p>A minus sign directly before <code>P</code> always belongs to the duration literal, even after a value: <code>BT-00-StartDate -P1D</code>
+is a date followed by the duration <code>-P1D</code>, which is an error. To subtract a duration, put a space between the minus
+sign and the duration: <code>BT-00-StartDate - P1D</code>.</p>
+</li>
+<li>
 <p>The number is a whole number: <code>P1.5Y</code> is an error.</p>
 </li>
 <li>
@@ -1137,6 +1231,14 @@ years do not all have the same length (see
 </div>
 <div class="paragraph">
 <p>A negative duration: the end date minus one year.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-Root COMPUTE BT-00-StartDate + -P2W</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The date two weeks before the start date.</p>
 </div>
 <div class="paragraph">
 <p><strong>See also:</strong> <a href="operators.html#expr-date-and-duration-arithmetic" class="xref page">Date and duration arithmetic</a>,

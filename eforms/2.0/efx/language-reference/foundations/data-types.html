@@ -687,21 +687,21 @@ Everywhere else, the translator finds the type itself (see
 <p>The data type <code>text</code> holds a string of characters, such as a name, a description, a code or an identifier.</p>
 </div>
 <div class="paragraph">
-<p>You write a text in single or double quotes, as in <code>'Lot 1'</code> (see
+<p>You write a text literal in single or double quotes, as in <code>'Lot 1'</code> (see
 <a href="../expressions/literals.html#expr-text-literal" class="xref page">Text literal</a>). Fields of the SDK types <code>text</code>,
 <code>text-multilingual</code>, <code>code</code>, <code>internal-code</code>, <code>id</code>, <code>id-ref</code>, <code>url</code>, <code>email</code> and <code>phone</code> have text values. When EFX
-reads a text from a field, it removes the spaces at its start and end, and replaces each run of spaces, tabs or line
-breaks inside it with a single space.</p>
+reads a text value from a field, it removes the spaces at its start and end, and replaces each run of spaces, tabs or
+line breaks inside it with a single space.</p>
 </div>
 <div class="paragraph">
-<p>A field of type <code>text-multilingual</code> holds one text for each language of the notice, so a reference to it gives a
-sequence. To select one text, use a predicate on the language attribute <code>languageID</code> or, in templates, the property
-<code>:preferredLanguageText</code> (see
+<p>A field of type <code>text-multilingual</code> holds one text value for each language of the notice, so a reference to it gives a
+sequence. To select one text value, use a predicate on the language attribute <code>languageID</code> or, in templates, the
+property <code>:preferredLanguageText</code> (see
 <a href="../expressions/references.html#expr-field-property" class="xref page">Field property</a>).</p>
 </div>
 <div class="paragraph">
-<p>A text is never treated as another type: <code>BT-00-Text == 42</code> is an error. To compare a text with a number, convert one
-of the two (see <a href="typing.html#type-type-conversion" class="xref page">Type conversion</a>).</p>
+<p>A text value is never treated as another type: <code>BT-00-Text == 42</code> is an error. To compare a text value with a number,
+convert one of the two (see <a href="typing.html#type-type-conversion" class="xref page">Type conversion</a>).</p>
 </div>
 <div class="paragraph">
 <p><strong>Examples</strong></p>
@@ -720,7 +720,7 @@ of the two (see <a href="typing.html#type-type-conversion" class="xref page">Typ
 </div>
 </div>
 <div class="paragraph">
-<p>True when the multilingual field has a French text.</p>
+<p>True when the multilingual field has a French text value.</p>
 </div>
 <div class="admonitionblock note">
 <table>
@@ -729,9 +729,9 @@ of the two (see <a href="typing.html#type-type-conversion" class="xref page">Typ
 <i class="fa icon-note" title="EFX-1"></i>
 </td>
 <td class="content">
-The documentation of EFX-1 called this type "string". In EFX-1, a reference to a multilingual field gave the text in
-the preferred language, as a single value. In EFX-2, it gives the texts in all languages, as a sequence. So if you
-compare such a field with a single value, select one language first.
+The documentation of EFX-1 called this type "string". In EFX-1 templates, a reference to a multilingual field gave the
+text value in the preferred language, as a single value. In EFX-2, it gives the text values in all languages, as a
+sequence. So if you compare such a field with a single value, select one language first.
 </td>
 </tr>
 </table>
@@ -790,7 +790,7 @@ their combinations with <code>and</code>, <code>or</code> and <code>not</code>. 
 <code>REPORT</code> clauses of rules all expect an indicator.</p>
 </div>
 <div class="paragraph">
-<p>An indicator is not a text: you compare it with <code>TRUE</code> or <code>FALSE</code>, not with <code>'true'</code>.</p>
+<p>An indicator is not a text value: you compare it with <code>TRUE</code> or <code>FALSE</code>, not with <code>'true'</code>.</p>
 </div>
 <div class="paragraph">
 <p><strong>Examples</strong></p>
@@ -904,11 +904,13 @@ time field record the same moment, such as the date and the time of a deadline, 
 values into a date-time with the property <code>:dateTime</code>, written after either field of the pair (see
 <a href="../expressions/references.html#expr-date-time-property" class="xref page">Date-time property</a>). The function
 <a href="../functions/date-time-duration.html#fn-current-date-time" class="xref page">current-date-time</a> gives the
-current moment. There is no date-time literal.</p>
+current moment. A date-time literal, such as <code>2024-03-01T09:30:00Z</code>, gives a fixed moment (see
+<a href="../expressions/literals.html#expr-date-time-literal" class="xref page">Date-time literal</a>), and the function
+<a href="../functions/conversion.html#fn-date-time" class="xref page">date-time</a> reads one from a text value.</p>
 </div>
 <div class="paragraph">
 <p>You compare date-times with the comparison operators, in order of time. The difference between two date-times is a
-duration in days that keeps the hours, minutes and seconds (see
+duration in days that keeps the hours, minutes and seconds. A date-time plus or minus a duration is a date-time (see
 <a href="../expressions/operators.html#expr-date-and-duration-arithmetic" class="xref page">Date and duration arithmetic</a>).
 In a template, a date-time is displayed as its date followed by its time (see
 <a href="../templates/content.html#tpl-expression-block" class="xref page">Expression block</a>).</p>
@@ -919,18 +921,7 @@ In a template, a date-time is displayed as its date followed by its time (see
 <div class="ulist">
 <ul>
 <li>
-<p>You cannot add a duration to a date-time, or subtract one from it: <code>BT-00-StartTime:dateTime &#43; P1D</code> is an
-error.</p>
-</li>
-<li>
-<p>You cannot compare a date-time with a date or a time.</p>
-</li>
-<li>
-<p>The functions that read the parts of a date or a time, such as <code>year</code> and <code>hours</code>, do not take a date-time. Apply
-them to the date field or the time field instead.</p>
-</li>
-<li>
-<p>There is no conversion to or from a date-time: <code>text(BT-00-StartTime:dateTime)</code> is an error.</p>
+<p>You cannot compare a date-time with a date or a time, or subtract a date from a date-time.</p>
 </li>
 </ul>
 </div>
@@ -953,6 +944,14 @@ them to the date field or the time field instead.</p>
 <div class="paragraph">
 <p><code>TRUE</code> when the start was at most 24 hours ago, or is in the future.</p>
 </div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH ND-Root COMPUTE BT-00-StartTime:dateTime + P1D &gt;= current-date-time()</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The same check: one day after the start is now or later.</p>
+</div>
 <div class="admonitionblock note">
 <table>
 <tr>
@@ -966,7 +965,8 @@ New in EFX-2.
 </table>
 </div>
 <div class="paragraph">
-<p><strong>See also:</strong> <a href="#type-date">Date</a>, <a href="#type-time">Time</a></p>
+<p><strong>See also:</strong> <a href="#type-date">Date</a>, <a href="#type-time">Time</a>,
+<a href="../functions/date-time-duration.html" class="xref page">Date, time and duration functions</a></p>
 </div>
 </div>
 </div>
@@ -991,8 +991,8 @@ on the day on which the expression is read. The difference between two date-time
 seconds, and a comparison takes them into account.</p>
 </div>
 <div class="paragraph">
-<p>You can add and subtract durations, multiply them by a number, compare them, and add them to a date or subtract them
-from it (see
+<p>You can add and subtract durations, multiply them by a number, compare them, and add them to a date or a date-time or
+subtract them from it (see
 <a href="../expressions/operators.html#expr-date-and-duration-arithmetic" class="xref page">Date and duration arithmetic</a>).</p>
 </div>
 <div class="paragraph">
@@ -1234,7 +1234,7 @@ In EFX-1, you could declare context variables in iterations only.
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>text-multilingual</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">One text for each language: a reference gives a sequence.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">One text value for each language: a reference gives a sequence.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>code</code>, <code>internal-code</code></p></td>
@@ -1291,7 +1291,7 @@ property <code>:dateTime</code>.</p></td>
 </table>
 <div class="paragraph">
 <p>The SDK defines the field types in its metadata (<code>fields/fwd/data-types.json</code>). You can combine fields whose types
-give the same EFX data type: you can add an amount to an integer, and compare a code with a text.</p>
+give the same EFX data type: you can add an amount to an integer, and compare a code with a text value.</p>
 </div>
 <div class="paragraph">
 <p><strong>Examples</strong></p>
