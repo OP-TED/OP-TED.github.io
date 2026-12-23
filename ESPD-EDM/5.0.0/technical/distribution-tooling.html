@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Distribution and Tooling :: TED Developer Docs</title>
+    <meta name="generator" content="Antora 3.1.7">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+    <link rel="stylesheet" href="../../../_/css/custom.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/docsearch-2.6.3.css">
+        <link rel="apple-touch-icon" sizes="180x180" href="../../../_/img/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../../_/img/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../../_/img/icons/favicon-16x16.png">
+    <link rel="mask-icon" href="../../../_/img/icons/safari-pinned-tab.svg" color="#5bbad5">
+    <link rel="shortcut icon" href="../../../_/img/icons/favicon.ico">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="msapplication-config" content="../../../_/img/icons/browserconfig.xml">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="stylesheet" href="../../../_/css/custom.css">
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <meta content="IE=edge" http-equiv="X-UA-Compatible" />
+<meta name="google-site-verification" content="google8bce9cd167a02a39.html" />
+<script>var uiRootPath = '../../../_'</script>
+<script defer src="https://webtools.europa.eu/load.js" type="text/javascript"></script>  </head>
+  <body class="article">
+ <!-- Piwik PRO Tracking Code -->
+ <!-- followed the istructions bellow -->
+<!-- citnet.tech.ec.europa.eu/CITnet/jira/secure/attachment/3485014/OP_PiwikPRO_TED-docs-installation-CCK-web-analytics_v1.txt -->
+  <script type="text/javascript">
+    (function (window, document, dataLayerName, id) {
+      window[dataLayerName] = window[dataLayerName] || [], window[dataLayerName].push({start: (new Date).getTime(), event: "stg.start"});
+      var scripts = document.getElementsByTagName('script')[0], tags = document.createElement('script');
+      function stgCreateCookie(a, b, c) {var d = ""; if (c) {var e = new Date; e.setTime(e.getTime() + 24 * c * 60 * 60 * 1e3), d = "; expires=" + e.toUTCString(); f = "; SameSite=Strict"} document.cookie = a + "=" + b + d + f + "; path=/"}
+      var isStgDebug = (window.location.href.match("stg_debug") || document.cookie.match("stg_debug")) && !window.location.href.match("stg_disable_debug"); stgCreateCookie("stg_debug", isStgDebug ? 1 : "", isStgDebug ? 14 : -1);
+      var qP = []; dataLayerName !== "dataLayer" && qP.push("data_layer_name=" + dataLayerName), isStgDebug && qP.push("stg_debug"); var qPString = qP.length > 0 ? ("?" + qP.join("&")) : "";
+      tags.async = !0, tags.src = "https://analytics.webanalytics.op.europa.eu/containers/" + id + ".js" + qPString, scripts.parentNode.insertBefore(tags, scripts);
+      !function (a, n, i) {a[n] = a[n] || {}; for (var c = 0; c < i.length; c++)!function (i) {a[n][i] = a[n][i] || {}, a[n][i].api = a[n][i].api || function () {var a = [].slice.call(arguments, 0); "string" == typeof a[0] && window[dataLayerName].push({event: n + "." + i + ":" + a[0], parameters: [].slice.call(arguments, 1)})}}(i[c])}(window, "ppms", ["tm", "cm"]);
+    })(window, document, 'dataLayer', '363c8269-fce7-42d6-88eb-0abc9e22ea96');
+  </script><script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js" crossorigin="anonymous"></script>
+<script defer src="https://europa.eu/webtools/load.js?globan=1110" type="text/javascript"></script>
+<div class="eu-flag">
+    <nav class="navbar-scrollable">
+        <div class="navbar-brand">
+
+            <div class="eu-emblem" style="display: inline-block;">
+                <!-- flag and logo-->
+                <a href="https://european-union.europa.eu/index_en" target="_blank">
+                    <div class="eu-emblem-std-en"><span></span>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+        <div class="sep-frame">
+            <div class="rect-grey"></div>
+        </div>
+    </nav>
+
+</div>
+
+<div class="eu-tenders">
+    <nav class="navbar">
+        <div class="text-eu-tenders">
+            <a href="https://ted.europa.eu/en/" target="_blank">EU tenders</a>
+        </div>
+        <div id="topbar-nav" class="navbar-menu">
+
+            <div class="text-eu-subtext-text">
+                <a href="https://docs.ted.europa.eu">TED Developer Docs</a>
+            </div>
+            <div class="text-eu-subtext-label">
+                <a href="https://docs.ted.europa.eu">Documentation for TED developers and eSenders</a>
+            </div>
+            <div class="navbar-end">
+                <div class="navbar-item search">
+                    <input id="search-input" type="text" placeholder="Search docs">
+                </div>
+            </div>
+        </div>
+    </nav>
+</div>
+<div class="body">
+<div class="nav-container" data-component="ESPD-EDM" data-version="5.0.0">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">ESPD EDM</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">Home</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>ESPD Demo Site</strong></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="https://docs.ted.europa.eu/espd-demo/">Open the Demo Site</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../demo.html">About the Demo Site</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Introduction</strong></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../what-is-espd.html">What is the ESPD?</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../procurement-process.html">The Procurement Process</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../request-response-concepts.html">Request and Response Concepts</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../actors-and-roles.html">Actors and Roles</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../legal-framework.html">Legal Framework</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../glossary.html">Glossary</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Releases</strong></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../release_notes.html">Release Notes</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../migration-breaking-changes.html">Migration and Breaking Changes</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../previous-versions-downloads.html">Previous Versions and Downloads</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Business Guide</strong></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../business/for-buyers.html">For Buyers</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../business/for-economic-operators.html">For Economic Operators</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../business/espd-parts.html">ESPD Parts</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../business/lots-overview.html">Lots in Public Procurement</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../business/using-espd-service.html">Using the ESPD Service</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Technical Guide</strong></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="getting-started.html">Getting Started</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="document-model-ubl.html">Document Model (UBL)</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="espd-request.html">ESPD Request</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="espd-response.html">ESPD Response</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="lots-management.html">Lots Management</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="common-concepts.html">Common Concepts</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Criteria</strong></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="how-criteria-work.html">How Criteria Work</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="criterion-data-model-json.html">Criterion Data Model (JSON)</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="reference-data.html">Criteria Reference Data</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="exclusion-grounds.html">Exclusion Grounds</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="selection-criteria.html">Selection Criteria</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="validation-conformance.html">Validation and Conformance</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="1">
+    <a class="nav-link" href="distribution-tooling.html">Distribution and Tooling</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Implementation Reference Model</strong></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="request-reference-model.html">Request Reference Model</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="response-reference-model.html">Response Reference Model</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="criteria-catalogue.html">Criteria Catalogue</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="conceptual-model.html">Conceptual Model</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="code-lists.html">Code Lists</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="business-rules.html">Business Rules</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Further Information</strong></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="standards-specifications.html">Standards and Specifications</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="related-systems.html">Related Systems</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="repositories-downloads.html">Repositories and Downloads</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Open User Community Documents</strong></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../espd-wgm/index.html">Open User Community Meetings</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../espd-wgm/monthly.html">Regular Meetings</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../espd-wgm/annual.html">Annual Seminars</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+      <div class="context">
+          <span class="title">ESPD EDM</span>
+          <span class="version">5.0.0-rc</span>
+      </div>
+  <ul class="components">
+      <li class="component">
+        <a class="title" href="../../../eforms/latest/index.html">eForms SDK</a>
+        <ul class="versions">
+            <li class="version">
+              <a href="../../../eforms/2.0/index.html">2.0.0-alpha</a>
+            </li>
+            <li class="version is-latest">
+              <a href="../../../eforms/latest/index.html">1.16</a>
+            </li>
+            <li class="version">
+              <a href="../../../eforms/1.15/index.html">1.15</a>
+            </li>
+            <li class="version">
+              <a href="../../../eforms/1.14/index.html">1.14</a>
+            </li>
+            <li class="version">
+              <a href="../../../eforms/1.13/index.html">1.13</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../EPO/latest/index.html">eProcurement Ontology</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../EPO/latest/index.html">5.2.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/5.1/index.html">5.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/5/index.html">5.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/4.2/index.html">4.2.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/4.1/index.html">4.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/4/index.html">4.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/3.1/index.html">3.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/3.0.1/index.html">3.0.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/2.0.1/index.html">2.0.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/2.0.0/index.html">2.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/1.0.0/index.html">1.0.0</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component is-current">
+        <a class="title" href="../../latest/index.html">ESPD EDM</a>
+        <ul class="versions">
+            <li class="version is-current">
+              <a href="../index.html">5.0.0-rc</a>
+            </li>
+            <li class="version is-latest">
+              <a href="../../latest/index.html">4.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../4.0.0/index.html">4.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../3.3.0/index.html">3.3.0</a>
+            </li>
+            <li class="version">
+              <a href="../../3.2.0/index.html">3.2.0</a>
+            </li>
+            <li class="version">
+              <a href="../../3.1.0/index.html">3.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../3.0.1/index.html">3.0.1</a>
+            </li>
+            <li class="version">
+              <a href="../../2.1.1/index.html">2.1.1</a>
+            </li>
+            <li class="version">
+              <a href="../../2.0.2/index.html">2.0.2</a>
+            </li>
+            <li class="version">
+              <a href="../../1.0.2/index.html">1.0.2</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../M2O/latest/index.html">Model2Owl Documentation</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../M2O/latest/index.html">3.1.0</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../api/latest/index.html">TED API</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../api/latest/index.html">3.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../api/2.0/index.html">2.0</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../ODS/latest/index.html">TED Open Data</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../ODS/latest/index.html">1.0</a>
+            </li>
+        </ul>
+      </li>
+  </ul>
+</div>    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../../../home/index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">ESPD EDM</a></li>
+    <li><a href="distribution-tooling.html">Distribution and Tooling</a></li>
+  </ul>
+</nav>
+<div class="page-versions">
+  <button class="version-menu-toggle" title="Show other versions of page">5.0.0-rc</button>
+  <div class="version-menu">
+    <a class="version is-current" href="distribution-tooling.html">5.0.0-rc</a>
+    <a class="version is-missing" href="../../latest/index.html">4.1.0</a>
+    <a class="version is-missing" href="../../4.0.0/index.html">4.0.0</a>
+    <a class="version is-missing" href="../../3.3.0/index.html">3.3.0</a>
+    <a class="version is-missing" href="../../3.2.0/index.html">3.2.0</a>
+    <a class="version is-missing" href="../../3.1.0/index.html">3.1.0</a>
+    <a class="version is-missing" href="../../3.0.1/index.html">3.0.1</a>
+    <a class="version is-missing" href="../../2.1.1/index.html">2.1.1</a>
+    <a class="version is-missing" href="../../2.0.2/index.html">2.0.2</a>
+    <a class="version is-missing" href="../../1.0.2/index.html">1.0.2</a>
+  </div>
+</div>
+</div>
+  <div class="content">
+    <aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+    <article class="doc">
+<h1 class="page">Distribution and Tooling</h1>
+<div class="sect1">
+<h2 id="_distribution_package"><a class="anchor" href="#_distribution_package"></a>Distribution Package</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The ESPD-EDM distribution package is available at <a href="https://github.com/OP-TED/ESPD-EDM">OP-TED/ESPD-EDM on GitHub</a>.</p>
+</div>
+<div class="sect2">
+<h3 id="_repository_structure"><a class="anchor" href="#_repository_structure"></a>Repository Structure</h3>
+<div class="paragraph">
+<p>The <strong>main</strong> branch contains the latest released version, with each release marked by a version tag. A development branch (named after the target version) is branched from <code>main</code> when work on a new patch, minor, or major release begins, and is merged back on release.</p>
+</div>
+<div class="paragraph">
+<p>The repository has the following folder structure:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Folder</th>
+<th class="tableblock halign-left valign-top">Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>codelists/</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Code list files in Genericode (<code>.gc</code>) format + <code>codelists.json</code> metadata reference. Used in conjunction with the UBL XML structure and the ESPD-EDM to generate and validate ESPD documents.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>criterion/</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Criterion structure definition. The file <code>espd-edm.json</code> contains the data structure of all ESPD-EDM Exclusion Grounds and Selection Criteria in JSON format.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>schemas/</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">OASIS UBL 2.4 distribution package:<br>
+- <code>common/</code>: common elements and structures.<br>
+- <code>maindoc/</code>: XSD schemas for the ESPD Request and Response.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>validation/</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ESPD-EDM validation files (Schematron and XSL). Created following the procedure in the <a href="https://github.com/OP-TED/espd-validation-schematron">ESPD Validation Schematron repository</a>.<br>
+Sub-folders:<br>
+- <code>common/cva/</code>: CVA file for code lists<br>
+- <code>common/sch/</code>: Schematron files for common validation<br>
+- <code>ESPDRequest/sch/</code>: Schematron for ESPD Request<br>
+- <code>ESPDRequest/xsl/</code>: Compiled XSL for ESPD Request<br>
+- <code>ESPDResponse/sch/</code>: Schematron for ESPD Response<br>
+- <code>ESPDResponse/xsl/</code>: Compiled XSL for ESPD Response</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+The <code>conceptual-model</code> folder and <code>ubl-2.3</code> folder from previous versions have been removed. The UBL 2.4 schema is now in the <code>schemas</code> folder. The Conceptual Model is accessible via the documentation site.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_criterion_data_model_json"><a class="anchor" href="#_criterion_data_model_json"></a>Criterion Data Model (JSON)</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Starting with ESPD-EDM v5.0.0, the canonical source for criterion definitions is the JSON file <code>espd-edm.json</code>, replacing the deprecated Excel-based <code>ESPD-criterion.xlsx</code> workflow.</p>
+</div>
+<div class="sect2">
+<h3 id="_location"><a class="anchor" href="#_location"></a>Location</h3>
+<div class="paragraph">
+<p>The criterion data is at <code>criterion/espd-edm.json</code> in the <a href="https://github.com/OP-TED/ESPD-EDM" target="_blank" rel="noopener">OP-TED/ESPD-EDM</a> repository. For the full field-level documentation, see <a href="criterion-data-model-json.html" class="xref page">Criterion Data Model (JSON)</a>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_what_it_contains"><a class="anchor" href="#_what_it_contains"></a>What it contains</h3>
+<div class="paragraph">
+<p>The <code>espd-edm.json</code> file defines:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>All Exclusion Ground criteria (with their UUIDs, type codes, names, descriptions)</p>
+</li>
+<li>
+<p>All Selection Criteria (same structure)</p>
+</li>
+<li>
+<p>The property group tree for each criterion (QUESTION_GROUP, REQUIREMENT_GROUP, QUESTION_SUBGROUP, etc.)</p>
+</li>
+<li>
+<p>Individual properties (QUESTION, REQUIREMENT, CAPTION) with their expected data types</p>
+</li>
+<li>
+<p>UUIDs harmonised with eCertis</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_json_schema"><a class="anchor" href="#_json_schema"></a>JSON Schema</h3>
+<div class="paragraph">
+<p>A JSON schema file is provided alongside <code>espd-edm.json</code> to validate exports from Enterprise Architect and ensure structural consistency.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_migration_from_excel"><a class="anchor" href="#_migration_from_excel"></a>Migration from Excel</h3>
+<div class="paragraph">
+<p>In previous versions, criterion structures were maintained in <code>ESPD-criterion.xlsx</code> (one tab per criterion). In v5.0.0:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The Excel file is deprecated (it may still exist for reference but is not the source of truth)</p>
+</li>
+<li>
+<p>All tooling should consume <code>espd-edm.json</code> instead</p>
+</li>
+<li>
+<p>An ESPD service builds the ESPD Request and Response UBL XML from the <code>espd-edm.json</code> criterion data</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>For detailed documentation of the JSON format, field semantics, and traversal patterns, see <a href="criterion-data-model-json.html" class="xref page">Criterion Data Model (JSON)</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_tooling_pipeline"><a class="anchor" href="#_tooling_pipeline"></a>Tooling Pipeline</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_model_to_json_generation"><a class="anchor" href="#_model_to_json_generation"></a>Model to JSON generation</h3>
+<div class="paragraph">
+<p>From ESPD-EDM v5.0.0, the criterion artefacts follow a Model-Driven Architecture: <code>espd-edm.json</code> and the code list <code>.gc</code> files are generated by the ESPD Team from the ESPD Conceptual Model, maintained as an Enterprise Architect project in the <a href="https://github.com/OP-TED/espd-conceptual-model" target="_blank" rel="noopener">espd-conceptual-model</a> repository.</p>
+</div>
+<div class="paragraph">
+<p><strong>Pipeline outline:</strong></p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Maintain criterion definitions in the ESPD Conceptual Model (Enterprise Architect)</p>
+</li>
+<li>
+<p>Extract the criterion tree from the model and generate the canonical JSON</p>
+</li>
+<li>
+<p>Validate the output against the JSON schema</p>
+</li>
+<li>
+<p>Commit the resulting <code>espd-edm.json</code> to the <code>ESPD-EDM/criterion/</code> folder</p>
+</li>
+</ol>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Only the ESPD Team runs this generation step. Implementers consume the published output (<code>espd-edm.json</code> in the distribution package) — they do not need to run the generation pipeline themselves.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>For more on the model and its generation pipeline, see <a href="conceptual-model.html" class="xref page">ESPD Conceptual Model</a>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_validation_schematron_pipeline"><a class="anchor" href="#_validation_schematron_pipeline"></a>Validation Schematron Pipeline</h3>
+<div class="paragraph">
+<p>The ESPD validation artefacts (Schematron rules compiled to XSL) are produced in the <a href="https://github.com/OP-TED/espd-validation-schematron">espd-validation-schematron</a> repository.</p>
+</div>
+<div class="paragraph">
+<p><strong>Pipeline steps:</strong></p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Clone the <code>espd-validation-schematron</code> repository</p>
+</li>
+<li>
+<p>Copy external data from <code>ESPD-EDM</code> into the schematron repository:</p>
+<div class="ulist">
+<ul>
+<li>
+<p><code>codelists/</code> (the genericode <code>.gc</code> files) &#8594; the schematron repository&#8217;s code list input</p>
+</li>
+<li>
+<p><code>criterion/espd-edm.json</code> &#8594; criterion input</p>
+</li>
+<li>
+<p><code>schemas/</code> (UBL XSD run-time schemas) &#8594; <code>common/xsdrt/</code></p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Run the batch script in the repository root (Windows) to:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Transform Schematron (<code>.sch</code>) files into XSLT (<code>.xsl</code>) validators</p>
+</li>
+<li>
+<p>Validate code lists against CVA rules</p>
+</li>
+<li>
+<p>Produce validation reports in the <code>logs/</code> folder</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>The resulting XSL files are copied back to <code>ESPD-EDM/validation/</code> for distribution</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p><strong>Prerequisites:</strong> a Java runtime (minimum Java 8; Java 17 or 21 LTS recommended) and a Git client.</p>
+</div>
+<div class="paragraph">
+<p><strong>Output:</strong> XSL files for Request validation (<code>ESPDRequest/xsl/</code>), Response validation (<code>ESPDResponse/xsl/</code>), and common validation (<code>common/</code>).</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+From ESPD-EDM v5.0.0 the code list <code>.gc</code> files live directly in <code>codelists/</code> and the UBL run-time schemas live under <code>schemas/</code>. The separate <code>gc/</code> code list folder and the <code>ubl-2.3</code> / <code>ubl-2.4</code> folders used in earlier versions are no longer used.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_integration_guidance"><a class="anchor" href="#_integration_guidance"></a>Integration Guidance</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_consuming_the_distribution_package"><a class="anchor" href="#_consuming_the_distribution_package"></a>Consuming the Distribution Package</h3>
+<div class="paragraph">
+<p>Implementers building an ESPD Service should:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Download the distribution package</strong> from the <a href="https://github.com/OP-TED/ESPD-EDM/releases">ESPD-EDM GitHub Releases</a> page (or clone the repository at the appropriate version tag).</p>
+</li>
+<li>
+<p><strong>Parse <code>criterion/espd-edm.json</code></strong> to build the criterion catalogue for your service — render forms, generate XML criterion sections, and map property data types.</p>
+</li>
+<li>
+<p><strong>Reference <code>codelists/</code></strong> for all code list values used in ESPD documents (genericode <code>.gc</code> files). The <code>codelists.json</code> metadata file provides code list identifiers, versions, and agency information.</p>
+</li>
+<li>
+<p><strong>Use <code>schemas/maindoc/</code></strong> for XSD validation of generated ESPD Request and Response XML instances.</p>
+</li>
+<li>
+<p><strong>Apply <code>validation/</code> XSL files</strong> for Schematron-based business rule validation (either locally or via the <a href="https://www.itb.ec.europa.eu/espd/upload">Interoperability Testbed</a>).</p>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_validation_options"><a class="anchor" href="#_validation_options"></a>Validation Options</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Option</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Online (Testbed)</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Upload ESPD XML instances to the <a href="https://www.itb.ec.europa.eu/espd/upload">Interoperability Testbed</a> for validation. No local setup needed.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Local (Saxon)</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use the <a href="http://saxon.sourceforge.net/">Saxon XSLT Processor</a> (or equivalent) to execute the XSL validation files against your XML instances locally. Requires Java.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Integrated</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Embed the XSL validation step in your service pipeline — apply the Request or Response XSL to each generated document before publishing/submitting.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_release_notes"><a class="anchor" href="#_release_notes"></a>Release Notes</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Release notes for each release are available on <a href="https://github.com/OP-TED/ESPD-EDM/releases">GitHub Releases</a>. The distribution package for each release is attached to the corresponding release and the source code is tagged in the GitHub repository.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_issues_and_community"><a class="anchor" href="#_issues_and_community"></a>Issues and Community</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The <a href="https://github.com/OP-TED/ESPD-EDM/issues">Issues tab</a> on GitHub contains all questions and issues submitted to the ESPD Team by the Open User Community:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Document requests</p>
+</li>
+<li>
+<p>Clarification on the distribution package or implementation issues</p>
+</li>
+<li>
+<p>Feature requests proposing changes to the model</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The ESPD Team also raises issues to inform the community of decisions and to open discussion for topics that cannot wait for a monthly meeting.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_further_information"><a class="anchor" href="#_further_information"></a>Further information</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>For code list details, see <a href="code-lists.html" class="xref page">Code Lists</a>.</p>
+</li>
+<li>
+<p>For validation details, see <a href="common-concepts.html" class="xref page">Common Concepts</a>.</p>
+</li>
+<li>
+<p>For the complete Schematron rules catalogue, see <a href="business-rules.html" class="xref page">Business Rules</a>.</p>
+</li>
+</ul>
+</div>
+<hr>
+<div class="paragraph">
+<p>Any comments on the documentation?</p>
+</div>
+<div class="paragraph">
+<p><a href="https://github.com/OP-TED/espd-docs/issues/new/choose">Click here to let us know</a></p>
+</div>
+</div>
+</div>
+</article>
+    <div id="widgetContainer">
+      <article class="widget">
+<div class="widget-title">
+    <p>Access other sites in the TED family</p>
+  </div>
+  <div class="links">
+    <a href="https://enotices2.ted.europa.eu/" target="_blank">eNotices2</a>
+    <a href="https://developer.ted.europa.eu/" target="_blank">TED Developer Portal</a>
+    <a href="https://ted.europa.eu/" target="_blank">TED Website</a>
+  </div>
+</article>
+    </div>
+  </div>
+</main>
+
+<script>
+  // Get the current URL
+  var url = window.location.href;
+
+  // Check if the URL ends with 'home/index.html'
+  if (!url.endsWith('/home/index.html')) {
+    // If it doesn't, hide the widget
+    document.getElementById('widgetContainer').style.display = 'none';
+  }
+</script></div>
+<script src="../../../_/js/site.js"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script src="../../../_/js/vendor/docsearch-2.6.3.js"></script>
+<script src="../../../_/js/vendor/search-algolia.js" id="search-script" data-api-key="7bd6f4bbe2cb3188cd99f1625cb00f75" data-api-id="BE8MR7O2G7" data-index-name="ted-docs-idx"></script>
+<!-- Cookie Consent Kit -->
+  <script type="application/json">
+    {
+      "utility" : "cck",
+      "url": {
+        "en": "https://ted.europa.eu/en/cookie-choice",
+        "fr": "https://ted.europa.eu/fr/cookie-choice"
+      },
+      "appendix": {
+        "en": "We use cookies to improve your experience and analyze our traffic.",
+        "fr": "Nous utilisons des cookies pour améliorer votre expérience et analyser notre trafic."
+      },
+      "target": true
+    }
+    </script>
+    
+  <!-- Cookie Consent Kit -->
+  <script>
+    window.addEventListener("cck_all_accepted", function () {
+      var consentAccepted = {consents: {analytics: {status: 1}}};
+      ppms.cm.api('setComplianceSettings', consentAccepted, function (new_consent) { });
+    });
+    window.addEventListener("cck_technical_accepted", function () {
+      var consentRejected = {consents: {analytics: {status: 0}}};
+      ppms.cm.api('setComplianceSettings', consentRejected, function (new_consent) { });
+    });
+  </script>
+<div class="footer">
+    <div class="three-columns">
+
+        <div class="col-md-12 col-lg-4">
+            <div class="ls-footer-logo-DD"><a href="https://docs.ted.europa.eu/home/index.html"><img
+                        alt="TED Developer Docs" class="ls-op" src="../../../_/img/ted-logo-footer2.png"
+                        height="48" /></a></div>
+            <span class="ted-footer__title ted-footer__title--main"></span>
+            <div class="ted-footer__rich-text">
+                <p>This website is managed by:
+                    <u>
+                        <a href="https://op.europa.eu/en/home" target="_blank">Publications Office of the European
+                            Union</a>
+                    </u>
+                </p>
+
+            </div>
+        </div>
+
+        <div class="col-md-12 col-lg-4">
+
+            <h3 class="ted-footer__title">Need Help?</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/en/help-page">Help</a></li>
+                <li class="li-footer"><a href="https://ted.europa.eu/en/contact">Contact the TED Helpdesk</a></li>
+            </ul>
+
+            <h3 class="ted-footer__title">Follow us</h3>
+            <ul class="ul-footer">
+                <li class="li-footer">
+                    <a href="https://x.com/EUPublications"> <img src="../../../_/img/twitter.svg"
+                            class="icon-footer" /><span>X/Twitter</span></a>
+                    <a href="https://www.youtube.com/playlist?list=PLT5rARDev_rkQdFimoHlpv2Och1H0uBLs"><img
+                            src="../../../_/img/youtube.svg" class="icon-footer-2nd" /><span>YouTube</span></a>
+                </li>
+            </ul>
+
+            <h3 class="ted-footer__title">Legal</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/en/legal-notice" target="_blank">Legal Notice</a>
+                </li>
+                <li class="li-footer"><a href="https://ted.europa.eu/en/cookie-choice" target="_blank">Cookies</a>
+                </li>
+                <li class="li-footer"><a
+                        href="https://ted.europa.eu/en/accessibility"
+                        target="_blank">Accessibility</a>
+                </li>
+            </ul>
+
+        </div>
+
+        <div class="col-md-12 col-lg-4">
+
+            <h3 class="ted-footer__title">About us</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/">About TED</a></li>
+            </ul>
+
+            <h3 class="ted-footer__title">Other services</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/TED/main/HomePage.do">EU tenders</a></li>
+                <li class="li-footer"><a href="https://data.europa.eu/en">European data</a></li>
+                <li class="li-footer"><a href="https://op.europa.eu/en/web/eu-vocabularies">EU vocabularies</a></li>
+                <li class="li-footer"><a href="https://cordis.europa.eu/">EU research results</a></li>
+                <li class="li-footer"><a href="https://op.europa.eu/en/web/who-is-who">EU Whoiswho</a></li>
+                <li class="li-footer"><a href="https://op.europa.eu/en/web/librarians-corner">EU publications</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="three-columns">
+        <div class="col-md-12 col-lg-4">
+            <!--<h2 class="sr-only" id="section-title-op">Publications Office of the European Union</h2> -->
+
+            <div class="ls-footer-logo"><a aria-labelledby="section-title-op" href="/"><img alt="European Union"
+                        class="ls-op" /></a></div>
+            <span class="ted-footer__title ted-footer__title--main"></span>
+           
+            <div class="ted-footer__rich-text">
+                <p class="byline-footer">Discover more on <a class="ls-underline" href="https://europa.eu/en/home"><span
+                            style="word-break: keep-all; white-space: nowrap; text-decoration: underline!important">europa.eu</span></a>
+                </p>
+
+            </div>
+        </div>
+        <div class="col-md-12 col-lg-4">
+            <h3 class="ted-footer__title">Contact the EU</h3>
+
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="tel:0080067891011">Call us 00 800 6 7 8 9 10 11</a></li>
+                <li class="li-footer"><a href="https://european-union.europa.eu/contact-eu/call-us_en">Use other
+                        Telephone options</a></li>
+                <li class="li-footer"><a href="https://european-union.europa.eu/contact-eu/write-us_en">Write to us via
+                        our contact forms</a></li>
+                <li class="li-footer"><a href="https://european-union.europa.eu/contact-eu/meet-us_en">Meet us at one of
+                        the EU centres</a></li>
+
+            </ul>
+
+        </div>
+        <div class="col-md-12 col-lg-4">
+             <h3 class="ted-footer__title">Social Media</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a
+                        href="https://european-union.europa.eu/contact-eu/social-media-channels_en#/search"><i
+                            aria-hidden="true" class="gs-icon-twitter"></i>Search of EU social media channels</a></li>
+
+            </ul>
+            <h3 class="ted-footer__title">EU institutions and bodies</h3>
+
+            <ul class="ul-footer">
+                <li class="li-footer institutions"><a href="https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies/search-all-eu-institutions-and-bodies_en">Search all EU institutions and bodies</a></li>
+               
+            </ul>
+        </div>
+    </div>
+</div>  </body>
+</html>

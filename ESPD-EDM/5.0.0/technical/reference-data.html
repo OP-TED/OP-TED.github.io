@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Criteria Reference Data :: TED Developer Docs</title>
+    <meta name="generator" content="Antora 3.1.7">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+    <link rel="stylesheet" href="../../../_/css/custom.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/docsearch-2.6.3.css">
+        <link rel="apple-touch-icon" sizes="180x180" href="../../../_/img/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../../_/img/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../../_/img/icons/favicon-16x16.png">
+    <link rel="mask-icon" href="../../../_/img/icons/safari-pinned-tab.svg" color="#5bbad5">
+    <link rel="shortcut icon" href="../../../_/img/icons/favicon.ico">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="msapplication-config" content="../../../_/img/icons/browserconfig.xml">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="stylesheet" href="../../../_/css/custom.css">
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <meta content="IE=edge" http-equiv="X-UA-Compatible" />
+<meta name="google-site-verification" content="google8bce9cd167a02a39.html" />
+<script>var uiRootPath = '../../../_'</script>
+<script defer src="https://webtools.europa.eu/load.js" type="text/javascript"></script>  </head>
+  <body class="article">
+ <!-- Piwik PRO Tracking Code -->
+ <!-- followed the istructions bellow -->
+<!-- citnet.tech.ec.europa.eu/CITnet/jira/secure/attachment/3485014/OP_PiwikPRO_TED-docs-installation-CCK-web-analytics_v1.txt -->
+  <script type="text/javascript">
+    (function (window, document, dataLayerName, id) {
+      window[dataLayerName] = window[dataLayerName] || [], window[dataLayerName].push({start: (new Date).getTime(), event: "stg.start"});
+      var scripts = document.getElementsByTagName('script')[0], tags = document.createElement('script');
+      function stgCreateCookie(a, b, c) {var d = ""; if (c) {var e = new Date; e.setTime(e.getTime() + 24 * c * 60 * 60 * 1e3), d = "; expires=" + e.toUTCString(); f = "; SameSite=Strict"} document.cookie = a + "=" + b + d + f + "; path=/"}
+      var isStgDebug = (window.location.href.match("stg_debug") || document.cookie.match("stg_debug")) && !window.location.href.match("stg_disable_debug"); stgCreateCookie("stg_debug", isStgDebug ? 1 : "", isStgDebug ? 14 : -1);
+      var qP = []; dataLayerName !== "dataLayer" && qP.push("data_layer_name=" + dataLayerName), isStgDebug && qP.push("stg_debug"); var qPString = qP.length > 0 ? ("?" + qP.join("&")) : "";
+      tags.async = !0, tags.src = "https://analytics.webanalytics.op.europa.eu/containers/" + id + ".js" + qPString, scripts.parentNode.insertBefore(tags, scripts);
+      !function (a, n, i) {a[n] = a[n] || {}; for (var c = 0; c < i.length; c++)!function (i) {a[n][i] = a[n][i] || {}, a[n][i].api = a[n][i].api || function () {var a = [].slice.call(arguments, 0); "string" == typeof a[0] && window[dataLayerName].push({event: n + "." + i + ":" + a[0], parameters: [].slice.call(arguments, 1)})}}(i[c])}(window, "ppms", ["tm", "cm"]);
+    })(window, document, 'dataLayer', '363c8269-fce7-42d6-88eb-0abc9e22ea96');
+  </script><script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js" crossorigin="anonymous"></script>
+<script defer src="https://europa.eu/webtools/load.js?globan=1110" type="text/javascript"></script>
+<div class="eu-flag">
+    <nav class="navbar-scrollable">
+        <div class="navbar-brand">
+
+            <div class="eu-emblem" style="display: inline-block;">
+                <!-- flag and logo-->
+                <a href="https://european-union.europa.eu/index_en" target="_blank">
+                    <div class="eu-emblem-std-en"><span></span>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+        <div class="sep-frame">
+            <div class="rect-grey"></div>
+        </div>
+    </nav>
+
+</div>
+
+<div class="eu-tenders">
+    <nav class="navbar">
+        <div class="text-eu-tenders">
+            <a href="https://ted.europa.eu/en/" target="_blank">EU tenders</a>
+        </div>
+        <div id="topbar-nav" class="navbar-menu">
+
+            <div class="text-eu-subtext-text">
+                <a href="https://docs.ted.europa.eu">TED Developer Docs</a>
+            </div>
+            <div class="text-eu-subtext-label">
+                <a href="https://docs.ted.europa.eu">Documentation for TED developers and eSenders</a>
+            </div>
+            <div class="navbar-end">
+                <div class="navbar-item search">
+                    <input id="search-input" type="text" placeholder="Search docs">
+                </div>
+            </div>
+        </div>
+    </nav>
+</div>
+<div class="body">
+<div class="nav-container" data-component="ESPD-EDM" data-version="5.0.0">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">ESPD EDM</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">Home</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>ESPD Demo Site</strong></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="https://docs.ted.europa.eu/espd-demo/">Open the Demo Site</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../demo.html">About the Demo Site</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Introduction</strong></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../what-is-espd.html">What is the ESPD?</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../procurement-process.html">The Procurement Process</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../request-response-concepts.html">Request and Response Concepts</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../actors-and-roles.html">Actors and Roles</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../legal-framework.html">Legal Framework</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../glossary.html">Glossary</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Releases</strong></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../release_notes.html">Release Notes</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../migration-breaking-changes.html">Migration and Breaking Changes</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../previous-versions-downloads.html">Previous Versions and Downloads</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Business Guide</strong></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../business/for-buyers.html">For Buyers</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../business/for-economic-operators.html">For Economic Operators</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../business/espd-parts.html">ESPD Parts</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../business/lots-overview.html">Lots in Public Procurement</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../business/using-espd-service.html">Using the ESPD Service</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Technical Guide</strong></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="getting-started.html">Getting Started</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="document-model-ubl.html">Document Model (UBL)</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="espd-request.html">ESPD Request</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="espd-response.html">ESPD Response</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="lots-management.html">Lots Management</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="common-concepts.html">Common Concepts</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Criteria</strong></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="how-criteria-work.html">How Criteria Work</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="criterion-data-model-json.html">Criterion Data Model (JSON)</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="1">
+    <a class="nav-link" href="reference-data.html">Criteria Reference Data</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="exclusion-grounds.html">Exclusion Grounds</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="selection-criteria.html">Selection Criteria</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="validation-conformance.html">Validation and Conformance</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="distribution-tooling.html">Distribution and Tooling</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Implementation Reference Model</strong></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="request-reference-model.html">Request Reference Model</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="response-reference-model.html">Response Reference Model</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="criteria-catalogue.html">Criteria Catalogue</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="conceptual-model.html">Conceptual Model</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="code-lists.html">Code Lists</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="business-rules.html">Business Rules</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Further Information</strong></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="standards-specifications.html">Standards and Specifications</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="related-systems.html">Related Systems</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="repositories-downloads.html">Repositories and Downloads</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text"><span class="separated"><strong>Open User Community Documents</strong></span></span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../espd-wgm/index.html">Open User Community Meetings</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../espd-wgm/monthly.html">Regular Meetings</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../espd-wgm/annual.html">Annual Seminars</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+      <div class="context">
+          <span class="title">ESPD EDM</span>
+          <span class="version">5.0.0-rc</span>
+      </div>
+  <ul class="components">
+      <li class="component">
+        <a class="title" href="../../../eforms/latest/index.html">eForms SDK</a>
+        <ul class="versions">
+            <li class="version">
+              <a href="../../../eforms/2.0/index.html">2.0.0-alpha</a>
+            </li>
+            <li class="version is-latest">
+              <a href="../../../eforms/latest/index.html">1.16</a>
+            </li>
+            <li class="version">
+              <a href="../../../eforms/1.15/index.html">1.15</a>
+            </li>
+            <li class="version">
+              <a href="../../../eforms/1.14/index.html">1.14</a>
+            </li>
+            <li class="version">
+              <a href="../../../eforms/1.13/index.html">1.13</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../EPO/latest/index.html">eProcurement Ontology</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../EPO/latest/index.html">5.2.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/5.1/index.html">5.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/5/index.html">5.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/4.2/index.html">4.2.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/4.1/index.html">4.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/4/index.html">4.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/3.1/index.html">3.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/3.0.1/index.html">3.0.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/2.0.1/index.html">2.0.1</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/2.0.0/index.html">2.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../EPO/1.0.0/index.html">1.0.0</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component is-current">
+        <a class="title" href="../../latest/index.html">ESPD EDM</a>
+        <ul class="versions">
+            <li class="version is-current">
+              <a href="../index.html">5.0.0-rc</a>
+            </li>
+            <li class="version is-latest">
+              <a href="../../latest/index.html">4.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../4.0.0/index.html">4.0.0</a>
+            </li>
+            <li class="version">
+              <a href="../../3.3.0/index.html">3.3.0</a>
+            </li>
+            <li class="version">
+              <a href="../../3.2.0/index.html">3.2.0</a>
+            </li>
+            <li class="version">
+              <a href="../../3.1.0/index.html">3.1.0</a>
+            </li>
+            <li class="version">
+              <a href="../../3.0.1/index.html">3.0.1</a>
+            </li>
+            <li class="version">
+              <a href="../../2.1.1/index.html">2.1.1</a>
+            </li>
+            <li class="version">
+              <a href="../../2.0.2/index.html">2.0.2</a>
+            </li>
+            <li class="version">
+              <a href="../../1.0.2/index.html">1.0.2</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../M2O/latest/index.html">Model2Owl Documentation</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../M2O/latest/index.html">3.1.0</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../api/latest/index.html">TED API</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../api/latest/index.html">3.0</a>
+            </li>
+            <li class="version">
+              <a href="../../../api/2.0/index.html">2.0</a>
+            </li>
+        </ul>
+      </li>
+      <li class="component">
+        <a class="title" href="../../../ODS/latest/index.html">TED Open Data</a>
+        <ul class="versions">
+            <li class="version is-latest">
+              <a href="../../../ODS/latest/index.html">1.0</a>
+            </li>
+        </ul>
+      </li>
+  </ul>
+</div>    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../../../home/index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">ESPD EDM</a></li>
+    <li><a href="reference-data.html">Criteria Reference Data</a></li>
+  </ul>
+</nav>
+<div class="page-versions">
+  <button class="version-menu-toggle" title="Show other versions of page">5.0.0-rc</button>
+  <div class="version-menu">
+    <a class="version is-current" href="reference-data.html">5.0.0-rc</a>
+    <a class="version is-missing" href="../../latest/index.html">4.1.0</a>
+    <a class="version is-missing" href="../../4.0.0/index.html">4.0.0</a>
+    <a class="version is-missing" href="../../3.3.0/index.html">3.3.0</a>
+    <a class="version is-missing" href="../../3.2.0/index.html">3.2.0</a>
+    <a class="version is-missing" href="../../3.1.0/index.html">3.1.0</a>
+    <a class="version is-missing" href="../../3.0.1/index.html">3.0.1</a>
+    <a class="version is-missing" href="../../2.1.1/index.html">2.1.1</a>
+    <a class="version is-missing" href="../../2.0.2/index.html">2.0.2</a>
+    <a class="version is-missing" href="../../1.0.2/index.html">1.0.2</a>
+  </div>
+</div>
+</div>
+  <div class="content">
+    <aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+    <article class="doc">
+<h1 class="page">Criteria Reference Data</h1>
+<div class="sect1">
+<h2 id="_criteria_reference_data"><a class="anchor" href="#_criteria_reference_data"></a>Criteria Reference Data</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This page documents the code lists that are specific to ESPD criteria — defining criterion types, property behaviours, response data types, and GUI controls. These code lists are integral to the criterion data model and are consumed alongside the <code>espd-edm.json</code> criterion definitions.</p>
+</div>
+<div class="paragraph">
+<p>For the complete catalogue of all ESPD code lists (including document-level, party, and procurement code lists), see <a href="code-lists.html" class="xref page">Code Lists</a>.</p>
+</div>
+<div class="sect2">
+<h3 id="_overview"><a class="anchor" href="#_overview"></a>Overview</h3>
+<div class="paragraph">
+<p>The criteria-related code lists serve three purposes:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Classify criteria</strong> — identify whether a criterion is an exclusion ground or a selection criterion.</p>
+</li>
+<li>
+<p><strong>Define the criterion tree structure</strong> — specify element types (criterion, group, property) and group behaviour (conditional logic).</p>
+</li>
+<li>
+<p><strong>Control response data</strong> — determine what type of answer the economic operator must provide.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>All code lists are distributed as Genericode (<code>.gc</code>) files in the <a href="https://github.com/OP-TED/ESPD-EDM/tree/v5.0.0/codelists">codelists</a> folder of the distribution package.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_criterion_classification_code_lists"><a class="anchor" href="#_criterion_classification_code_lists"></a>Criterion Classification Code Lists</h3>
+<div class="paragraph">
+<p>These code lists classify the criteria used in the ESPD.</p>
+</div>
+<div class="sect3">
+<h4 id="_exclusionground"><a class="anchor" href="#_exclusionground"></a>ExclusionGround</h4>
+<div class="paragraph">
+<p>Identifies the type of exclusion ground. Values are drawn from the EU Vocabularies authority table for exclusion grounds.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Property</th>
+<th class="tableblock halign-left valign-top">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Source</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">EU Vocabularies (<code>at-voc:exclusion-ground</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">File</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/OP-TED/ESPD-EDM/tree/v5.0.0/codelists/ExclusionGround.gc">ExclusionGround.gc</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Used in</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cac:TenderingCriterion/cbc:CriterionTypeCode</code> (ESPD Request)</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Used to categorise exclusion criteria by the specific ground they address (e.g. participation in a criminal organisation, corruption, fraud, terrorist offences, money laundering, child labour, payment of taxes, payment of social security contributions, breaching of obligations in the fields of environmental, social and labour law, bankruptcy, etc.).</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+In ESPD-EDM v5.0.0, this code list replaces the former single <code>Criterion</code> code list (which combined exclusion and selection codes). See <a href="../migration-breaking-changes.html" class="xref page">Migration and Breaking Changes</a>.
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_selectioncriterion"><a class="anchor" href="#_selectioncriterion"></a>SelectionCriterion</h4>
+<div class="paragraph">
+<p>Identifies the type of selection criterion. Values are drawn from the EU Vocabularies authority table for selection criteria.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Property</th>
+<th class="tableblock halign-left valign-top">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Source</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">EU Vocabularies (<code>at-voc:selection-criterion</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">File</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/OP-TED/ESPD-EDM/tree/v5.0.0/codelists/SelectionCriterion.gc">SelectionCriterion.gc</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Used in</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cac:TenderingCriterion/cbc:CriterionTypeCode</code> (ESPD Request)</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Categorises selection criteria by type: suitability to pursue the professional activity (<code>slc-suit</code>), economic and financial standing (<code>slc-stand</code>), technical and professional ability (<code>slc-abil</code>), quality assurance schemes and environmental management standards (<code>slc-sche</code>), and ability to secure information, processes and deliveries (<code>slc-sec</code>).</p>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_criterion_structure_code_lists"><a class="anchor" href="#_criterion_structure_code_lists"></a>Criterion Structure Code Lists</h3>
+<div class="paragraph">
+<p>These code lists define the internal structure of the criterion tree.</p>
+</div>
+<div class="sect3">
+<h4 id="_criterionelementtype"><a class="anchor" href="#_criterionelementtype"></a>CriterionElementType</h4>
+<div class="paragraph">
+<p>Defines the type of each element in the criterion property tree.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Property</th>
+<th class="tableblock halign-left valign-top">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Source</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ESPD-EDM</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">File</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/OP-TED/ESPD-EDM/tree/v5.0.0/codelists/CriterionElementType.gc">CriterionElementType.gc</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Used in</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cac:TenderingCriterionProperty/cbc:TypeCode</code></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Code</th>
+<th class="tableblock halign-left valign-top">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CRITERION</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Top-level criterion element.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SUBCRITERION</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A descendant criterion that specialises a criterion (e.g. a national sub-criterion).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LEGISLATION</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A reference to the legislation related to the criterion.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ADDITIONAL_DESCRIPTION_LINE</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">An extra line of criterion description. (Not used in the current model.)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>REQUIREMENT_GROUP</code> / <code>QUESTION_GROUP</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A first-level group of properties.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>REQUIREMENT_SUBGROUP</code> / <code>QUESTION_SUBGROUP</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A subsidiary (nested) group of properties. Its conditional behaviour is governed by the group&#8217;s <code>PropertyGroupTypeCode</code> (see <a href="#_propertygrouptype">PropertyGroupType</a>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>REQUIREMENT</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A value set by the buyer in the ESPD Request (e.g. a threshold amount). No response is expected from the economic operator.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>QUESTION</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A property that requires an answer from the economic operator in the ESPD Response. The expected data type is defined by <code>ValueDataTypeCode</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CAPTION</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A label or heading — purely informational, no data value. When used, <code>ValueDataTypeCode</code> must be <code>NONE</code>.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<code>CriterionElementType</code> is the single code list covering every structural element of the criterion tree (criterion, sub-criterion, legislation, groups, sub-groups, and the property types). In the UBL XML it is applied to <code>cac:TenderingCriterionProperty/cbc:TypeCode</code>; the group/criterion/legislation distinctions correspond to the respective UBL elements (<code>cac:TenderingCriterionPropertyGroup</code>, <code>cac:SubTenderingCriterion</code>, <code>cac:Legislation</code>).
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_propertygrouptype"><a class="anchor" href="#_propertygrouptype"></a>PropertyGroupType</h4>
+<div class="paragraph">
+<p>Controls the conditional display/processing logic for groups within a criterion.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Property</th>
+<th class="tableblock halign-left valign-top">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Source</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ESPD-EDM</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">File</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/OP-TED/ESPD-EDM/tree/v5.0.0/codelists/PropertyGroupType.gc">PropertyGroupType.gc</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Used in</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cac:TenderingCriterionPropertyGroup/cbc:PropertyGroupTypeCode</code> and <code>cac:SubsidiaryTenderingCriterionPropertyGroup/cbc:PropertyGroupTypeCode</code></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Code</th>
+<th class="tableblock halign-left valign-top">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ON*</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The group is always displayed/processed, regardless of the parent answer.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ONTRUE</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The group is displayed/processed only when the parent INDICATOR question is answered <code>true</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ONFALSE</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The group is displayed/processed only when the parent INDICATOR question is answered <code>false</code>.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>This is the mechanism that drives the conditional criterion forms — e.g. showing "Please explain" fields only when the economic operator answers "Yes" to an exclusion ground.</p>
+</div>
+<div class="paragraph">
+<p>For a detailed explanation of the conditional logic, see <a href="how-criteria-work.html" class="xref page">How Criteria Work</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_response_data_type_code_lists"><a class="anchor" href="#_response_data_type_code_lists"></a>Response Data Type Code Lists</h3>
+<div class="sect3">
+<h4 id="_responsedatatype"><a class="anchor" href="#_responsedatatype"></a>ResponseDataType</h4>
+<div class="paragraph">
+<p>Defines the type of data expected in the economic operator&#8217;s response to a QUESTION property.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Property</th>
+<th class="tableblock halign-left valign-top">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Source</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ESPD-EDM</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">File</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/OP-TED/ESPD-EDM/tree/v5.0.0/codelists/ResponseDataType.gc">ResponseDataType.gc</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Used in</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cac:TenderingCriterionProperty/cbc:ValueDataTypeCode</code></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Code</th>
+<th class="tableblock halign-left valign-top">Description</th>
+<th class="tableblock halign-left valign-top">Response element</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>INDICATOR</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Boolean true/false answer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cbc:ResponseIndicator</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DESCRIPTION</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Free-text description</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cbc:Description</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>AMOUNT</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Monetary amount with currency</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cbc:ResponseAmount</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>QUANTITY</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Numeric quantity with optional unit</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cbc:ResponseQuantity</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>QUANTITY_INTEGER</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Integer quantity (e.g. number of years)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cbc:ResponseQuantity</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>QUANTITY_YEAR</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Year value</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cbc:ResponseQuantity</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PERCENTAGE</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Percentage value</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cbc:ResponseNumeric</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PERIOD</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Date range (start–end)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cac:ApplicablePeriod</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CODE</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Code value from a specific code list</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cbc:ResponseCode</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CODE_COUNTRY</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Country code</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cbc:ResponseCode</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CODE_BOOLEAN</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Boolean expressed as a code (used with GUI-control criteria)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cbc:ResponseCode</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>IDENTIFIER</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Identifier value</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cbc:ResponseID</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ECONOMIC_OPERATOR_IDENTIFIER</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reference to an economic operator</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cbc:ResponseID</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LOT_IDENTIFIER</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reference to a procurement lot</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cbc:ResponseID</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>QUAL_IDENTIFIER</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reference to a qualification</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cbc:ResponseID</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>URL</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Web address</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cbc:ResponseURI</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DATE</code> / <code>TIME</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Date or time value</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cbc:ResponseDate</code> / <code>cbc:ResponseTime</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>EVIDENCE_IDENTIFIER</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reference to evidence</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cac:EvidenceSupplied</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>NONE</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No data expected (used with CAPTION and REQUIREMENT elements)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>(none)</em></p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+The <code>ResponseDataType</code> code list also defines the buyer-side expected-value and bound variants used in the ESPD Request — <code>MINIMUM_AMOUNT</code>, <code>MAXIMUM_AMOUNT</code>, <code>MINIMUM_VALUE_NUMERIC</code>, <code>MAXIMUM_VALUE_NUMERIC</code>, <code>MINIMUM_QUANTITY</code> (with <code>_INTEGER</code> / <code>_YEAR</code> variants), <code>CERTIFICATION_LEVEL_DESCRIPTION</code>, <code>TRANSLATION_TYPE_CODE</code> and <code>COPY_QUALITY_TYPE_CODE</code> — beyond the response types listed above. Always resolve the authoritative set against the genericode file.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>For response mapping guidance, see <a href="criterion-data-model-json.html#_data_type_values" class="xref page">Data type values</a> in the Criterion Data Model page.</p>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_gui_control_code_lists"><a class="anchor" href="#_gui_control_code_lists"></a>GUI Control Code Lists</h3>
+<div class="sect3">
+<h4 id="_booleanguicontroltype"><a class="anchor" href="#_booleanguicontroltype"></a>BooleanGUIControlType</h4>
+<div class="paragraph">
+<p>Provides additional GUI rendering hints for special criterion forms.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Property</th>
+<th class="tableblock halign-left valign-top">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Source</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ESPD-EDM</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">File</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/OP-TED/ESPD-EDM/tree/v5.0.0/codelists/BooleanGUIControlType.gc">BooleanGUIControlType.gc</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Used in</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cbc:ExpectedCode</code> (within REQUIREMENT properties of the special "Other economic or financial requirements" criterion)</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Code</th>
+<th class="tableblock halign-left valign-top">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RADIO_BUTTON_TRUE</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Render as a radio button representing the <code>true</code> option.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RADIO_BUTTON_FALSE</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Render as a radio button representing the <code>false</code> option.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RADIO_BUTTON_UNSELECTED</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Render as a radio button with no option selected.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CHECK_BOX_TRUE</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Render as a checked check box (<code>true</code>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CHECK_BOX_FALSE</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Render as an unchecked check box representing the <code>false</code> option.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CHECK_BOX_UNCHECKED</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Render as a check box in the unselected state.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>These codes instruct the ESPD Service to display radio buttons (or check boxes) to toggle between ONTRUE/ONFALSE subgroups within the special financial requirements criterion (<code>finan-requ</code>). See <a href="how-criteria-work.html" class="xref page">How Criteria Work</a> for the full explanation.</p>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_maintenance_lifecycle"><a class="anchor" href="#_maintenance_lifecycle"></a>Maintenance lifecycle</h3>
+<div class="paragraph">
+<p>Criteria code lists follow two maintenance paths:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 33.3333%;">
+<col style="width: 50.0001%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Code list</th>
+<th class="tableblock halign-left valign-top">Maintainer</th>
+<th class="tableblock halign-left valign-top">Update cycle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ExclusionGround</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">EU Vocabularies</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Updated when EU legislation changes (e.g. new exclusion grounds added by amending directives). ESPD-EDM adopts new versions via <code>listVersionID</code> updates.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SelectionCriterion</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">EU Vocabularies</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Same as ExclusionGround.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">CriterionElementType</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ESPD-EDM team</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Updated per ESPD-EDM release when new element types are needed. Stable across minor versions.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PropertyGroupType</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ESPD-EDM team</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Stable — changes only if new conditional logic patterns are introduced.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ResponseDataType</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ESPD-EDM team</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Updated per release when new response types are needed (for example the granular quantity and minimum/maximum bound variants in v5.0.0).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">BooleanGUIControlType</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ESPD-EDM team</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Stable — specific to the financial requirements criterion.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_relationship_to_espd_edm_json"><a class="anchor" href="#_relationship_to_espd_edm_json"></a>Relationship to espd-edm.json</h3>
+<div class="paragraph">
+<p>The criterion definitions in <a href="https://github.com/OP-TED/ESPD-EDM/tree/v5.0.0/criterion/espd-edm.json">espd-edm.json</a> carry values drawn from these code lists. The mapping between the JSON fields, the code lists, and the resulting UBL XML elements is:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"><code>espd-edm.json</code> field</th>
+<th class="tableblock halign-left valign-top">Code list</th>
+<th class="tableblock halign-left valign-top">UBL XML element</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>code</code> on a criterion</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ExclusionGround / SelectionCriterion</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cac:TenderingCriterion/cbc:CriterionTypeCode</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>type</code> on each node</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">CriterionElementType</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cac:TenderingCriterionProperty/cbc:TypeCode</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>code</code> on each group (<code>ON*</code>/<code>ONTRUE</code>/<code>ONFALSE</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PropertyGroupType</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>…PropertyGroup/cbc:PropertyGroupTypeCode</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>propertydatatype</code> on each property</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ResponseDataType</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cac:TenderingCriterionProperty/cbc:ValueDataTypeCode</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>When building an ESPD Service, implementers should load both the JSON criterion data and the Genericode files to resolve code values to their display labels and descriptions. See <a href="criterion-data-model-json.html" class="xref page">Criterion Data Model (JSON)</a> for traversal guidance.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_further_information"><a class="anchor" href="#_further_information"></a>Further information</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="code-lists.html" class="xref page">Code Lists</a> — complete catalogue of all ESPD code lists</p>
+</li>
+<li>
+<p><a href="criterion-data-model-json.html" class="xref page">Criterion Data Model (JSON)</a> — the JSON criterion file format and consumption guidance</p>
+</li>
+<li>
+<p><a href="how-criteria-work.html" class="xref page">How Criteria Work</a> — criterion tree structure and conditional logic</p>
+</li>
+<li>
+<p><a href="criteria-catalogue.html" class="xref page">Criteria Catalogue</a> — UBL element reference for criterion components</p>
+</li>
+</ul>
+</div>
+<hr>
+<div class="paragraph">
+<p>Any comments on the documentation?</p>
+</div>
+<div class="paragraph">
+<p><a href="https://github.com/OP-TED/espd-docs/issues/new/choose">Click here to let us know</a></p>
+</div>
+</div>
+</div>
+</div>
+</article>
+    <div id="widgetContainer">
+      <article class="widget">
+<div class="widget-title">
+    <p>Access other sites in the TED family</p>
+  </div>
+  <div class="links">
+    <a href="https://enotices2.ted.europa.eu/" target="_blank">eNotices2</a>
+    <a href="https://developer.ted.europa.eu/" target="_blank">TED Developer Portal</a>
+    <a href="https://ted.europa.eu/" target="_blank">TED Website</a>
+  </div>
+</article>
+    </div>
+  </div>
+</main>
+
+<script>
+  // Get the current URL
+  var url = window.location.href;
+
+  // Check if the URL ends with 'home/index.html'
+  if (!url.endsWith('/home/index.html')) {
+    // If it doesn't, hide the widget
+    document.getElementById('widgetContainer').style.display = 'none';
+  }
+</script></div>
+<script src="../../../_/js/site.js"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script src="../../../_/js/vendor/docsearch-2.6.3.js"></script>
+<script src="../../../_/js/vendor/search-algolia.js" id="search-script" data-api-key="7bd6f4bbe2cb3188cd99f1625cb00f75" data-api-id="BE8MR7O2G7" data-index-name="ted-docs-idx"></script>
+<!-- Cookie Consent Kit -->
+  <script type="application/json">
+    {
+      "utility" : "cck",
+      "url": {
+        "en": "https://ted.europa.eu/en/cookie-choice",
+        "fr": "https://ted.europa.eu/fr/cookie-choice"
+      },
+      "appendix": {
+        "en": "We use cookies to improve your experience and analyze our traffic.",
+        "fr": "Nous utilisons des cookies pour améliorer votre expérience et analyser notre trafic."
+      },
+      "target": true
+    }
+    </script>
+    
+  <!-- Cookie Consent Kit -->
+  <script>
+    window.addEventListener("cck_all_accepted", function () {
+      var consentAccepted = {consents: {analytics: {status: 1}}};
+      ppms.cm.api('setComplianceSettings', consentAccepted, function (new_consent) { });
+    });
+    window.addEventListener("cck_technical_accepted", function () {
+      var consentRejected = {consents: {analytics: {status: 0}}};
+      ppms.cm.api('setComplianceSettings', consentRejected, function (new_consent) { });
+    });
+  </script>
+<div class="footer">
+    <div class="three-columns">
+
+        <div class="col-md-12 col-lg-4">
+            <div class="ls-footer-logo-DD"><a href="https://docs.ted.europa.eu/home/index.html"><img
+                        alt="TED Developer Docs" class="ls-op" src="../../../_/img/ted-logo-footer2.png"
+                        height="48" /></a></div>
+            <span class="ted-footer__title ted-footer__title--main"></span>
+            <div class="ted-footer__rich-text">
+                <p>This website is managed by:
+                    <u>
+                        <a href="https://op.europa.eu/en/home" target="_blank">Publications Office of the European
+                            Union</a>
+                    </u>
+                </p>
+
+            </div>
+        </div>
+
+        <div class="col-md-12 col-lg-4">
+
+            <h3 class="ted-footer__title">Need Help?</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/en/help-page">Help</a></li>
+                <li class="li-footer"><a href="https://ted.europa.eu/en/contact">Contact the TED Helpdesk</a></li>
+            </ul>
+
+            <h3 class="ted-footer__title">Follow us</h3>
+            <ul class="ul-footer">
+                <li class="li-footer">
+                    <a href="https://x.com/EUPublications"> <img src="../../../_/img/twitter.svg"
+                            class="icon-footer" /><span>X/Twitter</span></a>
+                    <a href="https://www.youtube.com/playlist?list=PLT5rARDev_rkQdFimoHlpv2Och1H0uBLs"><img
+                            src="../../../_/img/youtube.svg" class="icon-footer-2nd" /><span>YouTube</span></a>
+                </li>
+            </ul>
+
+            <h3 class="ted-footer__title">Legal</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/en/legal-notice" target="_blank">Legal Notice</a>
+                </li>
+                <li class="li-footer"><a href="https://ted.europa.eu/en/cookie-choice" target="_blank">Cookies</a>
+                </li>
+                <li class="li-footer"><a
+                        href="https://ted.europa.eu/en/accessibility"
+                        target="_blank">Accessibility</a>
+                </li>
+            </ul>
+
+        </div>
+
+        <div class="col-md-12 col-lg-4">
+
+            <h3 class="ted-footer__title">About us</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/">About TED</a></li>
+            </ul>
+
+            <h3 class="ted-footer__title">Other services</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="https://ted.europa.eu/TED/main/HomePage.do">EU tenders</a></li>
+                <li class="li-footer"><a href="https://data.europa.eu/en">European data</a></li>
+                <li class="li-footer"><a href="https://op.europa.eu/en/web/eu-vocabularies">EU vocabularies</a></li>
+                <li class="li-footer"><a href="https://cordis.europa.eu/">EU research results</a></li>
+                <li class="li-footer"><a href="https://op.europa.eu/en/web/who-is-who">EU Whoiswho</a></li>
+                <li class="li-footer"><a href="https://op.europa.eu/en/web/librarians-corner">EU publications</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="three-columns">
+        <div class="col-md-12 col-lg-4">
+            <!--<h2 class="sr-only" id="section-title-op">Publications Office of the European Union</h2> -->
+
+            <div class="ls-footer-logo"><a aria-labelledby="section-title-op" href="/"><img alt="European Union"
+                        class="ls-op" /></a></div>
+            <span class="ted-footer__title ted-footer__title--main"></span>
+           
+            <div class="ted-footer__rich-text">
+                <p class="byline-footer">Discover more on <a class="ls-underline" href="https://europa.eu/en/home"><span
+                            style="word-break: keep-all; white-space: nowrap; text-decoration: underline!important">europa.eu</span></a>
+                </p>
+
+            </div>
+        </div>
+        <div class="col-md-12 col-lg-4">
+            <h3 class="ted-footer__title">Contact the EU</h3>
+
+            <ul class="ul-footer">
+                <li class="li-footer"><a href="tel:0080067891011">Call us 00 800 6 7 8 9 10 11</a></li>
+                <li class="li-footer"><a href="https://european-union.europa.eu/contact-eu/call-us_en">Use other
+                        Telephone options</a></li>
+                <li class="li-footer"><a href="https://european-union.europa.eu/contact-eu/write-us_en">Write to us via
+                        our contact forms</a></li>
+                <li class="li-footer"><a href="https://european-union.europa.eu/contact-eu/meet-us_en">Meet us at one of
+                        the EU centres</a></li>
+
+            </ul>
+
+        </div>
+        <div class="col-md-12 col-lg-4">
+             <h3 class="ted-footer__title">Social Media</h3>
+            <ul class="ul-footer">
+                <li class="li-footer"><a
+                        href="https://european-union.europa.eu/contact-eu/social-media-channels_en#/search"><i
+                            aria-hidden="true" class="gs-icon-twitter"></i>Search of EU social media channels</a></li>
+
+            </ul>
+            <h3 class="ted-footer__title">EU institutions and bodies</h3>
+
+            <ul class="ul-footer">
+                <li class="li-footer institutions"><a href="https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies/search-all-eu-institutions-and-bodies_en">Search all EU institutions and bodies</a></li>
+               
+            </ul>
+        </div>
+    </div>
+</div>  </body>
+</html>
