@@ -680,7 +680,7 @@ and hyperlinks. White space between and inside the fragments stays. This page de
 <h2 id="tpl-text"><a class="anchor" href="#tpl-text"></a>Text</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>EFX displays text in a template as you write it.</p>
+<p>A template displays its text as you write it.</p>
 </div>
 <div class="listingblock">
 <div class="title">Syntax</div>
@@ -884,12 +884,12 @@ displays the notice, which displays the characters that they stand for.</p>
 </div>
 <div class="paragraph">
 <p>An escape sequence is a backslash followed by one of the characters listed above. The template translator does not
-interpret escape sequences: it passes them on as written, backslash included. The only exception is <code>\:</code>, which
-stands for a colon that is text, and which EFX displays as <code>:</code> (see
-<a href="template-lines.html#tpl-caption" class="xref page">Caption</a>). Escape sequences exist so that you
-can write a backslash in template text. The sequence <code>\n</code> is a line break (see
-<a href="#tpl-line-break">Line break</a>), and a backslash at the end of a line
-of the file joins the next line (see
+interpret escape sequences: it passes them on as written, backslash included. The only exception is <code>\:</code>, which stands
+for a colon that is text, and which the template displays as <code>:</code> (see
+<a href="template-lines.html#tpl-caption" class="xref page">Caption</a>). Escape sequences exist so that you can
+write a backslash in template text. The sequence <code>\n</code> is a line break (see
+<a href="#tpl-line-break">Line break</a>), and a backslash at the end of a line of
+the file joins the next line (see
 <a href="template-lines.html#tpl-line-terminator-and-line-joining" class="xref page">Line terminator and line joining</a>).</p>
 </div>
 <div class="paragraph">
@@ -971,7 +971,7 @@ Character references and escape sequences are new in EFX-2.
 </dl>
 </div>
 <div class="paragraph">
-<p>EFX displays a line break as a new line inside the content of the same template line. The content after it has the
+<p>A line break starts a new line inside the content of the same template line. The content after it has the
 same context and belongs to the same template block. EFX ignores spaces and tabs before and after <code>\n</code>. Several line
 breaks in a row display empty lines.</p>
 </div>
@@ -1039,7 +1039,7 @@ $value</pre>
 </div>
 <div class="paragraph">
 <p>EFX evaluates the expression with the context of the template line, once for each occurrence that the context
-matches. The expression can return a single value or a sequence. EFX displays all the values of a sequence.</p>
+matches. The expression can return a single value or a sequence. The block displays all the values of a sequence.</p>
 </div>
 <div class="paragraph">
 <p><strong>Formatting.</strong> Without a format option, EFX formats the value according to its type:</p>
@@ -1065,7 +1065,7 @@ between two date-times appear as a fraction of a day: 1 day and 21 hours appears
 as 1 day.</p>
 </li>
 <li>
-<p>Any other value, such as a text or a code, appears as it is.</p>
+<p>Any other value, such as a text value or a code, appears as it is.</p>
 </li>
 </ul>
 </div>
@@ -1142,7 +1142,7 @@ are text: <code>$values</code> displays the value followed by <code>s</code>.</p
 It cannot follow <code>short</code>, <code>medium</code> or <code>long</code>.</p>
 </li>
 <li>
-<p>EFX displays a unit only with a single value. So you can display the values of a repeatable amount, measure or
+<p>A unit is displayed only with a single value. So you can display the values of a repeatable amount, measure or
 duration field, or a sequence of durations, only with <code>no-unit</code>. From <code>ND-Root</code>, <code>${BT-13-Duration}</code> is an error,
 and <code>${BT-13-Duration|no-unit}</code> is accepted.</p>
 </li>
@@ -1174,7 +1174,7 @@ block or a hyperlink. Inside an expression, refer to the field by its identifier
 </div>
 </div>
 <div class="paragraph">
-<p>A single value and a sequence. EFX displays all the texts.</p>
+<p>A single value and a sequence. The block displays all the text values.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -1239,8 +1239,8 @@ followed by the label of the unit.</p>
 <h2 id="tpl-label-block"><a class="anchor" href="#tpl-label-block"></a>Label block</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>A label block displays a label: a text from the translations of the SDK, in the language in which the notice is
-displayed. You use labels for the names of fields, for headings and for other texts that must appear in several
+<p>A label block displays a label: wording from the translations of the SDK, in the language in which the notice is
+displayed. You use labels for the names of fields, for headings and for any other wording that must appear in several
 languages.</p>
 </div>
 <div class="listingblock">
@@ -1294,7 +1294,7 @@ returns it. An asset is a part of the SDK that labels describe, such as a field 
 lower-case letters and digits, such as <code>main-activity.gen-pub</code>;</p>
 </li>
 <li>
-<p>an expression block that returns a text or a sequence of texts.</p>
+<p>an expression block that returns a text value or a sequence of text values.</p>
 </li>
 </ul>
 </div>
@@ -1305,12 +1305,12 @@ lower-case letters and digits, such as <code>main-activity.gen-pub</code>;</p>
 </dd>
 <dt class="hdlist1">&lt;label-identifier-expression&gt;</dt>
 <dd>
-<p>an expression that returns a complete label identifier, as one text.</p>
+<p>an expression that returns a complete label identifier, as one text value.</p>
 </dd>
 <dt class="hdlist1">&lt;label-type-expression&gt;, &lt;asset-type-expression&gt;</dt>
 <dd>
 <p>an expression that returns a label type or an asset type, as one
-text. What an expression block written first gives depends on what follows it:</p>
+text value. What an expression block written first gives depends on what follows it:</p>
 <div class="ulist">
 <ul>
 <li>
@@ -1335,7 +1335,7 @@ text. What an expression block written first gives depends on what follows it:</
 <p><strong>Label identifiers.</strong> Each label has an identifier in three parts: <code>&lt;asset-type&gt;|&lt;label-type&gt;|&lt;asset-id&gt;</code>, for
 example <code>field|name|BT-00-Text</code>. The application that displays the notice looks up the identifier in the
 translations of the SDK, in the display language, and displays the text that it finds. You find the labels that
-exist, and their texts in each language, in the <code>translations</code> folder of the SDK (see
+exist, and their wording in each language, in the <code>translations</code> folder of the SDK (see
 <a href="../../../translations/index.html" class="xref page">Procurement labels and translations</a>).</p>
 </div>
 <div class="paragraph">
@@ -1391,7 +1391,7 @@ exist, and their texts in each language, in the <code>translations</code> folder
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>auxiliary</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">other texts used in view templates, such as headings</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">other wording used in view templates, such as headings</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>rule</code></p></td>
@@ -1444,7 +1444,7 @@ computed label identifier.</p>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>text</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">a text (for example the text of an auxiliary label or of a rule)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">wording (for example the wording of an auxiliary label or of a rule)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>template</code></p></td>
@@ -1462,7 +1462,8 @@ computed label identifier.</p>
 </table>
 <div class="paragraph">
 <p><strong>Standard form.</strong> <code>#{&lt;asset-type&gt;|&lt;label-type&gt;|&lt;asset-id&gt;}</code> gives the three parts of the identifier. When
-<code>&lt;asset-id&gt;</code> is an expression block that returns a sequence of texts, EFX displays one label for each different text.</p>
+<code>&lt;asset-id&gt;</code> is an expression block that returns a sequence of text values, the label block displays one label for each
+different text value.</p>
 </div>
 <div class="paragraph">
 <p><strong>Computed label identifier.</strong> <code>#{${&lt;label-identifier-expression&gt;}}</code> computes the complete identifier, for example
@@ -1491,8 +1492,8 @@ or, for a tailored codelist, the codelist from which it comes. <code>&lt;code&gt
 </ul>
 </div>
 <div class="paragraph">
-<p>When the field has several values, EFX displays one label for each different value. <code>#value</code> displays the indirect
-label of the field declared as the context of the template line.</p>
+<p>When the field has several values, the label block displays one label for each different value. <code>#value</code> displays the
+indirect label of the field declared as the context of the template line.</p>
 </div>
 <div class="paragraph">
 <p><strong>Pluraliser.</strong> A pluraliser, <code>;${&lt;quantity&gt;}</code> before the closing brace, gives a number to the application that
@@ -1527,7 +1528,8 @@ identifier, written directly.</p>
 template. <code>#value</code> requires a field as context.</p>
 </li>
 <li>
-<p>The computed label identifier, and the asset type and label type given by expression blocks, must be single texts.</p>
+<p>The computed label identifier, and the asset type and label type given by expression blocks, must be single text
+values.</p>
 </li>
 <li>
 <p>The pluraliser must return a single number. <code>#value</code> has no pluraliser.</p>
@@ -1708,7 +1710,7 @@ of the displayed notice, such as <code>'#notice-information'</code>.</p>
 </div>
 </div>
 <div class="paragraph">
-<p>EFX displays the address, as a link to itself.</p>
+<p>The template line displays the address, as a link to itself.</p>
 </div>
 <div class="listingblock">
 <div class="content">

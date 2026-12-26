@@ -670,8 +670,9 @@
 <div id="preamble">
 <div class="sectionbody">
 <div class="paragraph">
-<p>An expression reads the data of the notice through references. A field reference gives the value of a field, a node
-reference points to a group of fields, and an attribute reference gives an attribute of a field. A reference is read
+<p>An expression reads the data of the notice through references. A field reference gives the value or values of a
+field, a node reference points to one or more occurrences of a node, and an attribute reference gives an attribute of
+one or more occurrences of a field. A reference is read
 from the context, unless it starts with a slash or follows a context override (<code>::</code>). A predicate after a reference
 keeps only the occurrences that meet a condition, and an index selects one occurrence (see
 <a href="sequences.html#expr-index" class="xref page">Index</a>). Properties, which you write after a colon,
@@ -709,27 +710,28 @@ publication. This page also describes references to codelists and to variables.<
 <dd>
 <p>optional. The position of the one occurrence to select (see
 <a href="sequences.html#expr-index" class="xref page">Index</a>). Predicates and an index can follow each
-other.</p>
+other, and each can appear more than once.</p>
 </dd>
 </dl>
 </div>
 <div class="paragraph">
 <p>A field reference is read from the context: EFX finds the occurrences of the field from there, and reads the value of
 each. A reference can also start from the root of the notice (see <a href="#expr-absolute-reference">Absolute reference</a>) or from the occurrence
-that a context variable holds (see <a href="#expr-context-override">Context override (<code>::</code>)</a>).</p>
+that a context variable holds (see <a href="#expr-context-override">Context override (<code>::</code>)</a>). When a reference gives several values, they come in
+the order in which they appear in the notice (document order).</p>
 </div>
 <div class="paragraph">
 <p>The value has the EFX data type that corresponds to the type of the field (see
 <a href="../foundations/data-types.html#type-field-types-and-their-efx-data-types" class="xref page">Field types and their EFX data types</a>).
-EFX converts the content of the field to that type: a number field gives a number, a date field gives a date, and so
-on. For a text, EFX removes the spaces at the start and end, and replaces each run of spaces, tabs or line breaks
+EFX converts the content of the field to that type: a number field gives a number, a date field gives a date, and so on.
+For a text value, EFX removes the spaces at the start and end, and replaces each run of spaces, tabs or line breaks
 inside it with a single space. To read the content exactly as it is written in the notice, use the
 <a href="#expr-raw-value">raw value</a>.</p>
 </div>
 <div class="paragraph">
 <p>Whether a field reference gives a single value (scalar) or a sequence depends on where you write it. It gives a
 sequence when the field can occur more than once from the context: because the field itself is repeatable, because it
-is a multilingual text, or because there is a repeatable node between the context and the field (see
+is multilingual, or because there is a repeatable node between the context and the field (see
 <a href="../foundations/notice-data.html#data-repeatability" class="xref page">Repeatability</a>). When the context is the
 field itself, a reference to that field gives the value of the current occurrence.</p>
 </div>
@@ -800,8 +802,8 @@ reference gives a sequence, and <code>count</code> counts its values.</p>
 <td class="content">
 EFX-1 also accepted references with an XPath axis, such as <code>preceding::BT-…</code>, and references to a field of another
 notice, written <code>notice(…)/BT-…</code>. EFX-2 does not. In EFX-1 templates, a multilingual field was displayed in the
-preferred language automatically. In EFX-2, the reference gives the texts in all languages, and the template selects
-one, for example with <a href="#expr-preferred-language-property"><code>:preferredLanguageText</code></a>.
+preferred language automatically. In EFX-2, the reference gives the text values in all languages, and the template
+selects one, for example with <a href="#expr-preferred-language-property"><code>:preferredLanguageText</code></a>.
 </td>
 </tr>
 </table>
@@ -839,7 +841,8 @@ one, for example with <a href="#expr-preferred-language-property"><code>:preferr
 <dt class="hdlist1">&lt;position&gt;</dt>
 <dd>
 <p>optional. The position of the one occurrence to select (see
-<a href="sequences.html#expr-index" class="xref page">Index</a>).</p>
+<a href="sequences.html#expr-index" class="xref page">Index</a>). Predicates and an index can follow each
+other, and each can appear more than once. The occurrences come in document order.</p>
 </dd>
 </dl>
 </div>
@@ -941,7 +944,7 @@ EFX-1 accepted only field and attribute references in presence conditions, and c
 <div class="sectionbody">
 <div class="paragraph">
 <p>An attribute reference reads an XML attribute of a field, such as the codelist name of a code or the language of a
-multilingual text.</p>
+multilingual field.</p>
 </div>
 <div class="listingblock">
 <div class="title">Syntax</div>
@@ -964,9 +967,9 @@ directly after <code>@</code>, without a space.</p>
 </dl>
 </div>
 <div class="paragraph">
-<p>EFX reads the attribute on each occurrence that the field reference gives. Its value is always a text. To calculate
-with it, convert it first, for example with <code>number(…)</code>. The reference gives a single value or a sequence by the same
-rules as the field reference before it.</p>
+<p>EFX reads the attribute on each occurrence that the field reference gives. Its value is always a text value. To
+calculate with it, convert it first, for example with <code>number(…)</code>. The reference gives a single value or a sequence by
+the same rules as the field reference before it.</p>
 </div>
 <div class="paragraph">
 <p>The SDK defines some attributes as fields of their own (see
@@ -998,7 +1001,7 @@ a field for it.</p>
 </div>
 </div>
 <div class="paragraph">
-<p>The language of each text of a multilingual field is an attribute, so there is one value for each language.</p>
+<p>The language of each text value of a multilingual field is an attribute, so there is one value for each language.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -1053,7 +1056,7 @@ the right starting point:</p>
 </div>
 <div class="paragraph">
 <p>An absolute field reference gives a single value or a sequence in the same way as the same reference from <code>ND-Root</code>:
-it gives a sequence when the field is repeatable, is a multilingual text, or is below a repeatable node.</p>
+it gives a sequence when the field is repeatable, is multilingual, or is below a repeatable node.</p>
 </div>
 <div class="paragraph">
 <p>An absolute reference cannot come after <code>::</code> in a context override. A property, such as <code>:rawValue</code>, can follow it
@@ -1129,9 +1132,10 @@ condition is true, and leaves out the others.</p>
 <div class="paragraph">
 <p>Inside the brackets, the context is the occurrence that is being tested, and the references in the condition are read
 from it. In <code>BT-13-Text[BT-13-Number &gt; 0]</code>, for example, the number is read in the same occurrence of
-<code>ND-RepeatableInSubNode</code> as the text that is being tested. A reference to the filtered field itself gives the value of the occurrence being tested. To
-read data from somewhere else, use an <a href="#expr-absolute-reference">absolute reference</a>, a variable, or a
-<a href="#expr-context-override">context override</a> with a context variable.</p>
+<code>ND-RepeatableInSubNode</code> as the text value that is being tested. A reference to the filtered field itself gives the
+value of the occurrence being tested. To read data from somewhere else, use an
+<a href="#expr-absolute-reference">absolute reference</a>, a variable, or a <a href="#expr-context-override">context override</a> with a
+context variable.</p>
 </div>
 <div class="paragraph">
 <p>A predicate does not change whether a reference gives a single value or a sequence: it only removes occurrences. A
@@ -1200,7 +1204,7 @@ as anywhere else, and you cannot compare it with <code>==</code>. Use a
 </div>
 </div>
 <div class="paragraph">
-<p>Two predicates: the texts whose number is positive and whose indicator is true.</p>
+<p>Two predicates: the text values whose number is positive and whose indicator is true.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -1480,13 +1484,13 @@ language, or the moment that it records together with its paired date or time fi
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>preferredLanguage</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">the language of the preferred text of a multilingual field (templates only)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the language of the text value chosen from a multilingual field (templates only)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#expr-preferred-language-property">Preferred language property</a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>preferredLanguageText</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">the preferred text of a multilingual field (templates only)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the text value chosen from a multilingual field (templates only)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#expr-preferred-language-property">Preferred language property</a></p></td>
 </tr>
@@ -1569,7 +1573,7 @@ these fields without naming them:</p>
 </dd>
 <dt class="hdlist1"><code>justificationDescription</code></dt>
 <dd>
-<p>the description of the justification. It is a multilingual text, so it gives one value
+<p>the description of the justification. It is a multilingual field, so it gives one value
 for each language.</p>
 </dd>
 </dl>
@@ -1666,7 +1670,7 @@ date from which the information can be published, if it gives one (see <a href="
 publication of information</a>). Each field that can be withheld belongs to a group of the codelist
 <code>undisclosed-data-group</code>, and its privacy code is the code of that group. Until the value of a withheld field is
 disclosed, the notice holds a <em>masking value</em> in its place. The SDK defines one for each data type, for example
-<code>unpublished</code> for texts and codes, <code>-1</code> for numbers and <code>1970-01-01Z</code> for dates.</p>
+<code>unpublished</code> for text values and codes, <code>-1</code> for numbers and <code>1970-01-01Z</code> for dates.</p>
 </div>
 <div class="paragraph">
 <p>The properties give the following:</p>
@@ -1787,7 +1791,8 @@ WITH ND-RepeatableNode
 </div>
 </div>
 <div class="paragraph">
-<p><code>TRUE</code> when the notice withheld the text and any text in a node with a positive number holds the masking value.</p>
+<p><code>TRUE</code> when the notice withheld the field and any of its values in a node with a positive number holds the masking
+value.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -1831,7 +1836,7 @@ Privacy properties are new in EFX-2.
 <h2 id="expr-preferred-language-property"><a class="anchor" href="#expr-preferred-language-property"></a>Preferred language property</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>The preferred language properties select one of the texts of a multilingual field, for display in a template.</p>
+<p>The preferred language properties select one of the text values of a multilingual field, for display in a template.</p>
 </div>
 <div class="listingblock">
 <div class="title">Syntax</div>
@@ -1849,11 +1854,11 @@ Privacy properties are new in EFX-2.
 </dd>
 <dt class="hdlist1"><code>preferredLanguage</code></dt>
 <dd>
-<p>the language code of the preferred text, for example <code>ENG</code>. Type text.</p>
+<p>the language code of the text value chosen, for example <code>ENG</code>. Type text.</p>
 </dd>
 <dt class="hdlist1"><code>preferredLanguageText</code></dt>
 <dd>
-<p>the preferred text itself. Type text.</p>
+<p>the text value chosen. Type text.</p>
 </dd>
 </dl>
 </div>
@@ -1898,7 +1903,8 @@ whose entries describe how the preferred language is chosen.</p>
 </td>
 <td class="content">
 EFX-1 templates displayed multilingual fields in the preferred language automatically. In EFX-2, the template chooses:
-these properties or functions select the preferred text, and the field reference alone gives all the texts.
+these properties or functions select the text value in the preferred language, and the field reference alone gives
+all the text values.
 </td>
 </tr>
 </table>
@@ -1912,7 +1918,7 @@ these properties or functions select the preferred text, and the field reference
 <h2 id="expr-raw-value"><a class="anchor" href="#expr-raw-value"></a>Raw value</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>The raw value of a field is its content exactly as written in the notice, as a text.</p>
+<p>The raw value of a field is its content exactly as written in the notice, as a text value.</p>
 </div>
 <div class="listingblock">
 <div class="title">Syntax</div>
@@ -1930,11 +1936,11 @@ these properties or functions select the preferred text, and the field reference
 </dl>
 </div>
 <div class="paragraph">
-<p>A field reference converts the content of the field to the data type of the field and, for a text, removes the extra
-spaces (see <a href="#expr-field-reference">Field reference</a>). The raw value skips this conversion: it is always a text, and it is the content
-as written, spaces included. For a number field, it is the number as written, for example <code>12.50</code>. For a duration
-field, it is the number written in the notice, without its unit. To calculate with a raw value, convert it first, for
-example with <code>number(…)</code>.</p>
+<p>A field reference converts the content of the field to the data type of the field and, for a text value, removes the
+extra spaces (see <a href="#expr-field-reference">Field reference</a>). The raw value skips this conversion: it is always a text value, and it is
+the content as written, spaces included. For a number field, it is the number as written, for example <code>12.50</code>. For a
+duration field, it is the number written in the notice, without its unit. To calculate with a raw value, convert it
+first, for example with <code>number(…)</code>.</p>
 </div>
 <div class="paragraph">
 <p>Use the raw value to check how a value is written, to compare identifiers exactly as they are written in the notice,
@@ -2111,7 +2117,7 @@ New in EFX-2.
 <h2 id="expr-codelist-reference"><a class="anchor" href="#expr-codelist-reference"></a>Codelist reference</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>A codelist reference gives all the codes of a codelist, as a sequence of texts.</p>
+<p>A codelist reference gives all the codes of a codelist, as a sequence of text values.</p>
 </div>
 <div class="listingblock">
 <div class="title">Syntax</div>
@@ -2131,7 +2137,7 @@ New in EFX-2.
 <div class="paragraph">
 <p>The codes come from the SDK when the expression is translated, so the sequence does not depend on the content of the
 notice. You mostly use a codelist reference with <code>in</code> and <code>not in</code>, to check that a code belongs to a codelist, but you
-can use it wherever a sequence of texts is expected.</p>
+can use it wherever a sequence of text values is expected.</p>
 </div>
 <div class="paragraph">
 <p>Although you write <code>[...&lt;codelist-identifier&gt;]</code> in square brackets, it is not a

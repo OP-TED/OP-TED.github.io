@@ -882,10 +882,10 @@ have predicates or another index.</p>
 </div>
 <div class="paragraph">
 <p>An index selects the value at the given position in the whole sequence: <code>BT-13-Text[at 2]</code> is the second of all the
-values of <code>BT-13-Text</code> found from the context. The result is a single value of the type of the sequence. Positions
-start at 1. When there is no value at the position, the result has no value. This happens when the position is less
-than 1, greater than the number of values, or not a whole number. A comparison with such a result is <code>FALSE</code> (see
-<a href="operators.html#expr-comparison-operators" class="xref page">Comparison operators</a>).</p>
+values of <code>BT-13-Text</code> found from the context, in document order. The result is a single value of the type of the
+sequence. Positions start at 1. When there is no value at the position, the result has no value. This happens when the
+position is less than 1, greater than the number of values, or not a whole number. A comparison with such a result is
+<code>FALSE</code> (see <a href="operators.html#expr-comparison-operators" class="xref page">Comparison operators</a>).</p>
 </div>
 <div class="paragraph">
 <p>EFX computes the position once, from the same context as the sequence, and not again for each value of the sequence.
@@ -949,6 +949,9 @@ in the fourth example. Otherwise, its last part extends to the end of the expres
 <pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">BT-13-Number[at 1] + 1</code></pre>
 </div>
 </div>
+<div class="paragraph">
+<p>The first value of <code>BT-13-Number</code>, plus 1.</p>
+</div>
 <div class="listingblock">
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">(for number:$n in BT-13-Number return $n * 2)[at 1]</code></pre>
@@ -971,7 +974,7 @@ in the fourth example. Otherwise, its last part extends to the end of the expres
 </div>
 </div>
 <div class="paragraph">
-<p>The content of the second occurrence of a repeatable field.</p>
+<p>The content of the second occurrence of a repeatable field, exactly as it is written in the notice.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -980,7 +983,7 @@ in the fourth example. Otherwise, its last part extends to the end of the expres
 </div>
 </div>
 <div class="paragraph">
-<p>In a template file: for each occurrence of <code>ND-RepeatableNode</code>, EFX displays the nested template line for the first
+<p>In a template file: for each occurrence of <code>ND-RepeatableNode</code>, the nested template line is displayed for the first
 <code>BT-23-Text</code> only.</p>
 </div>
 <div class="listingblock">
@@ -1059,7 +1062,8 @@ result of the iteration is a sequence:</p>
 <p>When the expression gives a sequence, EFX joins the sequences of all the rounds, in order, into one sequence.</p>
 </li>
 <li>
-<p>With <code>distinct</code>, EFX removes duplicate values from the result.</p>
+<p>With <code>distinct</code>, EFX first collects the values of all the rounds, and then removes the duplicates from the whole
+result. It does not remove duplicates round by round.</p>
 </li>
 </ul>
 </div>
@@ -1092,8 +1096,8 @@ before another operator, put it in parentheses.</p>
 an error.</p>
 </li>
 <li>
-<p>A variable of type <code>context</code> goes through a field or node reference only: <code>for context:$x in ['a'] return $x</code> is
-an error.</p>
+<p>The sequence of an iterator of type <code>context</code> must be a field or node reference: <code>for context:$x in ['a'] return $x</code>
+is an error.</p>
 </li>
 <li>
 <p>You cannot use an iterator variable outside its iteration. An iteration nested in another cannot declare a variable
@@ -1120,6 +1124,9 @@ with another meaning.</p>
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">for number:$n in BT-13-Number return $n * 2</code></pre>
 </div>
+</div>
+<div class="paragraph">
+<p>Each value of <code>BT-13-Number</code>, multiplied by 2.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -1151,14 +1158,18 @@ occurrence. EFX joins these sequences and removes the duplicates.</p>
 <pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">sum(for context:$n in ND-RepeatableNode return $n::BT-23-Number)</code></pre>
 </div>
 </div>
+<div class="paragraph">
+<p>The sum of the values of <code>BT-23-Number</code> in all the occurrences of <code>ND-RepeatableNode</code>.</p>
+</div>
 <div class="listingblock">
-<div class="title">From the SDK (<code>view-templates/10.efx</code>)</div>
+<div class="title">From the SDK (<code>view-templates/29.efx</code>)</div>
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">${for text:$spcode in BT-06-Lot, text:$spdesc in BT-777-Lot[BT-06-Lot == $spcode] return $spdesc}</code></pre>
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">${for text:$orgid in BT-808-Review, text:$orgname in BT-500-Organization-Company[OPT-200-Organization-Company == $orgid] return $orgname}</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>An expression block that displays, for each value of <code>BT-06-Lot</code>, the matching descriptions.</p>
+<p>An expression block that displays, for each organisation identifier in <code>BT-808-Review</code>, the name of that
+organisation.</p>
 </div>
 <div class="admonitionblock note">
 <table>
@@ -1247,6 +1258,9 @@ rule-sets (see <a href="../rules/rule-sets.html#rul-with-clause" class="xref pag
 <pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">every number:$n in BT-13-Number satisfies $n &gt; 0</code></pre>
 </div>
 </div>
+<div class="paragraph">
+<p><code>TRUE</code> when every value of <code>BT-13-Number</code> is greater than 0.</p>
+</div>
 <div class="listingblock">
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">some text:$t in BT-13-Text satisfies $t like '^[0-9]+$'</code></pre>
@@ -1267,6 +1281,9 @@ rule-sets (see <a href="../rules/rule-sets.html#rul-with-clause" class="xref pag
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">some text:$t in BT-13-Text, text:$u in BT-14-Text satisfies $t == $u</code></pre>
 </div>
+</div>
+<div class="paragraph">
+<p><code>TRUE</code> when at least one value of <code>BT-13-Text</code> is equal to a value of <code>BT-14-Text</code>.</p>
 </div>
 <div class="listingblock">
 <div class="content">

@@ -693,7 +693,8 @@ nodes that give a notice its structure, the fields that hold its data, and their
 <div class="paragraph">
 <p>An EFX expression always reads one notice, through references to its fields and nodes. Translators use the SDK
 metadata to find the data in the XML document, so expressions do not depend on the XML structure. The root of every
-notice is the node <code>ND-Root</code>, and all other nodes and all fields are below it.</p>
+notice is the node <code>ND-Root</code>, and all other nodes and all fields are below it. An element of the XML document that no
+field or node of the SDK describes cannot be named in an expression.</p>
 </div>
 <div class="paragraph">
 <p><strong>Examples</strong></p>
@@ -824,11 +825,11 @@ you use it where a place is needed:</p>
 <h2 id="data-attribute"><a class="anchor" href="#data-attribute"></a>Attribute</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>An attribute is a value attached to a field, such as the currency of an amount or the language of a text.</p>
+<p>An attribute is a value attached to a field, such as the currency of an amount or the language of a text value.</p>
 </div>
 <div class="paragraph">
 <p>In the XML document, these values are in attributes of the XML element that holds the field: an amount has its
-currency in <code>currencyID</code>, a multilingual text has its language in <code>languageID</code>, and a code has the name of its
+currency in <code>currencyID</code>, a multilingual text field has its language in <code>languageID</code>, and a code has the name of its
 codelist in <code>listName</code>. The SDK defines most of them as fields of their own, called attribute fields, which you refer
 to like any other field. The SDK field <code>BT-36-Lot-Unit</code>, for example, is the unit of the field <code>BT-36-Lot</code>.</p>
 </div>
@@ -882,11 +883,11 @@ write it</em>, its context. A reference to a field gives a sequence when:</p>
 <p>the field itself is repeatable; or</p>
 </li>
 <li>
-<p>the field is a multilingual text, which holds one text for each language of the notice; or</p>
+<p>the field is multilingual, and holds one text value for each language of the notice; or</p>
 </li>
 <li>
 <p>there is a repeatable node on the path from the context to the field. The node of the context itself does not count,
-because the context is always one occurrence of it.</p>
+because the context is always a single occurrence of that node.</p>
 </li>
 </ul>
 </div>
@@ -903,7 +904,7 @@ comparison or a calculation, such a reference is an error. You can write the exp
 <div class="ulist">
 <ul>
 <li>
-<p>write it in a context from which the field gives a single value;</p>
+<p>write it in a context from which the reference to the field gives a single value;</p>
 </li>
 <li>
 <p>select one value, with an index such as <code>[at 1]</code>;</p>
@@ -964,7 +965,7 @@ error.</p>
 </div>
 </div>
 <div class="paragraph">
-<p>A multilingual field is a sequence, with one text for each language.</p>
+<p>A multilingual field is a sequence, with one text value for each language.</p>
 </div>
 <div class="admonitionblock note">
 <table>
@@ -973,8 +974,8 @@ error.</p>
 <i class="fa icon-note" title="EFX-1"></i>
 </td>
 <td class="content">
-In EFX-1, a reference to a multilingual field gave the text in the preferred language. In EFX-2, it gives the texts
-in all languages (see <a href="data-types.html#type-text" class="xref page">Text</a>).
+In EFX-1, a reference to a multilingual field gave the text value in the preferred language. In EFX-2, it gives the text
+values in all languages (see <a href="data-types.html#type-text" class="xref page">Text</a>).
 </td>
 </tr>
 </table>
@@ -993,12 +994,12 @@ in all languages (see <a href="data-types.html#type-text" class="xref page">Text
 </div>
 <div class="paragraph">
 <p>The SDK metadata links each code field to a codelist, such as <code>country</code> or <code>main-activity</code>. The value of the field is
-one of the codes, for example <code>FRA</code>, and EFX reads it as a text. Some codelists are tailored: they contain only part of
-the codes of another codelist, for particular notice subtypes or fields.</p>
+one of the codes, for example <code>FRA</code>, and EFX reads it as a text value. Some codelists are tailored: they contain only
+part of the codes of another codelist, for particular notice subtypes or fields.</p>
 </div>
 <div class="paragraph">
-<p>A codelist reference, <code>[...name]</code>, gives all the codes of a codelist as a sequence of texts. You mostly use it to
-test whether a code belongs to a codelist. In templates, you display the label of a code with a label block (see
+<p>A codelist reference, <code>[...name]</code>, gives all the codes of a codelist as a sequence of text values. You mostly use it
+to test whether a code belongs to a codelist. In templates, you display the label of a code with a label block (see
 <a href="../templates/content.html#tpl-label-block" class="xref page">Label block</a>).</p>
 </div>
 <div class="paragraph">

@@ -670,8 +670,8 @@
 <div id="preamble">
 <div class="sectionbody">
 <div class="paragraph">
-<p>Indicator functions return an indicator, <code>TRUE</code> or <code>FALSE</code>. They negate a condition (<code>not</code>), test a text (<code>contains</code>,
-<code>starts-with</code>, <code>ends-with</code>, <code>empty</code>) or compare two sequences (<code>sequence-equal</code>).</p>
+<p>Indicator functions return an indicator, <code>TRUE</code> or <code>FALSE</code>. They negate a condition (<code>not</code>), test a text value
+(<code>contains</code>, <code>starts-with</code>, <code>ends-with</code>, <code>empty</code>) or compare two sequences (<code>sequence-equal</code>).</p>
 </div>
 <div class="paragraph">
 <p>You write many tests with operators rather than functions. See
@@ -719,7 +719,7 @@ indicator, has its entry with the conversion functions.</p>
 <div class="ulist">
 <ul>
 <li>
-<p>The argument must be an indicator. A text or a number as argument is an error.</p>
+<p>The argument must be an indicator. A text value or a number as argument is an error.</p>
 </li>
 </ul>
 </div>
@@ -750,7 +750,7 @@ indicator, has its entry with the conversion functions.</p>
 <h2 id="fn-contains"><a class="anchor" href="#fn-contains"></a>contains</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Tests whether a text contains another text.</p>
+<p>Tests whether a text value contains another text value.</p>
 </div>
 <div class="listingblock">
 <div class="title">Syntax</div>
@@ -762,18 +762,18 @@ indicator, has its entry with the conversion functions.</p>
 <dl>
 <dt class="hdlist1">&lt;text&gt;</dt>
 <dd>
-<p>text. The text to search in.</p>
+<p>text. The text value to search in.</p>
 </dd>
 <dt class="hdlist1">&lt;substring&gt;</dt>
 <dd>
-<p>text. The text to search for.</p>
+<p>text. The text value to search for.</p>
 </dd>
 </dl>
 </div>
 <div class="paragraph">
-<p>The result is <code>TRUE</code> when <code>&lt;substring&gt;</code> occurs anywhere in <code>&lt;text&gt;</code>. The comparison is exact: upper-case and
-lower-case letters are different. Every text contains the empty text, so the result is <code>TRUE</code> when <code>&lt;substring&gt;</code> is
-empty. A text without value counts as an empty text.</p>
+<p>The result is <code>TRUE</code> when <code>&lt;substring&gt;</code> occurs anywhere in <code>&lt;text&gt;</code>. The comparison is exact: upper-case and lower-case
+letters are different. Every text value contains the empty text value, so the result is <code>TRUE</code> when <code>&lt;substring&gt;</code> is
+empty. A missing text value counts as an empty text value.</p>
 </div>
 <div class="paragraph">
 <p><strong>Examples</strong></p>
@@ -803,7 +803,7 @@ empty. A text without value counts as an empty text.</p>
 <h2 id="fn-starts-with"><a class="anchor" href="#fn-starts-with"></a>starts-with</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Tests whether a text begins with another text.</p>
+<p>Tests whether a text value begins with another text value.</p>
 </div>
 <div class="listingblock">
 <div class="title">Syntax</div>
@@ -815,17 +815,17 @@ empty. A text without value counts as an empty text.</p>
 <dl>
 <dt class="hdlist1">&lt;text&gt;</dt>
 <dd>
-<p>text. The text to test.</p>
+<p>text. The text value to test.</p>
 </dd>
 <dt class="hdlist1">&lt;prefix&gt;</dt>
 <dd>
-<p>text. The text expected at the start.</p>
+<p>text. The text value expected at the start.</p>
 </dd>
 </dl>
 </div>
 <div class="paragraph">
 <p>The result is <code>TRUE</code> when <code>&lt;text&gt;</code> begins with <code>&lt;prefix&gt;</code>. The comparison is exact: upper-case and lower-case letters
-are different. An empty <code>&lt;prefix&gt;</code> gives <code>TRUE</code>. A text without value counts as an empty text.</p>
+are different. An empty <code>&lt;prefix&gt;</code> gives <code>TRUE</code>. A missing text value counts as an empty text value.</p>
 </div>
 <div class="paragraph">
 <p><strong>Examples</strong></p>
@@ -850,7 +850,7 @@ are different. An empty <code>&lt;prefix&gt;</code> gives <code>TRUE</code>. A t
 <h2 id="fn-ends-with"><a class="anchor" href="#fn-ends-with"></a>ends-with</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Tests whether a text ends with another text.</p>
+<p>Tests whether a text value ends with another text value.</p>
 </div>
 <div class="listingblock">
 <div class="title">Syntax</div>
@@ -862,17 +862,17 @@ are different. An empty <code>&lt;prefix&gt;</code> gives <code>TRUE</code>. A t
 <dl>
 <dt class="hdlist1">&lt;text&gt;</dt>
 <dd>
-<p>text. The text to test.</p>
+<p>text. The text value to test.</p>
 </dd>
 <dt class="hdlist1">&lt;suffix&gt;</dt>
 <dd>
-<p>text. The text expected at the end.</p>
+<p>text. The text value expected at the end.</p>
 </dd>
 </dl>
 </div>
 <div class="paragraph">
 <p>The result is <code>TRUE</code> when <code>&lt;text&gt;</code> ends with <code>&lt;suffix&gt;</code>. The comparison is exact: upper-case and lower-case letters
-are different. An empty <code>&lt;suffix&gt;</code> gives <code>TRUE</code>. A text without value counts as an empty text.</p>
+are different. An empty <code>&lt;suffix&gt;</code> gives <code>TRUE</code>. A missing text value counts as an empty text value.</p>
 </div>
 <div class="paragraph">
 <p><strong>Examples</strong></p>
@@ -897,7 +897,7 @@ are different. An empty <code>&lt;suffix&gt;</code> gives <code>TRUE</code>. A t
 <h2 id="fn-empty"><a class="anchor" href="#fn-empty"></a>empty</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Tests whether a text has no characters.</p>
+<p>Tests whether a text value has no characters.</p>
 </div>
 <div class="listingblock">
 <div class="title">Syntax</div>
@@ -909,16 +909,16 @@ are different. An empty <code>&lt;suffix&gt;</code> gives <code>TRUE</code>. A t
 <dl>
 <dt class="hdlist1">&lt;text&gt;</dt>
 <dd>
-<p>text. The text to test.</p>
+<p>text. The text value to test.</p>
 </dd>
 </dl>
 </div>
 <div class="paragraph">
-<p>The result is <code>TRUE</code> when <code>&lt;text&gt;</code> is an empty text. EFX reads the values of text fields without the white space at
-their start and end. So a text field that holds only white space is empty.</p>
+<p>The result is <code>TRUE</code> when <code>&lt;text&gt;</code> is an empty text value. EFX reads the values of text fields without the white space
+at their start and end. So a text field that holds only white space is empty.</p>
 </div>
 <div class="paragraph">
-<p>A text that has no value at all, for example a field that is not present in the notice, is not an empty text, so the
+<p>A missing text value, for example a field that is not present in the notice, is not an empty text value, so the
 result is <code>FALSE</code>. To test whether a field is present, use
 <a href="../expressions/operators.html#expr-presence" class="xref page"><code>is present</code></a>. To test whether a sequence has no
 values, use <a href="../expressions/operators.html#expr-emptiness" class="xref page"><code>is empty</code></a>.</p>
@@ -999,7 +999,7 @@ values does not matter: <code>['a', 'b']</code> and <code>['b', 'a']</code> are 
 <code>['a', 'b']</code> are not equal. Two empty sequences are equal.</p>
 </div>
 <div class="paragraph">
-<p>EFX compares texts exactly, and numbers by value, so <code>2</code> and <code>2.0</code> are equal.</p>
+<p>EFX compares text values exactly, and numbers by value, so <code>2</code> and <code>2.0</code> are equal.</p>
 </div>
 <div class="paragraph">
 <p><strong>Restrictions</strong></p>
@@ -1007,7 +1007,8 @@ values does not matter: <code>['a', 'b']</code> and <code>['b', 'a']</code> are 
 <div class="ulist">
 <ul>
 <li>
-<p>Both sequences must have the same type. A comparison of a sequence of texts with a sequence of numbers is an error.</p>
+<p>Both sequences must have the same type. A comparison of a sequence of text values with a sequence of numbers is an
+error.</p>
 </li>
 <li>
 <p>A sequence of durations cannot mix durations in years and months with durations in days. Such a sequence causes an

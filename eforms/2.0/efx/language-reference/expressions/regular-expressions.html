@@ -670,16 +670,16 @@
 <div id="preamble">
 <div class="sectionbody">
 <div class="paragraph">
-<p>A regular expression, or pattern, describes the form of a text, for example "two capital letters, a hyphen and three
-digits". EFX uses regular expressions in two places:</p>
+<p>A regular expression, or pattern, describes the form of a text value, for example "two capital letters, a hyphen and
+three digits". EFX uses regular expressions in two places:</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p>the operator <code>like</code>, which tests whether a text matches a pattern;</p>
+<p>the operator <code>like</code>, which tests whether a text value matches a pattern;</p>
 </li>
 <li>
-<p>the function <code>replace-regex</code>, which replaces the parts of a text that match a pattern.</p>
+<p>the function <code>replace-regex</code>, which replaces the parts of a text value that match a pattern.</p>
 </li>
 </ul>
 </div>
@@ -710,7 +710,7 @@ replace-regex(&lt;text&gt;, '&lt;pattern&gt;', &lt;replacement&gt;)</pre>
 <dl>
 <dt class="hdlist1">&lt;text&gt;</dt>
 <dd>
-<p>the text to examine.</p>
+<p>the text value to examine.</p>
 </dd>
 <dt class="hdlist1">&lt;pattern&gt;</dt>
 <dd>
@@ -718,7 +718,7 @@ replace-regex(&lt;text&gt;, '&lt;pattern&gt;', &lt;replacement&gt;)</pre>
 </dd>
 <dt class="hdlist1">&lt;replacement&gt;</dt>
 <dd>
-<p>the text that replaces each match (see
+<p>the text value that replaces each match (see
 <a href="../functions/text.html#fn-replace-regex" class="xref page">replace-regex</a>).</p>
 </dd>
 </dl>
@@ -792,8 +792,8 @@ all.</p>
 <p>With <code>like</code>, the pattern must be a text literal.</p>
 </li>
 <li>
-<p>With <code>replace-regex</code>, the pattern can be any text, for example the value of a field or of a variable. However, the
-translator checks only a pattern written as a text literal (see
+<p>With <code>replace-regex</code>, the pattern can be any text value, for example the value of a field or of a variable. However,
+the translator checks only a pattern written as a text literal (see
 <a href="#rx-checking-of-patterns">Checking of patterns</a>).</p>
 </li>
 <li>
@@ -811,7 +811,7 @@ translator checks only a pattern written as a text literal (see
 </div>
 </div>
 <div class="paragraph">
-<p><code>TRUE</code> for a text such as <code>AB-123</code>.</p>
+<p><code>TRUE</code> for a text value such as <code>AB-123</code>.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -819,7 +819,7 @@ translator checks only a pattern written as a text literal (see
 </div>
 </div>
 <div class="paragraph">
-<p><code>TRUE</code> when the text contains no digit.</p>
+<p><code>TRUE</code> when the text value contains no digit.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -861,29 +861,31 @@ The function <code>replace-regex</code> is new in EFX-2.</p>
 <h2 id="rx-matching"><a class="anchor" href="#rx-matching"></a>Matching</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Matching compares a text with a pattern.</p>
+<p>Matching compares a text value with a pattern.</p>
 </div>
 <div class="paragraph">
-<p>A pattern matches a text when some part of the text has the form that the pattern describes. The operator <code>like</code> is
-<code>TRUE</code> when the pattern matches any part of the text, not necessarily the whole text: <code>'abc123' like '[0-9]&#43;'</code>
-is <code>TRUE</code>. To require the whole text to have the form of the pattern, start the pattern with <code>^</code> and end it with <code>$</code>
-(see <a href="#rx-anchors">Anchors</a>).</p>
+<p>A pattern matches a text value when some part of the text value has the form that the pattern describes. The operator
+<code>like</code> is <code>TRUE</code> when the pattern matches any part of the text value, not necessarily the whole text value:
+<code>'abc123' like '[0-9]&#43;'</code> is <code>TRUE</code>. To require the whole text value to have the form of the pattern, start the
+pattern with <code>^</code> and end it with <code>$</code> (see
+<a href="#rx-anchors">Anchors</a>).</p>
 </div>
 <div class="paragraph">
-<p>Before the match, <code>like</code> removes the spaces at the start and at the end of the text. It also replaces each run of
-spaces, tabs or line breaks inside the text with a single space. This also applies to the raw value of a field. <code>like</code>
-matches a text that has no value as an empty text.</p>
+<p>Before the match, <code>like</code> removes the spaces at the start and at the end of the text value. It also replaces each run of
+spaces, tabs or line breaks inside the text value with a single space. This also applies to the raw value of a field.
+<code>like</code> treats a missing text value as an empty text value.</p>
 </div>
 <div class="paragraph">
-<p>The function <code>replace-regex</code> looks for matches from the start of the text to the end. It replaces each match and
-continues after it, so matches do not overlap. At a given place, EFX tries the alternatives from left to right. The
+<p>The function <code>replace-regex</code> looks for matches from the start of the text value to the end. It replaces each match and
+continues after it, so matches do not overlap. Unlike <code>like</code>, <code>replace-regex</code> does not change the spaces of the text
+value before it looks for matches. At a given place, EFX tries the alternatives from left to right. The
 quantifiers repeat as many times as possible, unless they are non-greedy (see
 <a href="#rx-grouping-and-alternation">Grouping and alternation</a>
 and <a href="#rx-quantifiers">Quantifiers</a>).</p>
 </div>
 <div class="paragraph">
 <p>Matching always distinguishes upper case from lower case: <code>a</code> does not match <code>A</code>. No option changes this. Instead,
-write both forms in a character class, such as <code>[Aa]</code>, or convert the text first with
+write both forms in a character class, such as <code>[Aa]</code>, or convert the text value first with
 <a href="../functions/text.html#fn-lower-case" class="xref page">lower-case</a> or
 <a href="../functions/text.html#fn-upper-case" class="xref page">upper-case</a>.</p>
 </div>
@@ -896,7 +898,7 @@ write both forms in a character class, such as <code>[Aa]</code>, or convert the
 </div>
 </div>
 <div class="paragraph">
-<p><code>TRUE</code> when the text contains at least one digit.</p>
+<p><code>TRUE</code> when the text value contains at least one digit.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -904,7 +906,7 @@ write both forms in a character class, such as <code>[Aa]</code>, or convert the
 </div>
 </div>
 <div class="paragraph">
-<p><code>TRUE</code> when the text contains only digits, and at least one.</p>
+<p><code>TRUE</code> when the text value contains only digits, and at least one.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -912,7 +914,7 @@ write both forms in a character class, such as <code>[Aa]</code>, or convert the
 </div>
 </div>
 <div class="paragraph">
-<p><code>TRUE</code> when the text starts with <code>framework</code>, in upper or lower case.</p>
+<p><code>TRUE</code> when the text value starts with <code>framework</code>, in upper or lower case.</p>
 </div>
 <div class="paragraph">
 <p><strong>See also:</strong> <a href="operators.html#expr-pattern-matching" class="xref page">Pattern matching (<code>like</code>)</a>,
@@ -1002,7 +1004,7 @@ EFX-1 did not check patterns. The check is new in EFX-2.
 </dl>
 </div>
 <div class="paragraph">
-<p>A literal character matches the same character in the text, and a series of literal characters matches the same
+<p>A literal character matches the same character in the text value, and a series of literal characters matches the same
 series. Upper-case and lower-case letters are different characters. To match a metacharacter, write a backslash
 before it (see <a href="#rx-escape-sequences">Escape sequences</a>).</p>
 </div>
@@ -1015,7 +1017,7 @@ before it (see <a href="#rx-escape-sequences">Escape sequences</a>).</p>
 </div>
 </div>
 <div class="paragraph">
-<p><code>TRUE</code> when the text contains <code>framework</code>.</p>
+<p><code>TRUE</code> when the text value contains <code>framework</code>.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -1023,7 +1025,7 @@ before it (see <a href="#rx-escape-sequences">Escape sequences</a>).</p>
 </div>
 </div>
 <div class="paragraph">
-<p><code>TRUE</code> when the text starts with <code>LOT-</code>.</p>
+<p><code>TRUE</code> when the text value starts with <code>LOT-</code>.</p>
 </div>
 <div class="paragraph">
 <p><strong>See also:</strong> <a href="../functions/indicator.html#fn-contains" class="xref page">contains</a>,
@@ -1064,7 +1066,7 @@ stop is a literal character. To match a full stop outside a class, write <code>\
 </div>
 </div>
 <div class="paragraph">
-<p><code>TRUE</code> for a text of exactly three characters.</p>
+<p><code>TRUE</code> for a text value of exactly three characters.</p>
 </div>
 <div class="paragraph">
 <p><strong>See also:</strong> <a href="#rx-quantifiers">Quantifiers</a></p>
@@ -1137,7 +1139,8 @@ stop is a literal character. To match a full stop outside a class, write <code>\
 <div class="paragraph">
 <p>The quantifiers are greedy: they match as many repetitions as possible. When you write <code>?</code> after them, they become
 non-greedy and match as few repetitions as possible. This makes a difference for <code>replace-regex</code>, because it changes
-which parts of the text are replaced. With <code>'a&#43;'</code>, <code>aaa</code> is one match. With <code>'a&#43;?'</code>, it is three matches.</p>
+which parts of the text value are replaced. With <code>'a&#43;'</code>, <code>aaa</code> is one match. With <code>'a&#43;?'</code>, it is three
+matches.</p>
 </div>
 <div class="paragraph">
 <p><strong>Restrictions</strong></p>
@@ -1224,7 +1227,7 @@ Unicode codes, for example <code>a-z</code> or <code>0-9</code>;</p>
 </dl>
 </div>
 <div class="paragraph">
-<p>A class matches one character of the text that is among its items. A class whose first character is <code>^</code> matches
+<p>A class matches one character of the text value that is among its items. A class whose first character is <code>^</code> matches
 one character that is not among its items. Inside a class, the metacharacters <code>.</code>, <code>*</code>, <code>&#43;</code>, <code>?</code>, <code>(</code>, <code>)</code>,
 <code>{</code>, <code>}</code>, <code>|</code> and <code>$</code> are literal characters. A <code>^</code> that is not the first character, and a <code>-</code> that is the
 first or the last character, are also literal characters.</p>
@@ -1360,7 +1363,7 @@ pattern. You need them when the quote is the same as the one that encloses the l
 </div>
 </div>
 <div class="paragraph">
-<p><code>TRUE</code> when the text ends with <code>(EUR)</code>.</p>
+<p><code>TRUE</code> when the text value ends with <code>(EUR)</code>.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -1368,7 +1371,7 @@ pattern. You need them when the quote is the same as the one that encloses the l
 </div>
 </div>
 <div class="paragraph">
-<p><code>TRUE</code> when the text contains <code>it's</code>.</p>
+<p><code>TRUE</code> when the text value contains <code>it's</code>.</p>
 </div>
 <div class="admonitionblock note">
 <table>
@@ -1421,10 +1424,10 @@ escape a metacharacter other than the backslash, so you wrote a class such as <c
 <p>A vertical bar separates alternatives: the pattern matches when one of the alternatives matches. EFX tries the
 alternatives from left to right, and uses the first one that matches. So, in <code>replace-regex</code>, the pattern <code>a|ab</code>
 replaces only the <code>a</code> of <code>ab</code>. A group limits the reach of the alternatives. <code>^(EUR|USD)$</code> matches exactly <code>EUR</code> or
-<code>USD</code>, but <code>^EUR|USD$</code> matches a text that starts with <code>EUR</code> or ends with <code>USD</code>.</p>
+<code>USD</code>, but <code>^EUR|USD$</code> matches a text value that starts with <code>EUR</code> or ends with <code>USD</code>.</p>
 </div>
 <div class="paragraph">
-<p>In <code>replace-regex</code>, each group also captures the part of the text that it matches. The replacement text can insert
+<p>In <code>replace-regex</code>, each group also captures the part of the text value that it matches. The replacement text can insert
 the captured parts with <code>$1</code>, <code>$2</code> and so on, numbered in the order of the opening parentheses. You cannot refer to
 the captured parts inside the pattern itself.</p>
 </div>
@@ -1488,7 +1491,7 @@ EFX-1 did not reject the group forms that start with <code>(?</code>.
 <h2 id="rx-anchors"><a class="anchor" href="#rx-anchors"></a>Anchors</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>An anchor matches the start or the end of the text, not a character.</p>
+<p>An anchor matches the start or the end of the text value, not a character.</p>
 </div>
 <div class="listingblock">
 <div class="title">Syntax</div>
@@ -1507,10 +1510,10 @@ EFX-1 did not reject the group forms that start with <code>(?</code>.
 </dl>
 </div>
 <div class="paragraph">
-<p><code>^</code> matches at the start of the text, and <code>$</code> at the end of the text. Line breaks inside the text do not count as a
-start or an end. <code>like</code> is <code>TRUE</code> when the pattern matches any part of the text. So a pattern that must describe the
-whole text starts with <code>^</code> and ends with <code>$</code>. Inside a character class, <code>^</code> as the first character means "not",
-and <code>$</code> is a literal character.</p>
+<p><code>^</code> matches at the start of the text value, and <code>$</code> at the end of the text value. Line breaks inside the text value do
+not count as a start or an end. <code>like</code> is <code>TRUE</code> when the pattern matches any part of the text value. So a pattern that
+must describe the whole text value starts with <code>^</code> and ends with <code>$</code>. Inside a character class, <code>^</code> as the first
+character means "not", and <code>$</code> is a literal character.</p>
 </div>
 <div class="paragraph">
 <p><strong>Examples</strong></p>

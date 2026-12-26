@@ -691,7 +691,7 @@ It finds them as follows:</p>
 <div class="ulist">
 <ul>
 <li>
-<p>A literal has the type that its form shows: <code>'Lot 1'</code> is a text, <code>42</code> a number, <code>2024-03-01Z</code> a date (see
+<p>A literal has the type that its form shows: <code>'Lot 1'</code> is a text value, <code>42</code> a number, <code>2024-03-01Z</code> a date (see
 <a href="../expressions/literals.html" class="xref page">Literals</a>).</p>
 </li>
 <li>
@@ -701,7 +701,8 @@ Whether it gives a single value or a sequence depends on the repeatability of th
 <a href="notice-data.html#data-repeatability" class="xref page">Repeatability</a>).</p>
 </li>
 <li>
-<p>An attribute reference and a raw value are always texts.</p>
+<p>An attribute reference and a
+<a href="../expressions/references.html#expr-raw-value" class="xref page">raw value</a> are always text values.</p>
 </li>
 <li>
 <p>A variable, a parameter or a function declared in the file has the type written in its declaration, such as <code>number</code>
@@ -735,8 +736,8 @@ must have the same data type: <code>BT-00-Text == BT-00-Number</code> is an erro
 <a href="#type-type-conversion">Type conversion</a>).</p>
 </li>
 <li>
-<p>You can combine fields of different SDK types that have the same data type: a multilingual text, a code and a URL
-are all texts.</p>
+<p>You can combine fields of different SDK types that have the same data type: a multilingual text field, a code field
+and a URL field all have text values.</p>
 </li>
 <li>
 <p>Where a sequence is expected, a single value is accepted, as a sequence of one value.</p>
@@ -780,7 +781,7 @@ indicator.</p>
 </div>
 </div>
 <div class="paragraph">
-<p>The number is converted to a text before the comparison.</p>
+<p>The number is converted to a text value before the comparison.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -788,7 +789,7 @@ indicator.</p>
 </div>
 </div>
 <div class="paragraph">
-<p>A multilingual field gives one text for each language, so a sequence. The index selects one text.</p>
+<p>A multilingual field gives one text value for each language, so a sequence. The index selects one text value.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -796,7 +797,7 @@ indicator.</p>
 </div>
 </div>
 <div class="paragraph">
-<p><code>in</code> accepts a text and a sequence of texts. A text field and a code field both have text values.</p>
+<p><code>in</code> accepts a text value and a sequence of text values. A text field and a code field both have text values.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -840,7 +841,7 @@ expression is translated (see
 <div class="sectionbody">
 <div class="paragraph">
 <p>A type conversion changes a value of one data type into a value of another. Because EFX never converts a value by
-itself, you always write a conversion as a call of a conversion function, named after the type that it gives.</p>
+itself, you always write a conversion as a call of a conversion function, named after the type that it returns.</p>
 </div>
 <div class="listingblock">
 <div class="title">Syntax</div>
@@ -859,8 +860,8 @@ year-month-duration(&lt;text&gt;)</pre>
 <dl>
 <dt class="hdlist1">&lt;value&gt;</dt>
 <dd>
-<p>for <code>text</code>, a number, an indicator, a date, a time, a date-time or a duration; for <code>number</code>, a text or an
-indicator.</p>
+<p>for <code>text</code>, a number, an indicator, a date, a time, a date-time or a duration; for <code>number</code>, a text value or
+an indicator.</p>
 </dd>
 <dt class="hdlist1">&lt;number&gt;</dt>
 <dd>
@@ -868,13 +869,13 @@ indicator.</p>
 </dd>
 <dt class="hdlist1">&lt;text&gt;</dt>
 <dd>
-<p>a text in the standard form of the type that you want, such as <code>'2024-03-01Z'</code> for a date or <code>'P3D'</code> for
-a duration.</p>
+<p>a text value in the standard form of the type that you want, such as <code>'2024-03-01Z'</code> for a date or <code>'P3D'</code>
+for a duration.</p>
 </dd>
 </dl>
 </div>
 <div class="paragraph">
-<p>The table shows all the conversions that exist. Any other conversion, such as from a text to an indicator
+<p>The table shows all the conversions that exist. Any other conversion, such as from a text value to an indicator
 (<code>indicator('true')</code>) or from a date to a number, is an error.</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
@@ -931,9 +932,9 @@ a duration.</p>
 </table>
 <div class="paragraph">
 <p>Other functions and operators also give a value of another type, but they are not conversions. For example,
-<code>string-length</code> gives the number of characters of a text, <code>year</code> gives the year of a date as a number, and the
+<code>string-length</code> gives the number of characters of a text value, <code>year</code> gives the year of a date as a number, and the
 difference between two dates is a duration. In templates, the formatting functions, such as <code>format-number</code> and
-<code>format-medium</code>, turn numbers, dates, times and date-times into texts for display. The appendix
+<code>format-medium</code>, turn numbers, dates, times and date-times into text values for display. The appendix
 <a href="../appendices/type-conversions.html" class="xref page">Type conversions</a> lists all of them.</p>
 </div>
 <div class="paragraph">
@@ -964,10 +965,10 @@ difference between two dates is a duration. In templates, the formatting functio
 <i class="fa icon-note" title="EFX-1"></i>
 </td>
 <td class="content">
-EFX-1 had fewer conversions: <code>string</code> from a number, <code>number</code> from a text, and <code>date</code>, <code>time</code>, <code>day-time-duration</code> and
-<code>year-month-duration</code> from a text. EFX-2 adds the name <code>text</code> for <code>string</code>, conversions to text from numbers,
-indicators, dates, times, date-times and durations, <code>date-time</code> from a text, and conversions in both directions
-between indicators and numbers.
+EFX-1 had fewer conversions: <code>string</code> from a number, <code>number</code> from a text value, and <code>date</code>, <code>time</code>, <code>day-time-duration</code>
+and <code>year-month-duration</code> from a text value. EFX-2 adds the function <code>text</code>, which does the same as <code>string</code>. It also
+adds conversions to text from indicators, dates, times, date-times and durations, <code>date-time</code> from a text value, and
+conversions in both directions between indicators and numbers.
 </td>
 </tr>
 </table>

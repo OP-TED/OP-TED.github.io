@@ -690,17 +690,17 @@
 <p>find the position of a value (<code>index-of</code>);</p>
 </li>
 <li>
-<p>build a sequence from a text (<code>split</code>).</p>
+<p>build a sequence from a text value (<code>split</code>).</p>
 </li>
 </ul>
 </div>
 <div class="paragraph">
-<p>You can give a sequence in any of the usual ways: a reference to a field that can have several values from the
-context, a <a href="../expressions/literals.html#expr-sequence-literal" class="xref page">sequence literal</a> such as
-<code>['a', 'b']</code>, an <a href="../expressions/sequences.html#expr-iteration" class="xref page">iteration</a>, a variable that
-holds a sequence, or the result of another sequence function. A single value is also accepted, as a sequence of one
-value. All the values of a sequence have the same type. A function that returns a sequence returns a sequence of the
-same type as its argument. The functions that take two sequences require both to have the same type.</p>
+<p>You can give a sequence in any of the usual ways: a reference to a field that can have several values from the context,
+a <a href="../expressions/literals.html#expr-sequence-literal" class="xref page">sequence literal</a> such as <code>['a', 'b']</code>,
+an <a href="../expressions/sequences.html#expr-iteration" class="xref page">iteration</a>, a variable that holds a sequence,
+or the result of another sequence function. A single value is also accepted, as a sequence of one value. All the values
+of a sequence must have the same type. A function that returns a sequence returns a sequence of the same type as its
+argument. The functions that take two sequences require both to have the same type.</p>
 </div>
 <div class="paragraph">
 <p>Other functions and operators work on sequences too:</p>
@@ -729,7 +729,7 @@ same type as its argument. The functions that take two sequences require both to
 </div>
 <div class="paragraph">
 <p>Several functions compare values: <code>count-duplicates</code>, <code>distinct-values</code>, <code>get-duplicates</code>, <code>value-union</code>,
-<code>value-intersect</code>, <code>value-except</code>, <code>sort</code> and <code>index-of</code>. They compare texts exactly, so upper-case and lower-case
+<code>value-intersect</code>, <code>value-except</code>, <code>sort</code> and <code>index-of</code>. They compare text values exactly, so upper-case and lower-case
 letters are different. They compare numbers by value, so <code>2</code> and <code>2.0</code> are equal.</p>
 </div>
 </div>
@@ -761,8 +761,8 @@ override.</p>
 </dl>
 </div>
 <div class="paragraph">
-<p>The result is the number of values, duplicates included. An empty sequence gives <code>0</code>. A field that has at most one
-value from the current context gives <code>0</code> or <code>1</code>, and so does any other single value. A multilingual text field has
+<p>The result is the number of values, duplicates included. An empty sequence gives <code>0</code>. A field that has at most one value
+from the current context gives <code>0</code> or <code>1</code>. A single value, such as a literal, gives <code>1</code>. A multilingual text field has
 one value for each language.</p>
 </div>
 <div class="paragraph">
@@ -1026,7 +1026,7 @@ values in the result is not defined.</p>
 <div class="ulist">
 <ul>
 <li>
-<p>Both sequences must have the same type. A sequence of texts with a sequence of numbers is an error.</p>
+<p>Both sequences must have the same type. A sequence of text values with a sequence of numbers is an error.</p>
 </li>
 </ul>
 </div>
@@ -1216,9 +1216,9 @@ two sets. The order of the values in the result is not defined.</p>
 <p>Numbers: by value.</p>
 </li>
 <li>
-<p>Texts: character by character, by the Unicode code of each character. This is not the alphabetical order of any
+<p>Text values: character by character, by the Unicode code of each character. This is not the alphabetical order of any
 language. Digits come before upper-case letters, upper-case letters before lower-case letters, and accented letters
-after <code>z</code>. The text <code>'10'</code> comes before <code>'9'</code>.</p>
+after <code>z</code>. The text value <code>'10'</code> comes before <code>'9'</code>.</p>
 </li>
 <li>
 <p>Indicators: <code>FALSE</code> comes before <code>TRUE</code>.</p>
@@ -1438,10 +1438,10 @@ New in EFX-2.
 </dl>
 </div>
 <div class="paragraph">
-<p>The result is the position, counting from 1, of the first value of <code>&lt;sequence&gt;</code> that is equal to <code>&lt;value&gt;</code>. If no
-value is equal, the result has no value. Note the difference from the function
-<a href="text.html#fn-index-of-substring" class="xref page">index-of-substring</a>, which looks inside a text,
-and returns <code>0</code> in that case.</p>
+<p>The result is the position, counting from 1, of the first value of <code>&lt;sequence&gt;</code> that is equal to <code>&lt;value&gt;</code>. If no value
+is equal, the result has no value. Note the difference from the function
+<a href="text.html#fn-index-of-substring" class="xref page">index-of-substring</a>, which looks inside a text
+value, and returns <code>0</code> in that case.</p>
 </div>
 <div class="paragraph">
 <p><strong>Restrictions</strong></p>
@@ -1499,7 +1499,7 @@ New in EFX-2.
 <h2 id="fn-split"><a class="anchor" href="#fn-split"></a>split</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Splits a text into a sequence of texts at each occurrence of a delimiter.</p>
+<p>Splits a text value into a sequence of text values at each occurrence of a delimiter.</p>
 </div>
 <div class="listingblock">
 <div class="title">Syntax</div>
@@ -1511,21 +1511,21 @@ New in EFX-2.
 <dl>
 <dt class="hdlist1">&lt;text&gt;</dt>
 <dd>
-<p>text. The text to split.</p>
+<p>text. The text value to split.</p>
 </dd>
 <dt class="hdlist1">&lt;delimiter&gt;</dt>
 <dd>
-<p>text. The text that separates the parts. <code>split</code> looks for it exactly, character by character: no
+<p>text. The text value that separates the parts. <code>split</code> looks for it exactly, character by character: no
 character has a special meaning.</p>
 </dd>
 </dl>
 </div>
 <div class="paragraph">
-<p>The result is the sequence of the parts of <code>&lt;text&gt;</code> between the occurrences of <code>&lt;delimiter&gt;</code>, in order. The
-delimiters are not part of the result. Two delimiters in a row give an empty text between them. A delimiter at the
-start or at the end of the text gives an empty text at the start or at the end of the sequence. A text that does not
-contain the delimiter gives a sequence with that text alone. An empty text, or a text without value, gives an empty
-sequence.</p>
+<p>The result is the sequence of the parts of <code>&lt;text&gt;</code> between the occurrences of <code>&lt;delimiter&gt;</code>, in order. The delimiters
+are not part of the result. Two delimiters in a row give an empty text value between them. A delimiter at the start or
+at the end of the text value gives an empty text value at the start or at the end of the sequence. A text value that
+does not contain the delimiter gives a sequence with that text value alone. An empty text value, or a missing text
+value, gives an empty sequence.</p>
 </div>
 <div class="paragraph">
 <p><strong>Restrictions</strong></p>
@@ -1533,7 +1533,7 @@ sequence.</p>
 <div class="ulist">
 <ul>
 <li>
-<p><code>&lt;delimiter&gt;</code> cannot be an empty text. An empty delimiter causes an error when the expression is evaluated.</p>
+<p><code>&lt;delimiter&gt;</code> cannot be an empty text value. An empty delimiter causes an error when the expression is evaluated.</p>
 </li>
 </ul>
 </div>
@@ -1546,7 +1546,7 @@ sequence.</p>
 </div>
 </div>
 <div class="paragraph">
-<p>Gives the four texts <code>a</code>, <code>b</code>, an empty text and <code>c</code>.</p>
+<p>Gives the four text values <code>a</code>, <code>b</code>, an empty text value and <code>c</code>.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -1554,7 +1554,7 @@ sequence.</p>
 </div>
 </div>
 <div class="paragraph">
-<p>The number of parts of a text separated by semicolons.</p>
+<p>The number of parts of a text value separated by semicolons.</p>
 </div>
 <div class="listingblock">
 <div class="content">

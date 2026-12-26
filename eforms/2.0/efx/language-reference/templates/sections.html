@@ -741,10 +741,11 @@ main section. The main section must then start with its header, <code>--- MAIN -
 template file can have any number of template sections.</p>
 </div>
 <div class="paragraph">
-<p>You write the template lines of the section as in the main section. The first one is not indented, and you can nest
-the others under it with indentation. Each line can have an outline marker, a context declaration, a conditional
-display or an <code>INVOKE</code>. Each time a line invokes the template, EFX displays all the lines of the template, in order,
-in the place of that line (see
+<p>You write the template lines of the section as in the main section. The first line is not indented. The lines that
+follow are either at the same level, without indentation, or nested under a line above them, with indentation. Each
+line can have an outline marker, a context declaration, a conditional display or an <code>INVOKE</code>. Each time a line
+invokes the template, all the lines of the template are displayed, in order, in the place of that line. The lines
+without indentation take the level of the invoking line, and the nested lines go below them (see
 <a href="template-lines.html#tpl-template-invocation" class="xref page">Template invocation</a>).</p>
 </div>
 <div class="paragraph">
@@ -755,8 +756,8 @@ variables, dictionaries and user-defined functions, but not the variables of the
 template.</p>
 </div>
 <div class="paragraph">
-<p>EFX displays a template line of the section without a context declaration once each time the template is invoked.
-It reads the field and node references of the section from the root of the notice, whatever the context of the line
+<p>A template line of the section without a context declaration is displayed once each time the template is invoked.
+EFX reads the field and node references of the section from the root of the notice, whatever the context of the line
 that invokes the template. So a line with <code>WITH BT-00-Text</code> is displayed for each occurrence of <code>BT-00-Text</code> in the
 whole notice. You must pass the values that depend on the context of the invoking line as arguments.</p>
 </div>
@@ -861,6 +862,11 @@ WITH ND-SubNode INVOKE sub-node();</code></pre>
 LET text:$field-pred, text:$field;
 DISPLAY #{field|name|${$field}}: ${format-number(number($field-pred), '###,##0.##')};</code></pre>
 </div>
+</div>
+<div class="paragraph">
+<p>A callable template with two parameters. The caption is the name of the field whose identifier <code>$field</code> holds. The
+content is the number in <code>$field-pred</code>, converted from text and formatted with a separator between thousands and at
+most two decimal places.</p>
 </div>
 <div class="admonitionblock note">
 <table>
@@ -1093,8 +1099,8 @@ place it. The names stand for this content:</p>
 each part.</p>
 </div>
 <div class="paragraph">
-<p>A line of a part is a template line at the top level. With <code>WITH</code>, EFX displays it once for each occurrence that its
-context matches. Without <code>WITH</code>, EFX displays it once. When the line displays nothing, for example because its
+<p>A line of a part is a template line at the top level. With <code>WITH</code>, it is displayed once for each occurrence that its
+context matches. Without <code>WITH</code>, it is displayed once. When the line displays nothing, for example because its
 context matches nothing, the header shows nothing for that part.</p>
 </div>
 <div class="paragraph">
@@ -1356,7 +1362,7 @@ occurrence links to nothing. The template translator checks that the address exi
 occurrence is the same.</p>
 </div>
 <div class="paragraph">
-<p>EFX displays the normal lines of the navigation section as they are, without a link. Hyperlinks in normal lines can
+<p>The normal lines of the navigation section are displayed as they are, without a link. Hyperlinks in normal lines can
 refer to other parts of the displayed notice (see
 <a href="content.html#tpl-hyperlink" class="xref page">Hyperlink</a>).</p>
 </div>
@@ -1412,7 +1418,7 @@ link to its heading.</p>
 </div>
 <div class="paragraph">
 <p>Three navigation entries, displayed for the same occurrences as their headings. They link to the headings with the
-navigation addresses <code>notice-info</code>, <code>1</code> and <code>1_text</code>: one entry for each sub-node, and one for each of its texts.</p>
+navigation addresses <code>notice-info</code>, <code>1</code> and <code>1_text</code>: one entry for each sub-node, and one for each of its text values.</p>
 </div>
 <div class="listingblock">
 <div class="content">

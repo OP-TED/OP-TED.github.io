@@ -721,15 +721,15 @@ own condition, severity, identifier, target and notice subtypes, and several rul
 occurrence.</p>
 </div>
 <div class="paragraph">
-<p>A rule-set takes one of two forms. In the first form, the rules can be any mix of rules with and without a <code>WHEN</code>
-clause. The second form gives a fallback rule: every rule has a <code>WHEN</code> clause, except the last one. The last one
+<p>A rule-set takes one of two forms. In the first form, the rule-set can hold any mix of rules, each with or without a
+<code>WHEN</code> clause. The second form gives a fallback rule: every rule has a <code>WHEN</code> clause, except the last one. The last one
 starts with <code>OTHERWISE</code>, and applies when none of the <code>WHEN</code> conditions is true.</p>
 </div>
 <div class="paragraph">
 <p>A rule-set ends where the next rule-set, the next validation stage or an include directive starts, or at the end of
 the rules file. Each rule ends with its own semicolon, so the rule-set itself has no end mark. You can use line breaks
-and indentation freely. The SDK writes each clause of a rule on a line of its own, and indents the rules under the
-<code>WITH</code> clause.</p>
+and indentation freely. In the rules files of the SDK, each clause of a rule is on a line of its own, and the rules
+are indented under the <code>WITH</code> clause.</p>
 </div>
 <div class="paragraph">
 <p><strong>Restrictions</strong></p>
@@ -974,7 +974,12 @@ in the notice, whatever its code, and also when the code is missing.</p>
 </div>
 <div class="paragraph">
 <p>In the rules, EFX reads the fields and nodes as without <code>EVERY</code>. <code>EVERY</code> leaves out only the condition of the SDK
-definition of the context: a predicate written in the <code>WITH</code> clause still applies.</p>
+definition of the context itself: the conditions of the nodes above it still apply, and so does a predicate written in
+the <code>WITH</code> clause. For example, <code>ND-LotAwardWeightCriterionParameter</code> and <code>ND-LotsGroupAwardWeightCriterionParameter</code>
+are both elements <code>efac:AwardCriterionParameter</code> whose parameter code is from the codelist <code>number-weight</code>, the first in
+a lot and the second in a group of lots. <code>WITH EVERY ND-LotAwardWeightCriterionParameter</code> checks every element
+<code>efac:AwardCriterionParameter</code> in a lot, whatever the codelist of its parameter code (<code>number-weight</code>, <code>number-fixed</code> or
+<code>number-threshold</code>), but none in a group of lots.</p>
 </div>
 <div class="paragraph">
 <p>You use <code>EVERY</code> where a rule must also apply to the elements that do not meet the condition of the SDK definition,
@@ -1004,7 +1009,7 @@ for example an element whose code is missing.</p>
 <code>WITH</code> clause, of the stage variables of the stage, and of the global variables.</p>
 </li>
 <li>
-<p>In a <code>WITH</code> clause, you can call a dynamic function only as the value of a dynamic variable.</p>
+<p>In a <code>WITH</code> clause, you can call a dynamic function only as the value of a dynamic variable declaration.</p>
 </li>
 </ul>
 </div>

@@ -733,12 +733,13 @@ indentation (see
 </dd>
 <dt class="hdlist1">&lt;context-declaration&gt;</dt>
 <dd>
-<p>the occurrences for which EFX displays the template line, and optional variables (see
+<p>the occurrences for which the template line is displayed, and optional variables (see
 <a href="#tpl-context-declaration">Context declaration</a>).</p>
 </dd>
 <dt class="hdlist1">&lt;template&gt;</dt>
 <dd>
-<p>the content to display (see <a href="#tpl-display"><code>DISPLAY</code></a>).</p>
+<p>the content to display (see
+<a href="#tpl-display"><code>DISPLAY</code></a>).</p>
 </dd>
 <dt class="hdlist1">&lt;conditional-display&gt;</dt>
 <dd>
@@ -748,8 +749,9 @@ clause can be <code>WHEN MASKED</code>.</p>
 </dd>
 <dt class="hdlist1">&lt;field&gt;</dt>
 <dd>
-<p>the identifier of a field that can be withheld from publication, with an optional predicate or index. The
-line checks whether the field is masked (see <a href="#tpl-undisclosed-fields">Undisclosed fields</a>).</p>
+<p>the identifier of a field that can be withheld from publication, with an optional predicate or index. The line
+checks whether the field is masked (see
+<a href="#tpl-undisclosed-fields">Undisclosed fields</a>).</p>
 </dd>
 <dt class="hdlist1">&lt;template-invocation&gt;</dt>
 <dd>
@@ -760,13 +762,13 @@ invoke a callable template (see
 </dl>
 </div>
 <div class="paragraph">
-<p>The context declaration after <code>WITH</code> selects occurrences in the notice, and EFX displays the template line once for
-each of them. It evaluates the expressions of the template line with that occurrence as their context (see
+<p>The context declaration after <code>WITH</code> selects occurrences in the notice, and the template line is displayed once for
+each of them. EFX evaluates the expressions of the template line with that occurrence as their context (see
 <a href="../foundations/context.html#ctx-evaluation-context" class="xref page">Evaluation context</a>). When the context
-matches nothing, EFX displays nothing for the template line, and nothing for the template lines nested under it.</p>
+matches nothing, the template line displays nothing, and neither do the template lines nested under it.</p>
 </div>
 <div class="paragraph">
-<p>A template line without <code>WITH</code> has the root node of the notice as its context. At the top level, EFX displays it
+<p>A template line without <code>WITH</code> has the root node of the notice as its context. At the top level, it is displayed
 once. Nested under another template line, it is displayed once each time that template line is displayed.</p>
 </div>
 <div class="paragraph">
@@ -777,8 +779,8 @@ once. Nested under another template line, it is displayed once each time that te
 <p>You write the keywords <code>WITH</code>, <code>DISPLAY</code>, <code>WHEN</code>, <code>OTHERWISE</code>, <code>UNLESS</code>, <code>MASKED</code> and <code>INVOKE</code> in upper case.</p>
 </div>
 <div class="paragraph">
-<p>EFX displays a template line nested under another template line after it, for each occurrence of the context of the
-parent template line. It reads the context of the nested line from the context of the parent template line (see
+<p>A template line nested under another template line is displayed after it, for each occurrence of the context of the
+parent template line. EFX reads the context of the nested line from the context of the parent template line (see
 <a href="../foundations/context.html#ctx-context-changes" class="xref page">Context changes</a>).</p>
 </div>
 <div class="paragraph">
@@ -1034,7 +1036,7 @@ lines gives the first part of the number.</p>
 <li>
 <p>Two headings of the main section that are displayed for the same occurrence cannot have the same navigation
 address. Give them different numbers or tags, or put them under different headings. The template translator
-reports a navigation address used twice when it reaches both headings through the same contexts.</p>
+reports a navigation address used twice as an error when it reaches both headings through the same contexts.</p>
 </li>
 <li>
 <p>A line that invokes a callable template cannot be a heading (see
@@ -1165,7 +1167,7 @@ bulleted line when it starts with a bullet: <code>*</code>.</p>
 </div>
 <div class="paragraph">
 <p>Apart from its bullet, a bulleted line is like a normal line. Its template can have a caption (see
-<a href="#tpl-caption">Caption</a>). EFX displays it once for each
+<a href="#tpl-caption">Caption</a>). It is displayed once for each
 occurrence that its context matches, and you can nest other lines under it, including other bulleted lines. It has no
 outline number, and it does not count for the numbering of the headings.</p>
 </div>
@@ -1175,7 +1177,7 @@ in the main, summary and navigation sections, and in template sections. The head
 contains normal lines only.</p>
 </div>
 <div class="paragraph">
-<p>EFX does not group bulleted lines into lists. Which bulleted lines are displayed next to each other depends on the
+<p>Bulleted lines are not grouped into lists. Which bulleted lines are displayed next to each other depends on the
 notice: a line with <code>WITH</code> is displayed once for each occurrence, and a line can display nothing. The application that
 displays the notice decides how to show the bullets, and whether to group neighbouring bulleted lines.</p>
 </div>
@@ -1261,7 +1263,7 @@ Bulleted lines are new in EFX-2.
 <h2 id="tpl-context-declaration"><a class="anchor" href="#tpl-context-declaration"></a>Context declaration</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>The context declaration, after <code>WITH</code>, gives the occurrences in the notice for which EFX displays a template line.
+<p>The context declaration, after <code>WITH</code>, gives the occurrences in the notice for which a template line is displayed.
 It can also declare variables for the template line and the template lines nested under it.</p>
 </div>
 <div class="listingblock">
@@ -1301,7 +1303,7 @@ predicates and an <a href="../expressions/sequences.html#expr-index" class="xref
 </dl>
 </div>
 <div class="paragraph">
-<p>EFX displays the template line once for each occurrence that the context matches. In a nested template line, EFX
+<p>The template line is displayed once for each occurrence that the context matches. In a nested template line, EFX
 reads the context from the context of the parent template line. An index then counts the occurrences within the
 current occurrence of the parent template line.</p>
 </div>
@@ -1431,8 +1433,8 @@ Variables and context variables are new in EFX-2.
 </dl>
 </div>
 <div class="paragraph">
-<p>EFX displays the fragments of the template one after the other, in the order in which you write them. In a template
-line that is not a heading, a colon separates a caption from the content (see
+<p>The template line displays the fragments of its template one after the other, in the order in which you write them. In a
+template line that is not a heading, a colon separates a caption from the content (see
 <a href="#tpl-caption">Caption</a>). White space between and inside the
 fragments stays. EFX ignores white space at the start of the template, after <code>DISPLAY</code>, line breaks included. It also
 ignores white space at the end, before the semicolon or before a <code>WHEN</code> or <code>OTHERWISE</code> that follows.</p>
@@ -1461,7 +1463,7 @@ ignores white space at the end, before the semicolon or before a <code>WHEN</cod
 </div>
 </div>
 <div class="paragraph">
-<p>A label, a text and an expression block.</p>
+<p>A label, free text and an expression block.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -1524,7 +1526,7 @@ In this way, each application can adapt the presentation of the notice to its ow
 </div>
 <div class="paragraph">
 <p>In a template line that is not a heading, the first colon of the template separates the caption from the content.
-EFX does not display the colon, or the spaces and tabs around it. The template translator passes the caption and the
+The colon, and the spaces and tabs around it, are not displayed. The template translator passes the caption and the
 content separately to the application that displays the notice, which decides how to present them. The language does
 not set a presentation.</p>
 </div>
@@ -1552,7 +1554,7 @@ has no separator, so its text cannot contain a colon without a backslash (see <a
 </div>
 <div class="paragraph">
 <p>For a colon that is part of the text, such as the colon in a time or in a web address, write <code>\:</code>, as in
-<code>10\:30</code> or <code>https\://example.com</code>. EFX displays it as a colon, and it does not start a caption.</p>
+<code>10\:30</code> or <code>https\://example.com</code>. It is displayed as a colon, and it does not start a caption.</p>
 </div>
 <div class="paragraph">
 <p>A colon without a backslash also ends the text before it, in a heading as well. So, in a heading,
@@ -1695,7 +1697,7 @@ of the <code>OTHERWISE</code> clause. Without an <code>OTHERWISE</code> clause, 
 <p>Each clause can start on a new line of the file.</p>
 </div>
 <div class="paragraph">
-<p>The conditions apply to the content of the template line only. EFX displays the template lines nested under it
+<p>The conditions apply to the content of the template line only. The template lines nested under it are displayed
 whatever the result of the conditions.</p>
 </div>
 <div class="paragraph">
@@ -1707,10 +1709,11 @@ whatever the result of the conditions.</p>
 <p>A conditional display starts with a <code>WHEN</code> clause. An <code>OTHERWISE</code> clause on its own is an error.</p>
 </li>
 <li>
-<p>A conditional display has at most one <code>OTHERWISE</code> clause, and it is the last clause.</p>
+<p>A conditional display has at most one <code>OTHERWISE</code> clause, and it must be the last clause.</p>
 </li>
 <li>
-<p>A <code>WHEN</code> clause cannot follow <code>DISPLAY &lt;template&gt;</code>.</p>
+<p>A template line whose content starts with <code>DISPLAY &lt;template&gt;</code> cannot continue with a <code>WHEN</code> clause:
+<code>WITH ND-Root DISPLAY a WHEN … DISPLAY b</code> is an error. Several <code>WHEN</code> clauses can follow each other.</p>
 </li>
 <li>
 <p>A conditional display cannot mix <code>DISPLAY</code> and <code>INVOKE</code>: <code>WHEN … INVOKE t() OTHERWISE DISPLAY …</code> is an error. A
@@ -1730,7 +1733,7 @@ template line either displays content or invokes a callable template, in all its
 </div>
 </div>
 <div class="paragraph">
-<p>Three cases. For a value of 500, the first condition is true, so EFX displays <code>high</code>.</p>
+<p>Three cases. For a value of 500, the first condition is true, so the line displays <code>high</code>.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -1771,8 +1774,8 @@ WITH BT-00-Number
 </div>
 </div>
 <div class="paragraph">
-<p>A template line nested two levels deep in its file. It displays a text that stands in for the value of the field
-when that value is masked (see <a href="../expressions/references.html#expr-field-property" class="xref page">Field property</a>).
+<p>A template line nested two levels deep in its file. It displays text that stands in for the value of the field when
+that value is masked (see <a href="../expressions/references.html#expr-field-property" class="xref page">Field property</a>).
 To display the non-disclosure information of the field instead, see
 <a href="#tpl-undisclosed-fields">Undisclosed fields</a>.</p>
 </div>
@@ -1816,8 +1819,8 @@ WHEN MASKED &lt;field&gt;, … DISPLAY &lt;masked-caption&gt; OTHERWISE DISPLAY 
 <dd>
 <p>the identifier of a field that can be withheld from publication, optionally followed by a predicate (see
 <a href="../expressions/references.html#expr-predicate" class="xref page">Predicate</a>) or an index (see
-<a href="../expressions/sequences.html#expr-index" class="xref page">Index</a>). It selects the occurrences of the field that
-the line checks.</p>
+<a href="../expressions/sequences.html#expr-index" class="xref page">Index</a>). The predicate or the index selects the
+occurrences of the field that the line checks. You can name several fields, separated by commas.</p>
 </dd>
 <dt class="hdlist1">&lt;caption&gt;, &lt;content&gt;</dt>
 <dd>
@@ -1846,10 +1849,11 @@ its value is the masking value. This property decides whether a template can sho
 </div>
 <div class="paragraph">
 <p>EFX checks the fields for each occurrence of the context: a field is masked when the notice lists its privacy code and
-at least one of the occurrences that the line checks holds the masking value. For a field with a withholding
-condition, only the occurrences that meet the condition count. When any of the fields is masked, the line displays its
-caption, followed by the non-disclosure information of the fields, in the order the line names them. The application
-that displays the notice decides what this information shows, for example the justification and the publication date.</p>
+at least one of the occurrences that the line checks holds the masking value. For a field with a withholding condition,
+only the occurrences that meet the condition count. When any of the fields is masked, the line displays its caption,
+followed by the non-disclosure information of the fields, in the order in which the line names the fields. The
+application that displays the notice decides what this information shows, for example the justification and the
+publication date.</p>
 </div>
 <div class="paragraph">
 <p>A predicate or an index after a field selects the occurrences of the field that the line checks. EFX checks only these
@@ -2012,13 +2016,12 @@ WHEN &lt;condition&gt; INVOKE &lt;template-name&gt;(&lt;argument&gt;, …) … O
 </dl>
 </div>
 <div class="paragraph">
-<p>A template invocation takes the place of <code>DISPLAY &lt;template&gt;</code> in a template line, in a template section and in the
-main, summary and navigation sections. With <code>WHEN</code>
-clauses, the first clause whose condition is true chooses the callable template. When no condition is true, EFX uses
-the <code>OTHERWISE</code> clause. Without that clause, it displays nothing.</p>
+<p>A template invocation takes the place of <code>DISPLAY &lt;template&gt;</code> in a template line, in a template section and in the main,
+summary and navigation sections. With <code>WHEN</code> clauses, the first clause whose condition is true chooses the callable
+template. When no condition is true, the <code>OTHERWISE</code> clause chooses it. Without that clause, the line displays nothing.</p>
 </div>
 <div class="paragraph">
-<p>EFX displays the callable template in the place of the template line that invokes it, and the line displays nothing
+<p>The callable template is displayed in the place of the template line that invokes it, and the line displays nothing
 of its own. The lines at the top of the callable template appear one after the other at the level of the invoking
 line, and the lines nested in them below it. So the invoking line is not a level of its own in the displayed notice,
 and the lines of the template take its place in the outline. A heading of the template receives the address of the
@@ -2026,8 +2029,8 @@ nearest heading above the invoking line, in front of its own address (see
 <a href="#tpl-heading">Heading</a>).</p>
 </div>
 <div class="paragraph">
-<p>EFX displays the callable template once for each occurrence of the context of the invoking line. Each time, it
-evaluates the arguments with that occurrence as context, and displays the callable template with these values.</p>
+<p>The callable template is displayed once for each occurrence of the context of the invoking line. Each time, EFX
+evaluates the arguments with that occurrence as context, and the template uses these values.</p>
 </div>
 <div class="paragraph">
 <p>Each argument must have the type of the matching parameter. You can pass a single value to a parameter of a sequence
@@ -2055,7 +2058,7 @@ nested under the heading.</p>
 under another line.</p>
 </li>
 <li>
-<p>You must write the parentheses, also when the callable template has no parameters.</p>
+<p>You must write the parentheses, even when the callable template has no parameters.</p>
 </li>
 <li>
 <p>The number of arguments must be the number of parameters.</p>
@@ -2106,7 +2109,7 @@ WITH BT-00-Text INVOKE texts(BT-00-Text);</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>EFX displays the template in the place of the invoking line, which is nested under the heading <code>1</code>. So the heading
+<p>The template is displayed in the place of the invoking line, which is nested under the heading <code>1</code>. So the heading
 of the template is at level 2, with the navigation address <code>1_sub-node</code>.</p>
 </div>
 <div class="listingblock">

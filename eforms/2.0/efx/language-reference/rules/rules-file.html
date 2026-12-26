@@ -690,24 +690,23 @@ notices.</p>
 <div class="listingblock">
 <div class="title">Syntax</div>
 <div class="content">
-<pre>&lt;include-directive&gt; …
-&lt;api-endpoint-declaration&gt; …
+<pre>&lt;api-endpoint-declaration&gt; …
 &lt;global-declaration&gt; …
 &lt;validation-stage&gt; …</pre>
 </div>
 </div>
 <div class="paragraph">
-<p>Each line of the syntax stands for any number of parts of the same kind. The parts must come in this order:
-include directives, then API endpoint declarations, then dynamic function declarations and global variables, then
-validation stages.</p>
+<p>Before the translator reads a rules file, it replaces each include directive with the content of the file that the
+directive names (see <a href="#rul-include-directive">Include directive</a>). The
+syntax and the order on this page apply to the text that results from these replacements. So an included file can
+hold any part of a rules file, as long as the result is valid.</p>
+</div>
+<div class="paragraph">
+<p>Each line of the syntax stands for any number of parts of the same kind. The parts must come in this order: API
+endpoint declarations, then dynamic function declarations and global variables, then validation stages.</p>
 </div>
 <div class="dlist">
 <dl>
-<dt class="hdlist1">&lt;include-directive&gt;</dt>
-<dd>
-<p>optional. Include directives that insert content from other files, usually shared
-declarations (see <a href="#rul-include-directive">Include directive</a>).</p>
-</dd>
 <dt class="hdlist1">&lt;api-endpoint-declaration&gt;</dt>
 <dd>
 <p>optional. Declarations that name the external services used by dynamic functions (see
@@ -722,15 +721,14 @@ and <a href="declarations.html#rul-global-variable" class="xref page">Global var
 <dt class="hdlist1">&lt;validation-stage&gt;</dt>
 <dd>
 <p>one or more validation stages (see
-<a href="validation-stages.html#rul-validation-stage" class="xref page">Validation stage</a>). You can also
-write include directives between the validation stages and after the last one.</p>
+<a href="validation-stages.html#rul-validation-stage" class="xref page">Validation stage</a>).</p>
 </dd>
 </dl>
 </div>
 <div class="paragraph">
-<p>A rules file has two parts. The first part contains the declarations, and you can use everything declared there in
-every validation stage of the file. The second part contains the validation stages. Each validation stage starts with
-a stage header and contains rule-sets. Each rule-set sets a context and contains rules (see
+<p>The declarations come first: the API endpoint declarations, the dynamic function declarations and the global variables.
+You can use everything that they declare in every validation stage of the file. The validation stages follow. Each
+validation stage starts with a stage header and contains rule-sets. Each rule-set sets a context and contains rules (see
 <a href="rule-sets.html#rul-rule-set" class="xref page">Rule-set</a> and
 <a href="rule-clauses.html#rul-rule" class="xref page">Rule</a>).</p>
 </div>
@@ -772,8 +770,8 @@ directive must be on a line of its own. In the SDK, rules files have the extensi
 that another rules file only includes can contain declarations only, without a validation stage.</p>
 </li>
 <li>
-<p>Declarations cannot appear inside or between validation stages. The only declarations allowed inside a validation
-stage are stage variables, at its start (see
+<p>Declarations cannot appear between validation stages. Inside a validation stage, the only declarations allowed are
+stage variables, at its start (see
 <a href="validation-stages.html#rul-stage-variable" class="xref page">Stage variable</a>).</p>
 </li>
 <li>
@@ -906,7 +904,7 @@ put the directive wherever that content is valid. You normally use include direc
 <div class="ulist">
 <ul>
 <li>
-<p>at the start of the rules file, before the API endpoint declarations, to insert shared declarations;</p>
+<p>at the start of the rules file, to insert shared declarations;</p>
 </li>
 <li>
 <p>among the validation stages, to insert one or more complete validation stages.</p>

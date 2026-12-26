@@ -722,10 +722,10 @@ template displays, and in comments. Template files and rules files are read as U
 can write an expression or a rule on one line or over several lines, and indent it as you like.</p>
 </div>
 <div class="paragraph">
-<p>You need white space only where two tokens would otherwise be read as one. This matters most for the minus sign,
-because identifiers can contain hyphens: <code>BT-00-Number - 1</code> subtracts 1 from a field, but <code>BT-00-Number-1</code> is one
-identifier. For the same reason, you cannot put a space between a prefix, such as <code>$</code> or <code>?</code>, and the name after it:
-<code>$total</code> is a variable, but <code>$ total</code> is an error.</p>
+<p>You need white space only where two tokens would otherwise be read as one. This matters most for the minus sign, because
+identifiers can contain hyphens: <code>BT-00-Number - 1</code> subtracts 1 from a field, but <code>BT-00-Number-1</code> is an error (see
+<a href="#lex-identifiers">Identifiers</a>). For the same reason, you cannot put a space between a prefix, such as <code>$</code> or <code>?</code>, and the name
+after it: <code>$total</code> is a variable, but <code>$ total</code> is an error.</p>
 </div>
 <div class="paragraph">
 <p>Template files are different, because there the layout of the text has a meaning. The indentation at the start of a
@@ -773,8 +773,8 @@ change the meaning of the EFX text.</p>
 and rules files alike. EFX has no comments over several lines, such as <code>/* … */</code>.</p>
 </div>
 <div class="paragraph">
-<p>Two slashes inside a text literal are part of the text: <code>'a // b'</code> contains no comment. In the text of a template,
-two slashes start a comment only after a space or a tab, so you can display web addresses such as
+<p>Two slashes inside a text literal are part of the text value: <code>'a // b'</code> contains no comment. In the text of a
+template, two slashes start a comment only after a space or a tab, so you can display web addresses such as
 <code>https\://example.com</code>. The colon of a web address is written <code>\:</code> (see
 <a href="../templates/template-lines.html#tpl-caption" class="xref page">Caption</a>). Because a comment runs to the end of
 the line, write the semicolon that ends a template line before the comment, not after it.</p>
@@ -1023,8 +1023,10 @@ starting with a letter or an underscore</p></td>
 </tbody>
 </table>
 <div class="paragraph">
-<p>The parts of a field identifier start with a letter. This is why <code>BT-00-Number-1</code> is one name, and not <code>BT-00-Number</code>
-minus 1. You use business term identifiers on their own in the label blocks of templates (see
+<p>The parts of a field identifier start with a letter or an underscore. EFX reads the longest name it can, so it reads
+<code>BT-00-Number-1</code> as one name. That name is not a field identifier, because its last part, <code>1</code>, does not start with a
+letter or an underscore. So <code>BT-00-Number-1</code> is an error. To subtract 1, write <code>BT-00-Number - 1</code>. You use business term
+identifiers on their own in the label blocks of templates (see
 <a href="../templates/content.html#tpl-label-block" class="xref page">Label block</a>).</p>
 </div>
 <div class="paragraph">

@@ -706,7 +706,7 @@ line without one has the root of the notice, <code>ND-Root</code>, as its contex
 <div class="paragraph">
 <p>The context is always a single occurrence: one lot, for example, not all the lots. When the notice contains several
 occurrences, a template line is displayed once for each of them, and the rules of a rule-set are checked once for each
-of them. A single expression is read for one occurrence, which the application that uses it chooses.</p>
+of them. A single expression is read for one occurrence, which is chosen by the application that uses it.</p>
 </div>
 <div class="paragraph">
 <p>When the context is a node, the references are read from that node. When the context is a field, they are read from
@@ -714,8 +714,8 @@ the place of that field. You can refer directly to the other fields of the same 
 field itself gives its current value, a single value even when the field is repeatable.</p>
 </div>
 <div class="paragraph">
-<p>A reference can reach any field or node of the notice, not only those below the context. The context decides whether
-it gives a single value or a sequence (see
+<p>A reference can reach any field or node of the notice, not only those below the context. The path from the context to
+the field decides whether the reference gives a single value or a sequence (see
 <a href="notice-data.html#data-repeatability" class="xref page">Repeatability</a>).</p>
 </div>
 <div class="paragraph">
@@ -736,6 +736,15 @@ it gives a single value or a sequence (see
 </div>
 <div class="paragraph">
 <p>The context is a field. <code>BT-23-Number</code> is its current value, and <code>BT-21-Number</code>, read from there, is a single value.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-efx hljs" data-lang="efx">WITH BT-21-Number COMPUTE count(BT-23-Text) &gt; 1</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The context is a field. The path from there to <code>BT-23-Text</code> passes through the repeatable node
+<code>ND-RepeatableInRepeatableNode</code>, so <code>BT-23-Text</code> gives a sequence.</p>
 </div>
 <div class="listingblock">
 <div class="content">

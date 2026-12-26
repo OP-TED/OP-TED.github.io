@@ -687,9 +687,10 @@ notice.</p>
 </ul>
 </div>
 <div class="paragraph">
-<p>The declarations come after the include directives at the start of the file, if there are any, and before the first
-validation stage. The API endpoint declarations come first, then the dynamic function declarations and global
-variables, in any order.</p>
+<p>The declarations come before the first validation stage. The API endpoint declarations come first, then the dynamic
+function declarations and global variables, in any order. This order applies to the rules file after its include
+directives are replaced, so the declarations can also come from included files (see
+<a href="rules-file.html#rul-include-directive" class="xref page">Include directive</a>).</p>
 </div>
 </div>
 </div>
@@ -743,9 +744,8 @@ must give one. Otherwise, every call to the endpoint fails.</p>
 <div class="ulist">
 <ul>
 <li>
-<p>API endpoint declarations appear only at the start of the rules file: after the include directives at the start,
-if there are any, and before the dynamic function declarations and global variables. They cannot appear in a
-validation stage.</p>
+<p>API endpoint declarations appear only at the start of the rules file, before the dynamic function declarations and
+global variables. They cannot appear in a validation stage.</p>
 </li>
 <li>
 <p>Two endpoints cannot have the same name.</p>
@@ -822,7 +822,7 @@ write the name after a question mark, as for user-defined functions.</p>
 <p>optional. Parameter declarations separated by commas, each made of a type and a variable name, for
 example <code>text:$id</code> or <code>text*:$ids</code>. You write them as in a
 <a href="../templates/declarations.html#tpl-user-defined-function-declaration" class="xref page">user-defined function declaration</a>.
-You must write the parentheses, also when the function has no parameters.</p>
+You must write the parentheses, even when the function has no parameters.</p>
 </dd>
 <dt class="hdlist1">&lt;endpoint-name&gt;</dt>
 <dd>
@@ -857,8 +857,8 @@ declared type.</p>
 <p>in the expressions of a rule, that is, in its <code>WHEN</code>, <code>ASSERT</code>, <code>REPORT</code> or <code>OTHERWISE</code> clause;</p>
 </li>
 <li>
-<p>as the value of a dynamic variable, <code>LET dynamic:$&lt;variable-name&gt; = ?&lt;function-name&gt;(&lt;arguments&gt;)</code>, declared as a
-global variable, as a stage variable or in a <code>WITH</code> clause (see
+<p>as the value in a dynamic variable declaration, <code>LET dynamic:$&lt;variable-name&gt; = ?&lt;function-name&gt;(&lt;arguments&gt;)</code>,
+written as a global variable, as a stage variable or in a <code>WITH</code> clause (see
 <a href="../expressions/variables.html#expr-dynamic-variable" class="xref page">Dynamic variable</a>). The variable holds
 the result of the call, and you can use it in rules like an indicator.</p>
 </li>
@@ -903,14 +903,16 @@ lower case.</p>
 before the first validation stage. They cannot appear in a validation stage.</p>
 </li>
 <li>
-<p>You must declare the endpoint. This also applies to the endpoint <code>default</code>, when no endpoint name is given.</p>
+<p>You must declare the endpoint with an API endpoint declaration. This also applies to the endpoint <code>default</code>, when no
+endpoint name is given.</p>
 </li>
 <li>
-<p>You can call a dynamic function only in the clauses of a rule, or as the value of a dynamic variable. You cannot
-call it in the value of any other variable.</p>
+<p>You can call a dynamic function only in the clauses of a rule, or as the value of a dynamic variable declaration. You
+cannot call it in the value of any other variable.</p>
 </li>
 <li>
-<p>The value of a dynamic variable is exactly one call to a dynamic function. It cannot be a larger expression.</p>
+<p>The value of a dynamic variable declaration is exactly one call to a dynamic function. It cannot be a larger
+expression.</p>
 </li>
 <li>
 <p>A parameter cannot be a date-time, because the API that a dynamic function calls takes no date-time values.</p>
